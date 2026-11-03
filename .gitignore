@@ -1,0 +1,18 @@
+﻿# --- not tracked ---
+# Dataset (300 MB, not ours to redistribute)
+sem-activated-carbon-dataset/
+*.tif
+# Baseline repo (has its own git history)
+sem-segmentation/
+# Paper PDF
+*.pdf
+# Environment and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Large model files
+*.pt
+*.pth
+*.ckpt
+checkpoints/

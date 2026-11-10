@@ -180,20 +180,38 @@ The gap between those three architectures is 0.4 points under the paper's recipe
 
 ### Phase 2 — Lightweight model sweep (≈ 2 weeks) · *G1, RQ2*
 
-| Family | Candidates | Approx. params |
-|---|---|---|
-| Width-scaled U-Net (control knob) | base width 4 / 8 / 16 / 32 | 0.12 M – 7.8 M |
-| Mobile CNN encoders + slim decoders (smp/timm `tu-`) | MobileNetV3-L, EfficientNet-B0, MobileOne-S0 (reparameterized before timing) + slim FPN/U-Net | 3 – 5 M |
-| Mobile hybrid CNN-transformer encoders | MobileViT-XXS / XS / S, MobileViTv2-050 / 075 + slim FPN/U-Net | 1.1 – 5.5 M |
-| Purpose-built tiny segmenters | LR-ASPP MobileNetV3, UNeXt, EGE-UNet, MALUNet | 0.05 – 3.2 M |
-| Efficient transformer | SegFormer-B0 | 3.8 M |
-| Microscopy-pretrained encoders | MicroNet weights (Stuckner et al., 2022) vs ImageNet vs scratch | — |
+**Design (fixed 2026-11-10, before any Phase 2 result).** 25 configurations, all trained with Phase 1's recipe (`src/train.py`) on cv5, all ImageNet-pretrained unless stated. Every configuration gets seed 0 on all 5 folds. Seeds 1 and 2 run only for 10 of them, chosen on seed-0 validation Dice, at least 3 of which have ≤ 1 M params. This was the user's choice to bring the queue from about 56 h to about 38 h. The other 15 have 5 runs each, so their intervals are wider. "Slim FPN" is smp's FPN with 64 pyramid and 32 segmentation channels. The models are in `src/models.py` and the queue in `scripts/phase2.sh`.
+
+| Family | Candidates (params with decoder) |
+|---|---|
+| Width-scaled U-Net, from scratch (control knob) | The MONAI U-Net at base width 4 / 8 / 32 (0.10 / 0.41 / 6.50 M). Width 16 is Phase 1's MONAI U-Net (1.62 M) |
+| Mobile CNN encoders + slim FPN (smp/timm `tu-`) | MobileNetV3-Small ×0.5 / ×0.75 / ×1.0 (0.40 / 0.71 / 1.07 M), TinyNet-D (0.95 M), MobileNetV3-L (3.15 M), EfficientNet-B0 (4.14 M), MobileOne-S0 (4.46 M, reparameterized before timing) |
+| Mobile hybrid CNN-transformer encoders + slim FPN | MobileViT-XXS / XS / S (1.08 / 2.07 / 5.10 M), MobileViTv2-050 / 075 (1.26 / 2.64 M) |
+| Purpose-built tiny segmenters | LR-ASPP MobileNetV3-L (torchvision), UNeXt (1.47 M), UNeXt-S (0.25 M), EGE-UNet (0.053 M) |
+| Efficient transformer | SegFormer-B0 (3.71 M) |
+| Decoder width and type, on MobileNetV3-L | Slim FPN (3.15 M), FPN 128/64 (3.52 M), smp's default FPN 256/128 (4.89 M), slim U-Net with decoder channels 64…8 (3.69 M) |
+| Pretraining source, on EfficientNet-B0 + slim FPN | ImageNet, ImageNet → MicroNet (Stuckner et al., 2022), from scratch |
+
+Changes from the first draft of this plan:
+- **MobileNetV3-Small and TinyNet-D added:** none of the drafted candidates with a pretrained encoder is under 1 M parameters, so without them the 1 M target could only be tested with models trained from scratch.
+- **The width-scaled U-Net is the MONAI U-Net itself,** so its width-16 point is Phase 1's baseline.
+- **MALUNet dropped:** its repository has no license. EGE-UNet is its successor from the same authors.
+- **EGE-UNet loss:** it is trained without its auxiliary deep-supervision losses, so every model has the same loss. Its mask-guided bridges are kept (`src/tiny_models.py`).
 
 **Decoder width is its own sweep dimension.** With tiny encoders, smp's default decoders hold most of the parameters (MobileViT-XXS: 0.95 M encoder → 3.09 M with the default U-Net decoder, 1.08 M with a slim FPN).
 
-**Input resolution is also a sweep dimension (added after Phase 1).** Shortlisted models also run at ½ and ¼ scale, with the same recipe otherwise. Phase 1 shows that resolution dominates cost: FPN-R50 at 256×256 needs 16.5× less single-thread CPU time than at native resolution. It cannot show how much Dice resolution itself buys, because that comparison also changes the rest of the recipe. For a tiny model, a lower resolution may be the cheapest way to enlarge the effective receptive field, and it also prepares the scale-normalization work in Phase 3.
+**Selection rules, fixed in advance and using validation Dice only:**
+- **Seed set:** the 10 models with the highest mean validation Dice at seed 0. If fewer than 3 of them have ≤ 1 M params, the best small models replace the lowest-ranked large ones (`results/phase2_seed_set.txt`).
+- **Resolution shortlist:** the three Phase 2 models with the highest mean validation Dice, plus the best one with ≤ 1 M params if it is not among them.
+- **Knee model for Phase 3:** among models meeting the params, CPU and training criteria (section 3), the one with the highest mean validation Dice. If none meets all three, the model with the highest validation Dice among those under 1 s on one CPU thread.
 
-**Pore metrics:** every run reports pore F1 and count error raw and after the small-component filter, with the minimum area chosen on validation data, so that specks do not hide real differences.
+Test Dice is reported for every model but decides nothing.
+
+**Input resolution is also a sweep dimension (added after Phase 1).** Shortlisted models also run at ½ and ¼ scale, with the same recipe otherwise. The downscaling is part of the model: it averages the input down, runs the network, and upsamples the logits back. Its cost is therefore measured, and loss and metrics stay at native resolution. Phase 1 shows that resolution dominates cost: FPN-R50 at 256×256 needs 16.5× less single-thread CPU time than at native resolution. It cannot show how much Dice resolution itself buys, because that comparison also changes the rest of the recipe. For a tiny model, a lower resolution may be the cheapest way to enlarge the effective receptive field, and it also prepares the scale-normalization work in Phase 3.
+
+**Pore metrics:** every model reports pore F1 and count error raw and after the small-component filter. As in Phase 1, the minimum area for each fold is chosen on the other folds' test images (`src/pore_filter.py`), so Phase 2 models and Phase 1 references are filtered the same way and no image picks its own threshold.
+
+**Costs:** CPU peak memory is now measured for every model, and the Phase 1 models are re-profiled with it.
 
 **Early measurement (2026-11-03, 1280×896, laptop CPU with 16 threads):** params, FLOPs and CPU latency rank models differently. MobileViT-XXS + slim FPN has the fewest params (1.08 M) but takes 577 ms. MobileNetV3-L + slim FPN has the fewest FLOPs (14 G) and takes 218 ms. The plain MONAI U-Net (1.62 M, 26 GFLOPs) is fastest at 110 ms. This supports G1: all cost axes must be reported.
 
@@ -248,10 +266,11 @@ Applied to the knee model (and one heavy model, to test whether the gain is larg
 
 **Layout**
 ```
-src/        data.py  metadata.py  splits.py  metrics.py  resources.py  provenance.py  models.py
-            train.py  reproduce_paper.py  classical.py  profile_models.py  pore_filter.py  summarize.py  keep_awake.py
-scripts/    phase1.sh  phase1_followup.sh  (resumable queues)  check_unet_epoch_cap.py
-tests/      test_metrics.py  test_classical_and_data.py  test_summarize.py  test_pore_filter.py
+src/        data.py  metadata.py  splits.py  metrics.py  resources.py  provenance.py  models.py  tiny_models.py
+            train.py  reproduce_paper.py  classical.py  profile_models.py  pore_filter.py  keep_awake.py
+            summarize.py (Phase 1)  summarize_phase2.py
+scripts/    phase1.sh  phase1_followup.sh  phase2.sh  (resumable queues)  check_unet_epoch_cap.py
+tests/      test_metrics.py  test_classical_and_data.py  test_summarize.py  test_pore_filter.py  test_models.py
 data/       metadata.csv  overlap_pairs.csv          (generated)
 splits/     cv5.json  loso.json  paper_seed42.json  groups.json
 results/    per-run JSON, predictions, summary tables  (superseded/ holds runs not used)

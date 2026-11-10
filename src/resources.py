@@ -8,6 +8,7 @@ import statistics
 import time
 from contextlib import contextmanager
 
+import psutil
 import torch
 from torch.utils.flop_counter import FlopCounterMode
 
@@ -86,6 +87,21 @@ def gpu_energy():
         result["seconds"] = time.perf_counter() - start
         if handle is not None:
             result["wh"] = (pynvml.nvmlDeviceGetTotalEnergyConsumption(handle) - start_mj) / 3.6e6
+
+
+def on_ac_power() -> bool:
+    """True when plugged in (or on a machine without a battery). On battery, clocks and timings drop."""
+    battery = psutil.sensors_battery()
+    return battery is None or battery.power_plugged
+
+
+def wait_for_ac_power(poll_seconds: float = 60):
+    """Block until the machine is plugged in, so a measured job never starts on battery."""
+    if not on_ac_power():
+        print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] on battery: waiting for AC power", flush=True)
+        while not on_ac_power():
+            time.sleep(poll_seconds)
+        print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] AC power back", flush=True)
 
 
 def profile(model: torch.nn.Module, input_shape=FULL_IMAGE, cpu_threads=(1, None)) -> dict:

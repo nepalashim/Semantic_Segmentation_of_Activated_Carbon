@@ -28,7 +28,7 @@ from src.data import PROJECT_ROOT, FullImageDataset, TileDataset, augment_intens
 from src.metrics import aggregate, dice_iou, evaluate_pair
 from src.models import build_model
 from src.provenance import code_version
-from src.resources import count_params, gpu_energy
+from src.resources import count_params, gpu_energy, on_ac_power, wait_for_ac_power
 from src.splits import load_fold
 
 RESULTS_DIR = PROJECT_ROOT / "results" / "ours"
@@ -76,6 +76,7 @@ def run(model_name: str, split: str, fold: int, seed: int, config: dict, save_ch
 
     torch.cuda.reset_peak_memory_stats()
     history, best_dice, best_epoch, best_state = [], -1.0, -1, None
+    ac_at_start = on_ac_power()
     with gpu_energy() as energy:
         for epoch in range(1, config["epochs"] + 1):
             model.train()
@@ -99,6 +100,7 @@ def run(model_name: str, split: str, fold: int, seed: int, config: dict, save_ch
                       flush=True)
             history.append(entry)
     train_peak_mb = torch.cuda.max_memory_allocated() / 2**20
+    ac_power = {"start": ac_at_start, "end": on_ac_power()}  # a run unplugged midway has distorted costs
 
     model.load_state_dict(best_state)
     tag = f"{split}-f{fold}_seed{seed}"
@@ -115,7 +117,8 @@ def run(model_name: str, split: str, fold: int, seed: int, config: dict, save_ch
     return {"model": model_name, "split": split, "fold": fold, "seed": seed, "config": config,
             "code": code_version(), "params": count_params(model), "best_epoch": best_epoch,
             "best_val_dice": best_dice, "train_seconds": energy["seconds"], "train_wh": energy["wh"],
-            "train_peak_gpu_mb": train_peak_mb, "test": aggregate(rows), "per_image": rows, "history": history}
+            "train_peak_gpu_mb": train_peak_mb, "ac_power": ac_power, "test": aggregate(rows), "per_image": rows,
+            "history": history}
 
 
 def main():
@@ -140,6 +143,7 @@ def main():
                 if out.exists() and not args.overwrite:
                     print(f"skip {out} (exists)")
                     continue
+                wait_for_ac_power()
                 print(f"{model_name} {args.split} fold {fold} seed {seed}", flush=True)
                 r = run(model_name, args.split, fold, seed, config, args.save_checkpoint, args.results_dir)
                 out.write_text(json.dumps(r, indent=1))

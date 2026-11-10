@@ -22,7 +22,6 @@ RESULTS = PROJECT_ROOT / "results"
 OUT = RESULTS / "pore_filter.csv"
 MIN_AREAS = (0, 16, 64, 256, 1024, 4096)
 CLASSICAL = ("otsu", "adaptive", "watershed", "rf")
-NETWORKS = ("FPN-R50", "DeepLabV3Plus-R50", "UNet-R50", "MONAI-UNet")
 PRED, GT, MATCHED, DICE, COUNT_ERROR, POROSITY_ERROR = range(6)
 
 
@@ -76,10 +75,13 @@ def summary_row(method: str, min_area, scores: np.ndarray, picks="") -> dict:
 
 def main():
     masks = {s["name"]: load_mask(s["mask"]) for s in list_samples()}
-    sources = [(m, RESULTS / "classical" / m / "pred") for m in CLASSICAL] + [(m, RESULTS / "ours" / m / "pred") for m in NETWORKS]
+    networks = sorted(p.parent.name for p in (RESULTS / "ours").glob("*/pred"))
+    sources = [(m, RESULTS / "classical" / m / "pred") for m in CLASSICAL] + [(m, RESULTS / "ours" / m / "pred") for m in networks]
     rows = []
     for method, folder in sources:
         jobs = [(path, int(run.name[len("cv5-f")])) for run in sorted(folder.glob("cv5-f*")) for path in sorted(run.glob("*.png"))]
+        if not jobs:
+            continue
         scores = np.stack(Parallel(n_jobs=8)(delayed(score_image)(path, masks[path.stem]) for path, _ in jobs))
         folds = np.array([fold for _, fold in jobs])
         rows += [summary_row(method, area, scores[:, i]) for i, area in enumerate(MIN_AREAS)]

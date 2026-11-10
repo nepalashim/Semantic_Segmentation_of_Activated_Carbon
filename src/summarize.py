@@ -17,6 +17,7 @@ import numpy as np
 from scipy.stats import wilcoxon
 
 from src.data import PROJECT_ROOT, series_of
+from src.models import PHASE1_MODELS
 from src.splits import SPLIT_DIR, leaked_test_images, load_fold
 
 RESULTS = PROJECT_ROOT / "results"
@@ -31,11 +32,12 @@ MAGNIFICATION_BANDS = ((0, 2e3), (2e3, 1e4), (1e4, 5e4), (5e4, float("inf")))
 CLEAN_PAPER_COST_SEEDS = (1, 2)
 
 
-def load(pattern: str) -> dict[str, list[dict]]:
-    """Result files grouped by their parent folder (model or method name)."""
+def load(pattern: str, keep=None) -> dict[str, list[dict]]:
+    """Result files grouped by their parent folder (model or method name), optionally only those in `keep`."""
     groups = defaultdict(list)
     for path in sorted(RESULTS.glob(pattern)):
-        groups[path.parent.name].append(json.loads(path.read_text()))
+        if keep is None or path.parent.name in keep:
+            groups[path.parent.name].append(json.loads(path.read_text()))
     return groups
 
 
@@ -124,11 +126,11 @@ def mean_dice(runs: list[dict], test_of) -> float:
 
 
 def main():
-    paper_split = load("paper_protocol/*/paper_seed42_seed*.json")
-    paper_cv = load("paper_protocol/*/cv5-f*_seed*.json")
-    ours_split = load("ours/*/paper_seed42-f*_seed*.json")
-    ours = load("ours/*/cv5-f*_seed*.json")
-    ours_loso = load("ours/*/loso-f*_seed*.json")
+    paper_split = load("paper_protocol/*/paper_seed42_seed*.json", PHASE1_MODELS)
+    paper_cv = load("paper_protocol/*/cv5-f*_seed*.json", PHASE1_MODELS)
+    ours_split = load("ours/*/paper_seed42-f*_seed*.json", PHASE1_MODELS)
+    ours = load("ours/*/cv5-f*_seed*.json", PHASE1_MODELS)
+    ours_loso = load("ours/*/loso-f*_seed*.json", PHASE1_MODELS)
     classical = load("classical/*/cv5-f*.json")
     res = resources()
     groups = json.loads((SPLIT_DIR / "groups.json").read_text())
@@ -260,7 +262,7 @@ def main():
         with open(filtered, newline="") as f:
             rows = list(csv.DictReader(f))
         raw = {r["method"]: r for r in rows if r["min_area"] == "0"}
-        fitted = [r for r in rows if r["min_area"] == "cross-fitted"]
+        fitted = [r for r in rows if r["min_area"] == "cross-fitted" and (r["method"] in classical or r["method"] in models)]
         lines += ["", "## Pore-level metrics after removing small predicted components, cv5", "",
                   "Minimum area per fold chosen on the other folds' test images (src/pore_filter.py). Pooled over runs. "
                   "Paper-recipe predictions were not saved, so that recipe has no filtered values; it has few specks "

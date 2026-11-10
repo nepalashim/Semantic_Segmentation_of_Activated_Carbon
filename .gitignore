@@ -16,3 +16,5 @@ __pycache__/
 *.pth
 *.ckpt
 checkpoints/
+# Predicted masks (regenerable from checkpoints; thousands of small PNGs)
+results/**/pred/

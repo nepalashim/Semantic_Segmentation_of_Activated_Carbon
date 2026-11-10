@@ -1,0 +1,29 @@
+=== [2026-11-05 19:23:35] 1. adaptive and watershed on wider grids
+adaptive cv5-f0: Dice mean 49.25 pooled 51.61 pore F1 30.18 porosity err 10.28 pp | {'sigma': 512, 'offset': 4, 'radius': 16, 'cpu_ms_per_image': 2102.9076560027897, 'tune_seconds': 399.12008279998554, 'tune_combos': 504}
+adaptive cv5-f1: Dice mean 61.14 pooled 64.49 pore F1 35.80 porosity err 9.13 pp | {'sigma': 256, 'offset': 0, 'radius': 16, 'cpu_ms_per_image': 1061.250411537073, 'tune_seconds': 399.12008279998554, 'tune_combos': 504}
+adaptive cv5-f2: Dice mean 49.03 pooled 50.05 pore F1 20.75 porosity err 12.62 pp | {'sigma': 512, 'offset': 4, 'radius': 8, 'cpu_ms_per_image': 2106.288434614096, 'tune_seconds': 399.12008279998554, 'tune_combos': 504}
+adaptive cv5-f3: Dice mean 36.19 pooled 36.93 pore F1 21.03 porosity err 16.85 pp | {'sigma': 512, 'offset': 0, 'radius': 16, 'cpu_ms_per_image': 2140.1313720014878, 'tune_seconds': 399.12008279998554, 'tune_combos': 504}
+adaptive cv5-f4: Dice mean 44.25 pooled 55.05 pore F1 20.72 porosity err 7.74 pp | {'sigma': 512, 'offset': 4, 'radius': 16, 'cpu_ms_per_image': 2111.2019720009994, 'tune_seconds': 399.12008279998554, 'tune_combos': 504}
+watershed cv5-f0: Dice mean 54.26 pooled 60.33 pore F1 38.11 porosity err 6.79 pp | {'sigma': 1, 'pore_pct': 2, 'solid_pct': 50, 'cpu_ms_per_image': 356.45511599839665, 'tune_seconds': 1525.4380242000043, 'tune_combos': 144}
+watershed cv5-f1: Dice mean 57.40 pooled 64.43 pore F1 40.28 porosity err 8.71 pp | {'sigma': 4, 'pore_pct': 5, 'solid_pct': 50, 'cpu_ms_per_image': 365.08542307665965, 'tune_seconds': 1525.4380242000043, 'tune_combos': 144}
+watershed cv5-f2: Dice mean 51.18 pooled 58.05 pore F1 14.67 porosity err 10.88 pp | {'sigma': 1, 'pore_pct': 5, 'solid_pct': 50, 'cpu_ms_per_image': 386.40922307856204, 'tune_seconds': 1525.4380242000043, 'tune_combos': 144}
+watershed cv5-f3: Dice mean 35.58 pooled 38.92 pore F1 31.54 porosity err 12.29 pp | {'sigma': 1, 'pore_pct': 2, 'solid_pct': 50, 'cpu_ms_per_image': 382.22200400196016, 'tune_seconds': 1525.4380242000043, 'tune_combos': 144}
+watershed cv5-f4: Dice mean 39.71 pooled 46.39 pore F1 35.03 porosity err 8.45 pp | {'sigma': 4, 'pore_pct': 2, 'solid_pct': 50, 'cpu_ms_per_image': 362.10429600439966, 'tune_seconds': 1525.4380242000043, 'tune_combos': 144}
+=== [2026-11-05 20:01:12] 2. U-Net epoch cap (A8)
+MONAI-UNet seed 42: stopped at epoch 150, best val-loss epoch 150, final Dice 54.12 IoU 45.36, 38 s
+MONAI-UNet seed 0: stopped at epoch 150, best val-loss epoch 150, final Dice 53.93 IoU 45.32, 36 s
+MONAI-UNet seed 1: stopped at epoch 150, best val-loss epoch 130, final Dice 59.90 IoU 50.08, 37 s
+MONAI-UNet, cap 150: Dice 56.0 ± 3.4
+=== [2026-11-05 20:03:50] 3. pore-level filter
+{'method': 'otsu', 'min_area': 'cross-fitted', 'pore_f1': np.float64(19.41), 'pred_per_image': np.float64(13.27), 'count_error': np.float64(10.37), 'dice': np.float64(32.02), 'porosity_error_pp': np.float64(44.39), 'picks': '1024 1024 1024 1024 1024'}
+{'method': 'adaptive', 'min_area': 'cross-fitted', 'pore_f1': np.float64(28.54), 'pred_per_image': np.float64(10.93), 'count_error': np.float64(9.1), 'dice': np.float64(48.34), 'porosity_error_pp': np.float64(11.18), 'picks': '1024 1024 1024 1024 1024'}
+{'method': 'watershed', 'min_area': 'cross-fitted', 'pore_f1': np.float64(28.29), 'pred_per_image': np.float64(16.04), 'count_error': np.float64(14.64), 'dice': np.float64(47.28), 'porosity_error_pp': np.float64(9.39), 'picks': '256 256 64 256 1024'}
+{'method': 'rf', 'min_area': 'cross-fitted', 'pore_f1': np.float64(25.12), 'pred_per_image': np.float64(19.76), 'count_error': np.float64(13.19), 'dice': np.float64(41.8), 'porosity_error_pp': np.float64(12.41), 'picks': '1024 1024 1024 1024 1024'}
+{'method': 'FPN-R50', 'min_area': 'cross-fitted', 'pore_f1': np.float64(50.89), 'pred_per_image': np.float64(14.88), 'count_error': np.float64(6.54), 'dice': np.float64(66.77), 'porosity_error_pp': np.float64(4.79), 'picks': '256 256 256 256 256'}
+{'method': 'DeepLabV3Plus-R50', 'min_area': 'cross-fitted', 'pore_f1': np.float64(45.54), 'pred_per_image': np.float64(14.38), 'count_error': np.float64(7.06), 'dice': np.float64(65.37), 'porosity_error_pp': np.float64(4.82), 'picks': '256 256 256 256 256'}
+{'method': 'UNet-R50', 'min_area': 'cross-fitted', 'pore_f1': np.float64(50.19), 'pred_per_image': np.float64(15.96), 'count_error': np.float64(7.01), 'dice': np.float64(64.34), 'porosity_error_pp': np.float64(5.75), 'picks': '256 256 256 256 256'}
+{'method': 'MONAI-UNet', 'min_area': 'cross-fitted', 'pore_f1': np.float64(39.96), 'pred_per_image': np.float64(14.31), 'count_error': np.float64(9.57), 'dice': np.float64(59.14), 'porosity_error_pp': np.float64(6.19), 'picks': '1024 1024 256 1024 1024'}
+wrote results\pore_filter.csv
+=== [2026-11-05 20:05:08] 4. summary
+wrote results\phase1_summary.md
+=== [2026-11-05 20:05:12] done

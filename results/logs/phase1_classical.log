@@ -1,0 +1,14 @@
+otsu cv5-f0: Dice mean 34.18 pooled 36.94 pore F1 0.05 porosity err 42.73 pp | {'cpu_ms_per_image': 7.380268024280667}
+otsu cv5-f1: Dice mean 37.61 pooled 37.86 pore F1 0.04 porosity err 45.93 pp | {'cpu_ms_per_image': 7.139603858097241}
+otsu cv5-f2: Dice mean 24.79 pooled 28.43 pore F1 0.02 porosity err 50.49 pp | {'cpu_ms_per_image': 7.040188459751125}
+otsu cv5-f3: Dice mean 19.78 pooled 21.00 pore F1 0.02 porosity err 59.03 pp | {'cpu_ms_per_image': 6.8011479917913675}
+otsu cv5-f4: Dice mean 33.13 pooled 32.57 pore F1 0.08 porosity err 46.65 pp | {'cpu_ms_per_image': 9.157443987205625}
+adaptive cv5-f0: Dice mean 44.45 pooled 45.07 pore F1 0.10 porosity err 10.37 pp | {'sigma': 128, 'offset': 24, 'cpu_ms_per_image': 929.6560199931264}
+adaptive cv5-f1: Dice mean 44.78 pooled 43.95 pore F1 0.09 porosity err 13.87 pp | {'sigma': 128, 'offset': 24, 'cpu_ms_per_image': 1233.412996158362}
+adaptive cv5-f2: Dice mean 36.70 pooled 35.68 pore F1 0.05 porosity err 16.66 pp | {'sigma': 128, 'offset': 24, 'cpu_ms_per_image': 1388.3298653661489}
+adaptive cv5-f3: Dice mean 27.50 pooled 29.24 pore F1 0.04 porosity err 22.79 pp | {'sigma': 128, 'offset': 16, 'cpu_ms_per_image': 1265.7897479832172}
+adaptive cv5-f4: Dice mean 38.16 pooled 42.83 pore F1 0.19 porosity err 10.35 pp | {'sigma': 128, 'offset': 24, 'cpu_ms_per_image': 1346.546407993883}
+rf cv5-f0: Dice mean 43.53 pooled 46.71 pore F1 0.52 porosity err 16.77 pp | {'threshold': 0.55, 'fit_seconds': 74.54764959984459, 'train_pixels': 304000, 'cpu_s_per_image': 16.77491421601735, 'rf_jobs': 8, 'model_mb': 206.6402406692505}
+rf cv5-f1: Dice mean 44.31 pooled 44.71 pore F1 0.53 porosity err 10.43 pp | {'threshold': 0.75, 'fit_seconds': 75.48386409995146, 'train_pixels': 300000, 'cpu_s_per_image': 14.644114407719686, 'rf_jobs': 8, 'model_mb': 234.7336549758911}
+rf cv5-f2: Dice mean 43.64 pooled 43.33 pore F1 0.28 porosity err 15.21 pp | {'threshold': 0.6, 'fit_seconds': 72.99969440000132, 'train_pixels': 304000, 'cpu_s_per_image': 16.33377851924608, 'rf_jobs': 8, 'model_mb': 223.949200630188}
+rf cv5-f3: Dice mean 33.06 pooled 39.02 pore F1 0.34 porosity err 14.66 pp | {'threshold': 0.6, 'fit_seconds': 70.0719773999881, 'train_pixels': 308000, 'cpu_s_per_image': 20.913366035968064, 'rf_jobs': 8, 'model_mb': 208.564679145813}

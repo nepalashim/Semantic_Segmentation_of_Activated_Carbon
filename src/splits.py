@@ -33,6 +33,12 @@ MIN_INLIERS = 10
 SCALE_TOLERANCE = 0.05  # fitted scale must be within 5% of the magnification ratio
 
 
+def load_fold(split: str, fold: int = 0) -> dict[str, list[str]]:
+    """Train/val/test names of one fold of splits/<split>.json (single-split files ignore `fold`)."""
+    folds = json.loads((SPLIT_DIR / f"{split}.json").read_text())
+    return folds[fold] if isinstance(folds, list) else folds
+
+
 def leaked_test_images(split: dict[str, list[str]], min_inliers=MIN_INLIERS) -> set[str]:
     """Test images that duplicate or overlap (data/overlap_pairs.csv) at least one training image."""
     train, test = set(split["train"]), set(split["test"])

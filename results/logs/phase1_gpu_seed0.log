@@ -1,0 +1,83 @@
+=== [2026-11-03 23:01:06] paper recipe, paper split, 3 seeds
+FPN-R50 paper_seed42 seed 42: epochs 45, 69 s, 1.54 Wh | paper metric Dice 67.45 | leaked 72.88 clean 60.54 | native-res Dice mean 69.33 pooled 81.04
+DeepLabV3Plus-R50 paper_seed42 seed 42: epochs 59, 110 s, 2.51 Wh | paper metric Dice 66.50 | leaked 72.85 clean 58.42 | native-res Dice mean 68.94 pooled 79.21
+UNet-R50 paper_seed42 seed 42: epochs 49, 103 s, 2.44 Wh | paper metric Dice 62.40 | leaked 70.16 clean 52.51 | native-res Dice mean 65.71 pooled 75.60
+MONAI-UNet paper_seed42 seed 42: epochs 100, 32 s, 0.53 Wh | paper metric Dice 54.59 | leaked 57.72 clean 50.61 | native-res Dice mean 58.03 pooled 71.16
+FPN-R50 paper_seed42 seed 0: epochs 56, 91 s, 2.06 Wh | paper metric Dice 64.98 | leaked 73.79 clean 53.77 | native-res Dice mean 66.91 pooled 78.68
+DeepLabV3Plus-R50 paper_seed42 seed 0: epochs 69, 126 s, 2.76 Wh | paper metric Dice 64.52 | leaked 73.41 clean 53.20 | native-res Dice mean 66.03 pooled 77.78
+UNet-R50 paper_seed42 seed 0: epochs 52, 110 s, 2.40 Wh | paper metric Dice 66.93 | leaked 73.15 clean 59.02 | native-res Dice mean 70.03 pooled 80.33
+MONAI-UNet paper_seed42 seed 0: epochs 100, 34 s, 0.54 Wh | paper metric Dice 55.74 | leaked 58.43 clean 52.31 | native-res Dice mean 58.98 pooled 74.07
+FPN-R50 paper_seed42 seed 1: epochs 59, 94 s, 2.03 Wh | paper metric Dice 68.93 | leaked 75.38 clean 60.72 | native-res Dice mean 70.34 pooled 80.97
+DeepLabV3Plus-R50 paper_seed42 seed 1: epochs 62, 114 s, 2.49 Wh | paper metric Dice 65.84 | leaked 73.13 clean 56.55 | native-res Dice mean 68.68 pooled 80.28
+UNet-R50 paper_seed42 seed 1: epochs 64, 145 s, 2.76 Wh | paper metric Dice 64.97 | leaked 72.97 clean 54.78 | native-res Dice mean 68.00 pooled 78.87
+MONAI-UNet paper_seed42 seed 1: epochs 100, 35 s, 0.47 Wh | paper metric Dice 56.18 | leaked 59.87 clean 51.48 | native-res Dice mean 59.90 pooled 73.70
+=== [2026-11-03 23:22:08] paper recipe, leak-free cv5, seed 0
+FPN-R50 cv5-f0 seed 0: epochs 28, 43 s, 0.98 Wh | paper metric Dice 48.76 | native-res Dice mean 48.82 pooled 55.26
+FPN-R50 cv5-f1 seed 0: epochs 63, 95 s, 2.25 Wh | paper metric Dice 65.74 | native-res Dice mean 66.72 pooled 69.12
+FPN-R50 cv5-f2 seed 0: epochs 49, 75 s, 1.78 Wh | paper metric Dice 60.51 | native-res Dice mean 61.84 pooled 69.54
+FPN-R50 cv5-f3 seed 0: epochs 93, 150 s, 3.21 Wh | paper metric Dice 51.90 | native-res Dice mean 53.05 pooled 67.72
+FPN-R50 cv5-f4 seed 0: epochs 32, 51 s, 1.10 Wh | paper metric Dice 59.71 | native-res Dice mean 60.15 pooled 72.10
+DeepLabV3Plus-R50 cv5-f0 seed 0: epochs 56, 107 s, 2.25 Wh | paper metric Dice 51.56 | native-res Dice mean 51.59 pooled 59.09
+DeepLabV3Plus-R50 cv5-f1 seed 0: epochs 57, 107 s, 2.27 Wh | paper metric Dice 73.09 | native-res Dice mean 74.45 pooled 78.77
+DeepLabV3Plus-R50 cv5-f2 seed 0: epochs 51, 96 s, 2.03 Wh | paper metric Dice 64.27 | native-res Dice mean 67.35 pooled 71.87
+DeepLabV3Plus-R50 cv5-f3 seed 0: epochs 47, 88 s, 1.88 Wh | paper metric Dice 48.82 | native-res Dice mean 50.34 pooled 63.60
+DeepLabV3Plus-R50 cv5-f4 seed 0: epochs 53, 104 s, 2.01 Wh | paper metric Dice 60.71 | native-res Dice mean 61.32 pooled 73.85
+UNet-R50 cv5-f0 seed 0: epochs 69, 168 s, 2.54 Wh | paper metric Dice 49.14 | native-res Dice mean 49.87 pooled 54.17
+UNet-R50 cv5-f1 seed 0: epochs 52, 124 s, 1.88 Wh | paper metric Dice 69.41 | native-res Dice mean 71.13 pooled 76.68
+UNet-R50 cv5-f2 seed 0: epochs 42, 102 s, 1.54 Wh | paper metric Dice 62.54 | native-res Dice mean 65.89 pooled 72.58
+UNet-R50 cv5-f3 seed 0: epochs 48, 107 s, 2.25 Wh | paper metric Dice 53.21 | native-res Dice mean 55.97 pooled 71.09
+UNet-R50 cv5-f4 seed 0: epochs 30, 64 s, 1.40 Wh | paper metric Dice 60.55 | native-res Dice mean 62.07 pooled 74.20
+skip results\paper_protocol\MONAI-UNet\cv5-f0_seed0.json (exists)
+MONAI-UNet cv5-f1 seed 0: epochs 100, 35 s, 0.53 Wh | paper metric Dice 66.60 | native-res Dice mean 68.83 pooled 74.07
+MONAI-UNet cv5-f2 seed 0: epochs 100, 32 s, 0.52 Wh | paper metric Dice 55.12 | native-res Dice mean 58.89 pooled 68.93
+MONAI-UNet cv5-f3 seed 0: epochs 100, 34 s, 0.54 Wh | paper metric Dice 41.20 | native-res Dice mean 44.87 pooled 56.26
+MONAI-UNet cv5-f4 seed 0: epochs 93, 31 s, 0.48 Wh | paper metric Dice 53.35 | native-res Dice mean 55.88 pooled 67.08
+=== [2026-11-03 23:54:22] our recipe, leak-free cv5, seed 0
+FPN-R50 cv5 fold 0 seed 0
+    epoch   5  loss 0.6052  val Dice 45.98
+    epoch  10  loss 0.7026  val Dice 57.89
+    epoch  15  loss 0.5783  val Dice 66.40
+    epoch  20  loss 0.5130  val Dice 63.66
+    epoch  25  loss 0.4947  val Dice 66.78
+    epoch  30  loss 0.4770  val Dice 62.02
+    epoch  35  loss 0.4604  val Dice 69.86
+    epoch  40  loss 0.4881  val Dice 68.09
+    epoch  45  loss 0.3382  val Dice 73.08
+    epoch  50  loss 0.3484  val Dice 75.56
+    epoch  55  loss 0.3224  val Dice 72.55
+    epoch  60  loss 0.3101  val Dice 73.16
+    epoch  65  loss 0.2801  val Dice 73.85
+    epoch  70  loss 0.2388  val Dice 75.08
+    epoch  75  loss 0.2369  val Dice 74.56
+    epoch  80  loss 0.2347  val Dice 75.61
+    epoch  85  loss 0.2165  val Dice 74.69
+    epoch  90  loss 0.1870  val Dice 73.84
+    epoch  95  loss 0.1972  val Dice 75.57
+    epoch 100  loss 0.1870  val Dice 75.72
+  -> best epoch 100  test Dice mean 63.48  pooled 66.53  pore F1 38.52  porosity err 5.49 pp  | 14.2 min  13.5 Wh  peak 4968 MB
+FPN-R50 cv5 fold 1 seed 0
+    epoch   5  loss 0.8521  val Dice 59.93
+    epoch  10  loss 0.7479  val Dice 57.84
+    epoch  15  loss 0.6397  val Dice 64.37
+    epoch  20  loss 0.6213  val Dice 64.28
+    epoch  25  loss 0.5765  val Dice 52.09
+    epoch  30  loss 0.5269  val Dice 55.54
+    epoch  35  loss 0.5446  val Dice 62.83
+    epoch  40  loss 0.4881  val Dice 57.18
+    epoch  45  loss 0.4764  val Dice 74.16
+    epoch  50  loss 0.5031  val Dice 62.86
+    epoch  55  loss 0.4211  val Dice 61.19
+    epoch  60  loss 0.3908  val Dice 65.43
+    epoch  65  loss 0.4008  val Dice 72.19
+    epoch  70  loss 0.3251  val Dice 60.83
+    epoch  75  loss 0.2970  val Dice 59.61
+    epoch  80  loss 0.3022  val Dice 59.58
+    epoch  85  loss 0.2692  val Dice 61.46
+    epoch  90  loss 0.2912  val Dice 61.52
+    epoch  95  loss 0.2790  val Dice 61.26
+    epoch 100  loss 0.2973  val Dice 61.21
+  -> best epoch 45  test Dice mean 69.86  pooled 77.51  pore F1 36.66  porosity err 4.97 pp  | 12.3 min  11.1 Wh  peak 3369 MB
+FPN-R50 cv5 fold 2 seed 0
+    epoch   5  loss 0.7326  val Dice 48.80
+    epoch  10  loss 0.6035  val Dice 48.07
+    epoch  15  loss 0.5638  val Dice 43.35

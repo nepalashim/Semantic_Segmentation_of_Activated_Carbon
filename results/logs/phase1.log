@@ -1,0 +1,2049 @@
+=== [2026-11-04 23:24:15] 1. classical baselines, cv5
+otsu cv5-f0: Dice mean 34.18 pooled 36.94 pore F1 0.05 porosity err 42.73 pp | {'cpu_ms_per_image': 8.226403997978196}
+otsu cv5-f1: Dice mean 37.61 pooled 37.86 pore F1 0.04 porosity err 45.93 pp | {'cpu_ms_per_image': 7.81677692374125}
+otsu cv5-f2: Dice mean 24.79 pooled 28.43 pore F1 0.02 porosity err 50.49 pp | {'cpu_ms_per_image': 7.834799999657731}
+otsu cv5-f3: Dice mean 19.78 pooled 21.00 pore F1 0.02 porosity err 59.03 pp | {'cpu_ms_per_image': 8.32361999899149}
+otsu cv5-f4: Dice mean 33.13 pooled 32.57 pore F1 0.08 porosity err 46.65 pp | {'cpu_ms_per_image': 9.430700002121739}
+adaptive cv5-f0: Dice mean 48.42 pooled 49.85 pore F1 30.94 porosity err 11.29 pp | {'sigma': 128, 'offset': 4, 'radius': 8, 'cpu_ms_per_image': 649.4190840009833}
+adaptive cv5-f1: Dice mean 57.59 pooled 56.39 pore F1 33.03 porosity err 11.16 pp | {'sigma': 128, 'offset': 4, 'radius': 8, 'cpu_ms_per_image': 663.513715382858}
+adaptive cv5-f2: Dice mean 45.07 pooled 45.71 pore F1 17.35 porosity err 13.96 pp | {'sigma': 128, 'offset': 0, 'radius': 8, 'cpu_ms_per_image': 621.8003192312049}
+adaptive cv5-f3: Dice mean 34.42 pooled 34.00 pore F1 14.04 porosity err 19.31 pp | {'sigma': 128, 'offset': 0, 'radius': 8, 'cpu_ms_per_image': 626.0281840001699}
+adaptive cv5-f4: Dice mean 46.33 pooled 51.28 pore F1 32.00 porosity err 9.40 pp | {'sigma': 128, 'offset': 4, 'radius': 8, 'cpu_ms_per_image': 1210.9912640001858}
+watershed cv5-f0: Dice mean 54.26 pooled 60.33 pore F1 38.11 porosity err 6.79 pp | {'sigma': 1, 'pore_pct': 2, 'solid_pct': 50, 'cpu_ms_per_image': 422.3362359998282}
+watershed cv5-f1: Dice mean 57.40 pooled 64.43 pore F1 40.28 porosity err 8.71 pp | {'sigma': 4, 'pore_pct': 5, 'solid_pct': 50, 'cpu_ms_per_image': 407.0748807694494}
+watershed cv5-f2: Dice mean 51.18 pooled 58.05 pore F1 14.67 porosity err 10.88 pp | {'sigma': 1, 'pore_pct': 5, 'solid_pct': 50, 'cpu_ms_per_image': 430.1821961534398}
+watershed cv5-f3: Dice mean 35.58 pooled 38.92 pore F1 31.54 porosity err 12.29 pp | {'sigma': 1, 'pore_pct': 2, 'solid_pct': 50, 'cpu_ms_per_image': 442.8413000004366}
+watershed cv5-f4: Dice mean 39.71 pooled 46.39 pore F1 35.03 porosity err 8.45 pp | {'sigma': 4, 'pore_pct': 2, 'solid_pct': 50, 'cpu_ms_per_image': 449.2796600010479}
+rf cv5-f0: Dice mean 43.53 pooled 46.71 pore F1 0.52 porosity err 16.77 pp | {'threshold': 0.55, 'fit_seconds': 42.6208106999984, 'train_pixels': 304000, 'cpu_s_per_image': 6.544269347998779, 'rf_jobs': 8, 'model_mb': 206.6402406692505}
+rf cv5-f1: Dice mean 44.31 pooled 44.71 pore F1 0.53 porosity err 10.43 pp | {'threshold': 0.75, 'fit_seconds': 38.85051289999683, 'train_pixels': 300000, 'cpu_s_per_image': 6.639158815386718, 'rf_jobs': 8, 'model_mb': 234.7336549758911}
+rf cv5-f2: Dice mean 43.64 pooled 43.33 pore F1 0.28 porosity err 15.21 pp | {'threshold': 0.6, 'fit_seconds': 39.34884009999223, 'train_pixels': 304000, 'cpu_s_per_image': 6.58197138846243, 'rf_jobs': 8, 'model_mb': 223.949200630188}
+rf cv5-f3: Dice mean 33.06 pooled 39.02 pore F1 0.34 porosity err 14.66 pp | {'threshold': 0.6, 'fit_seconds': 38.81144510000013, 'train_pixels': 308000, 'cpu_s_per_image': 6.644040995999822, 'rf_jobs': 8, 'model_mb': 208.564679145813}
+rf cv5-f4: Dice mean 42.08 pooled 51.08 pore F1 0.86 porosity err 12.14 pp | {'threshold': 0.6, 'fit_seconds': 40.06485409999732, 'train_pixels': 308000, 'cpu_s_per_image': 6.572769723997917, 'rf_jobs': 8, 'model_mb': 197.2635622024536}
+=== [2026-11-05 00:16:40] 2. paper recipe: paper split x 3 seeds, cv5 seed 0
+FPN-R50 paper_seed42 seed 42: epochs 88, 150 s, 2.84 Wh | paper metric Dice 61.78 | leaked 70.13 clean 51.15 | native-res Dice mean 63.48 pooled 77.04
+DeepLabV3Plus-R50 paper_seed42 seed 42: epochs 88, 205 s, 2.84 Wh | paper metric Dice 63.40 | leaked 71.58 clean 52.99 | native-res Dice mean 65.99 pooled 77.37
+UNet-R50 paper_seed42 seed 42: epochs 64, 177 s, 2.35 Wh | paper metric Dice 64.82 | leaked 70.43 clean 57.67 | native-res Dice mean 68.05 pooled 79.88
+MONAI-UNet paper_seed42 seed 42: epochs 100, 44 s, 0.49 Wh | paper metric Dice 54.37 | leaked 57.18 clean 50.78 | native-res Dice mean 57.49 pooled 70.87
+FPN-R50 paper_seed42 seed 0: epochs 45, 92 s, 1.23 Wh | paper metric Dice 66.05 | leaked 73.25 clean 56.88 | native-res Dice mean 67.42 pooled 79.72
+DeepLabV3Plus-R50 paper_seed42 seed 0: epochs 60, 147 s, 1.86 Wh | paper metric Dice 65.81 | leaked 73.74 clean 55.71 | native-res Dice mean 67.14 pooled 79.43
+UNet-R50 paper_seed42 seed 0: epochs 57, 164 s, 2.01 Wh | paper metric Dice 65.67 | leaked 71.40 clean 58.38 | native-res Dice mean 68.88 pooled 80.58
+MONAI-UNet paper_seed42 seed 0: epochs 100, 49 s, 0.48 Wh | paper metric Dice 55.03 | leaked 56.80 clean 52.77 | native-res Dice mean 58.79 pooled 72.86
+FPN-R50 paper_seed42 seed 1: epochs 62, 130 s, 1.63 Wh | paper metric Dice 66.05 | leaked 69.88 clean 61.18 | native-res Dice mean 67.89 pooled 79.78
+DeepLabV3Plus-R50 paper_seed42 seed 1: epochs 54, 134 s, 1.64 Wh | paper metric Dice 63.38 | leaked 72.10 clean 52.28 | native-res Dice mean 65.43 pooled 76.57
+UNet-R50 paper_seed42 seed 1: epochs 42, 121 s, 1.47 Wh | paper metric Dice 60.46 | leaked 67.11 clean 52.00 | native-res Dice mean 63.48 pooled 75.34
+MONAI-UNet paper_seed42 seed 1: epochs 100, 47 s, 0.47 Wh | paper metric Dice 54.56 | leaked 58.70 clean 49.28 | native-res Dice mean 58.04 pooled 71.75
+FPN-R50 cv5-f0 seed 0: epochs 45, 92 s, 1.19 Wh | paper metric Dice 56.41 | native-res Dice mean 57.29 pooled 64.17
+FPN-R50 cv5-f1 seed 0: epochs 41, 84 s, 1.05 Wh | paper metric Dice 66.38 | native-res Dice mean 67.30 pooled 73.64
+FPN-R50 cv5-f2 seed 0: epochs 56, 117 s, 1.42 Wh | paper metric Dice 65.45 | native-res Dice mean 68.25 pooled 77.72
+FPN-R50 cv5-f3 seed 0: epochs 45, 95 s, 1.16 Wh | paper metric Dice 51.73 | native-res Dice mean 52.80 pooled 66.40
+FPN-R50 cv5-f4 seed 0: epochs 43, 91 s, 1.11 Wh | paper metric Dice 59.09 | native-res Dice mean 59.30 pooled 71.34
+DeepLabV3Plus-R50 cv5-f0 seed 0: epochs 56, 140 s, 1.66 Wh | paper metric Dice 51.67 | native-res Dice mean 52.13 pooled 58.07
+DeepLabV3Plus-R50 cv5-f1 seed 0: epochs 37, 91 s, 1.10 Wh | paper metric Dice 69.30 | native-res Dice mean 70.78 pooled 74.59
+DeepLabV3Plus-R50 cv5-f2 seed 0: epochs 58, 142 s, 1.69 Wh | paper metric Dice 63.32 | native-res Dice mean 65.47 pooled 77.31
+DeepLabV3Plus-R50 cv5-f3 seed 0: epochs 46, 116 s, 1.38 Wh | paper metric Dice 52.55 | native-res Dice mean 52.82 pooled 69.66
+DeepLabV3Plus-R50 cv5-f4 seed 0: epochs 58, 145 s, 1.71 Wh | paper metric Dice 58.35 | native-res Dice mean 58.64 pooled 70.16
+UNet-R50 cv5-f0 seed 0: epochs 55, 158 s, 1.86 Wh | paper metric Dice 49.48 | native-res Dice mean 50.19 pooled 55.60
+UNet-R50 cv5-f1 seed 0: epochs 51, 145 s, 1.71 Wh | paper metric Dice 69.48 | native-res Dice mean 70.63 pooled 75.16
+UNet-R50 cv5-f2 seed 0: epochs 58, 167 s, 1.96 Wh | paper metric Dice 64.99 | native-res Dice mean 68.48 pooled 75.18
+UNet-R50 cv5-f3 seed 0: epochs 76, 223 s, 2.58 Wh | paper metric Dice 51.02 | native-res Dice mean 53.73 pooled 60.67
+UNet-R50 cv5-f4 seed 0: epochs 38, 110 s, 1.30 Wh | paper metric Dice 57.95 | native-res Dice mean 59.84 pooled 70.28
+MONAI-UNet cv5-f0 seed 0: epochs 100, 47 s, 0.46 Wh | paper metric Dice 51.76 | native-res Dice mean 54.22 pooled 60.01
+MONAI-UNet cv5-f1 seed 0: epochs 100, 48 s, 0.48 Wh | paper metric Dice 66.90 | native-res Dice mean 68.94 pooled 72.79
+MONAI-UNet cv5-f2 seed 0: epochs 100, 47 s, 0.48 Wh | paper metric Dice 54.45 | native-res Dice mean 58.23 pooled 68.67
+MONAI-UNet cv5-f3 seed 0: epochs 100, 46 s, 0.48 Wh | paper metric Dice 40.80 | native-res Dice mean 44.31 pooled 55.81
+MONAI-UNet cv5-f4 seed 0: epochs 87, 40 s, 0.43 Wh | paper metric Dice 51.13 | native-res Dice mean 53.94 pooled 65.05
+=== [2026-11-05 01:28:20] 3. our recipe: cv5 seed 0
+FPN-R50 cv5 fold 0 seed 0
+    epoch   5  loss 0.8093  val Dice 59.45
+    epoch  10  loss 0.6883  val Dice 63.26
+    epoch  15  loss 0.7039  val Dice 61.65
+    epoch  20  loss 0.6283  val Dice 69.86
+    epoch  25  loss 0.5135  val Dice 69.98
+    epoch  30  loss 0.5343  val Dice 65.17
+    epoch  35  loss 0.5941  val Dice 73.74
+    epoch  40  loss 0.5523  val Dice 72.07
+    epoch  45  loss 0.5195  val Dice 72.53
+    epoch  50  loss 0.5741  val Dice 72.83
+    epoch  55  loss 0.6111  val Dice 71.26
+    epoch  60  loss 0.4928  val Dice 74.57
+    epoch  65  loss 0.4431  val Dice 72.11
+    epoch  70  loss 0.4132  val Dice 75.45
+    epoch  75  loss 0.3645  val Dice 76.07
+    epoch  80  loss 0.3568  val Dice 75.92
+    epoch  85  loss 0.3448  val Dice 74.38
+    epoch  90  loss 0.3308  val Dice 75.43
+    epoch  95  loss 0.3061  val Dice 75.76
+    epoch 100  loss 0.3196  val Dice 75.83
+  -> best epoch 75  test Dice mean 58.54  pooled 64.33  pore F1 36.79  porosity err 7.32 pp  | 13.4 min  11.0 Wh  peak 4969 MB
+FPN-R50 cv5 fold 1 seed 0
+    epoch   5  loss 0.9244  val Dice 50.17
+    epoch  10  loss 0.6970  val Dice 59.31
+    epoch  15  loss 0.7452  val Dice 67.12
+    epoch  20  loss 0.7834  val Dice 61.33
+    epoch  25  loss 0.7750  val Dice 49.65
+    epoch  30  loss 0.6106  val Dice 58.78
+    epoch  35  loss 0.6370  val Dice 67.21
+    epoch  40  loss 0.5847  val Dice 62.81
+    epoch  45  loss 0.5499  val Dice 66.15
+    epoch  50  loss 0.5337  val Dice 64.45
+    epoch  55  loss 0.5286  val Dice 65.96
+    epoch  60  loss 0.5429  val Dice 66.54
+    epoch  65  loss 0.4671  val Dice 70.59
+    epoch  70  loss 0.4515  val Dice 74.27
+    epoch  75  loss 0.4742  val Dice 65.63
+    epoch  80  loss 0.4421  val Dice 66.51
+    epoch  85  loss 0.4290  val Dice 67.24
+    epoch  90  loss 0.3787  val Dice 67.05
+    epoch  95  loss 0.3937  val Dice 68.81
+    epoch 100  loss 0.3869  val Dice 68.82
+  -> best epoch 70  test Dice mean 74.81  pooled 79.42  pore F1 39.26  porosity err 4.75 pp  | 11.5 min  10.5 Wh  peak 3369 MB
+FPN-R50 cv5 fold 2 seed 0
+    epoch   5  loss 0.7294  val Dice 36.40
+    epoch  10  loss 0.6176  val Dice 49.63
+    epoch  15  loss 0.6094  val Dice 46.33
+    epoch  20  loss 0.6096  val Dice 39.95
+    epoch  25  loss 0.5296  val Dice 48.29
+    epoch  30  loss 0.5314  val Dice 50.74
+    epoch  35  loss 0.5072  val Dice 47.77
+    epoch  40  loss 0.5179  val Dice 50.76
+    epoch  45  loss 0.5000  val Dice 43.75
+    epoch  50  loss 0.5003  val Dice 46.87
+    epoch  55  loss 0.4429  val Dice 47.51
+    epoch  60  loss 0.4823  val Dice 55.28
+    epoch  65  loss 0.3866  val Dice 52.76
+    epoch  70  loss 0.3685  val Dice 54.06
+    epoch  75  loss 0.3789  val Dice 59.40
+    epoch  80  loss 0.3340  val Dice 62.87
+    epoch  85  loss 0.3465  val Dice 65.46
+    epoch  90  loss 0.3017  val Dice 65.03
+    epoch  95  loss 0.3249  val Dice 63.64
+    epoch 100  loss 0.2798  val Dice 63.74
+  -> best epoch 85  test Dice mean 74.45  pooled 85.52  pore F1 38.78  porosity err 2.29 pp  | 11.2 min  12.6 Wh  peak 3371 MB
+FPN-R50 cv5 fold 3 seed 0
+    epoch   5  loss 0.7774  val Dice 48.24
+    epoch  10  loss 0.6575  val Dice 55.34
+    epoch  15  loss 0.6016  val Dice 54.47
+    epoch  20  loss 0.5919  val Dice 58.23
+    epoch  25  loss 0.5563  val Dice 58.55
+    epoch  30  loss 0.5838  val Dice 55.81
+    epoch  35  loss 0.5168  val Dice 62.32
+    epoch  40  loss 0.5499  val Dice 58.72
+    epoch  45  loss 0.5350  val Dice 63.03
+    epoch  50  loss 0.4578  val Dice 64.20
+    epoch  55  loss 0.4557  val Dice 63.97
+    epoch  60  loss 0.5003  val Dice 61.85
+    epoch  65  loss 0.4245  val Dice 64.55
+    epoch  70  loss 0.3518  val Dice 64.78
+    epoch  75  loss 0.3293  val Dice 62.77
+    epoch  80  loss 0.3879  val Dice 63.00
+    epoch  85  loss 0.3211  val Dice 63.40
+    epoch  90  loss 0.3169  val Dice 64.65
+    epoch  95  loss 0.3506  val Dice 64.59
+    epoch 100  loss 0.3087  val Dice 64.67
+  -> best epoch 70  test Dice mean 58.66  pooled 71.31  pore F1 33.75  porosity err 4.21 pp  | 11.8 min  10.8 Wh  peak 3373 MB
+FPN-R50 cv5 fold 4 seed 0
+    epoch   5  loss 0.7732  val Dice 47.87
+    epoch  10  loss 0.6143  val Dice 45.10
+    epoch  15  loss 0.7281  val Dice 55.73
+    epoch  20  loss 0.6009  val Dice 52.60
+    epoch  25  loss 0.4988  val Dice 51.40
+    epoch  30  loss 0.5598  val Dice 53.48
+    epoch  35  loss 0.5439  val Dice 58.24
+    epoch  40  loss 0.4938  val Dice 49.14
+    epoch  45  loss 0.4508  val Dice 58.63
+    epoch  50  loss 0.4057  val Dice 58.08
+    epoch  55  loss 0.4653  val Dice 56.51
+    epoch  60  loss 0.3854  val Dice 54.31
+    epoch  65  loss 0.3407  val Dice 61.01
+    epoch  70  loss 0.4267  val Dice 58.48
+    epoch  75  loss 0.3327  val Dice 60.32
+    epoch  80  loss 0.3342  val Dice 62.50
+    epoch  85  loss 0.2955  val Dice 64.98
+    epoch  90  loss 0.2555  val Dice 64.32
+    epoch  95  loss 0.2978  val Dice 64.77
+    epoch 100  loss 0.2953  val Dice 64.66
+  -> best epoch 85  test Dice mean 66.62  pooled 73.27  pore F1 46.35  porosity err 5.48 pp  | 11.1 min  12.8 Wh  peak 3371 MB
+DeepLabV3Plus-R50 cv5 fold 0 seed 0
+    epoch   5  loss 0.8849  val Dice 63.42
+    epoch  10  loss 0.7875  val Dice 64.59
+    epoch  15  loss 0.6733  val Dice 32.30
+    epoch  20  loss 0.6805  val Dice 63.81
+    epoch  25  loss 0.6160  val Dice 69.38
+    epoch  30  loss 0.6480  val Dice 68.14
+    epoch  35  loss 0.6747  val Dice 65.40
+    epoch  40  loss 0.5959  val Dice 73.26
+    epoch  45  loss 0.6454  val Dice 73.07
+    epoch  50  loss 0.5281  val Dice 71.29
+    epoch  55  loss 0.5242  val Dice 72.95
+    epoch  60  loss 0.6008  val Dice 71.72
+    epoch  65  loss 0.5063  val Dice 71.47
+    epoch  70  loss 0.5572  val Dice 76.35
+    epoch  75  loss 0.4459  val Dice 73.15
+    epoch  80  loss 0.4484  val Dice 75.58
+    epoch  85  loss 0.4289  val Dice 74.70
+    epoch  90  loss 0.4259  val Dice 74.13
+    epoch  95  loss 0.4137  val Dice 71.92
+    epoch 100  loss 0.3738  val Dice 72.39
+  -> best epoch 70  test Dice mean 53.69  pooled 57.68  pore F1 27.60  porosity err 7.52 pp  | 13.3 min  14.6 Wh  peak 5671 MB
+DeepLabV3Plus-R50 cv5 fold 1 seed 0
+    epoch   5  loss 0.8512  val Dice 57.43
+    epoch  10  loss 0.7195  val Dice 60.55
+    epoch  15  loss 0.7969  val Dice 53.78
+    epoch  20  loss 0.7680  val Dice 56.95
+    epoch  25  loss 0.6635  val Dice 65.34
+    epoch  30  loss 0.6206  val Dice 59.62
+    epoch  35  loss 0.6148  val Dice 55.83
+    epoch  40  loss 0.5758  val Dice 62.85
+    epoch  45  loss 0.6174  val Dice 66.40
+    epoch  50  loss 0.5657  val Dice 61.90
+    epoch  55  loss 0.5949  val Dice 62.43
+    epoch  60  loss 0.5546  val Dice 67.31
+    epoch  65  loss 0.5453  val Dice 63.54
+    epoch  70  loss 0.5552  val Dice 68.38
+    epoch  75  loss 0.5024  val Dice 69.22
+    epoch  80  loss 0.4640  val Dice 70.57
+    epoch  85  loss 0.4413  val Dice 70.13
+    epoch  90  loss 0.4097  val Dice 69.24
+    epoch  95  loss 0.4531  val Dice 70.22
+    epoch 100  loss 0.4273  val Dice 68.17
+  -> best epoch 80  test Dice mean 77.56  pooled 82.32  pore F1 34.31  porosity err 3.99 pp  | 13.4 min  12.2 Wh  peak 3403 MB
+DeepLabV3Plus-R50 cv5 fold 2 seed 0
+    epoch   5  loss 0.7353  val Dice 40.24
+    epoch  10  loss 0.7000  val Dice 42.95
+    epoch  15  loss 0.7143  val Dice 48.18
+    epoch  20  loss 0.6542  val Dice 45.87
+    epoch  25  loss 0.6030  val Dice 44.90
+    epoch  30  loss 0.5672  val Dice 53.00
+    epoch  35  loss 0.5091  val Dice 53.79
+    epoch  40  loss 0.6215  val Dice 49.15
+    epoch  45  loss 0.5186  val Dice 50.67
+    epoch  50  loss 0.5635  val Dice 56.19
+    epoch  55  loss 0.6021  val Dice 53.57
+    epoch  60  loss 0.4407  val Dice 56.03
+    epoch  65  loss 0.4256  val Dice 56.60
+    epoch  70  loss 0.4695  val Dice 56.31
+    epoch  75  loss 0.4069  val Dice 58.12
+    epoch  80  loss 0.4137  val Dice 62.35
+    epoch  85  loss 0.3733  val Dice 61.69
+    epoch  90  loss 0.3833  val Dice 62.54
+    epoch  95  loss 0.3773  val Dice 63.53
+    epoch 100  loss 0.3670  val Dice 63.55
+  -> best epoch 100  test Dice mean 74.60  pooled 82.99  pore F1 30.67  porosity err 2.76 pp  | 13.0 min  14.6 Wh  peak 3402 MB
+DeepLabV3Plus-R50 cv5 fold 3 seed 0
+    epoch   5  loss 0.7529  val Dice 45.27
+    epoch  10  loss 0.7267  val Dice 38.98
+    epoch  15  loss 0.6827  val Dice 51.10
+    epoch  20  loss 0.7032  val Dice 42.39
+    epoch  25  loss 0.6489  val Dice 55.05
+    epoch  30  loss 0.5619  val Dice 51.62
+    epoch  35  loss 0.5581  val Dice 57.60
+    epoch  40  loss 0.5669  val Dice 58.37
+    epoch  45  loss 0.6092  val Dice 62.80
+    epoch  50  loss 0.4784  val Dice 61.21
+    epoch  55  loss 0.5049  val Dice 59.70
+    epoch  60  loss 0.5355  val Dice 62.55
+    epoch  65  loss 0.4496  val Dice 61.87
+    epoch  70  loss 0.3965  val Dice 62.96
+    epoch  75  loss 0.3897  val Dice 62.74
+    epoch  80  loss 0.3953  val Dice 62.96
+    epoch  85  loss 0.3544  val Dice 64.83
+    epoch  90  loss 0.3510  val Dice 64.21
+    epoch  95  loss 0.3349  val Dice 65.01
+    epoch 100  loss 0.3511  val Dice 64.33
+  -> best epoch 95  test Dice mean 61.96  pooled 70.50  pore F1 30.75  porosity err 2.60 pp  | 13.0 min  14.6 Wh  peak 3404 MB
+DeepLabV3Plus-R50 cv5 fold 4 seed 0
+    epoch   5  loss 0.8041  val Dice 39.66
+    epoch  10  loss 0.7198  val Dice 44.08
+    epoch  15  loss 0.6787  val Dice 44.42
+    epoch  20  loss 0.5680  val Dice 50.29
+    epoch  25  loss 0.6333  val Dice 48.28
+    epoch  30  loss 0.5908  val Dice 41.00
+    epoch  35  loss 0.5404  val Dice 44.42
+    epoch  40  loss 0.4652  val Dice 49.60
+    epoch  45  loss 0.5104  val Dice 53.77
+    epoch  50  loss 0.4627  val Dice 53.38
+    epoch  55  loss 0.4428  val Dice 52.94
+    epoch  60  loss 0.4637  val Dice 52.32
+    epoch  65  loss 0.3734  val Dice 58.60
+    epoch  70  loss 0.3966  val Dice 56.67
+    epoch  75  loss 0.3401  val Dice 56.10
+    epoch  80  loss 0.3847  val Dice 57.32
+    epoch  85  loss 0.3486  val Dice 57.17
+    epoch  90  loss 0.3396  val Dice 56.77
+    epoch  95  loss 0.3520  val Dice 58.81
+    epoch 100  loss 0.3366  val Dice 58.32
+  -> best epoch 95  test Dice mean 62.20  pooled 71.08  pore F1 41.62  porosity err 5.52 pp  | 13.8 min  12.5 Wh  peak 3403 MB
+UNet-R50 cv5 fold 0 seed 0
+    epoch   5  loss 0.9116  val Dice 59.97
+    epoch  10  loss 0.8103  val Dice 56.28
+    epoch  15  loss 0.7614  val Dice 65.42
+    epoch  20  loss 0.6950  val Dice 60.57
+    epoch  25  loss 0.6475  val Dice 57.96
+    epoch  30  loss 0.6341  val Dice 67.95
+    epoch  35  loss 0.5936  val Dice 68.00
+    epoch  40  loss 0.6841  val Dice 60.87
+    epoch  45  loss 0.5382  val Dice 65.61
+    epoch  50  loss 0.5370  val Dice 63.92
+    epoch  55  loss 0.5314  val Dice 70.03
+    epoch  60  loss 0.4840  val Dice 69.54
+    epoch  65  loss 0.5206  val Dice 70.12
+    epoch  70  loss 0.4352  val Dice 69.88
+    epoch  75  loss 0.4529  val Dice 69.04
+    epoch  80  loss 0.4184  val Dice 69.89
+    epoch  85  loss 0.3980  val Dice 70.09
+    epoch  90  loss 0.3468  val Dice 70.76
+    epoch  95  loss 0.4084  val Dice 71.10
+    epoch 100  loss 0.3653  val Dice 71.49
+  -> best epoch 100  test Dice mean 59.12  pooled 61.44  pore F1 28.98  porosity err 7.35 pp  | 16.9 min  18.0 Wh  peak 4693 MB
+UNet-R50 cv5 fold 1 seed 0
+    epoch   5  loss 0.9193  val Dice 47.85
+    epoch  10  loss 0.7935  val Dice 56.30
+    epoch  15  loss 0.8660  val Dice 60.72
+    epoch  20  loss 0.7596  val Dice 50.89
+    epoch  25  loss 0.6994  val Dice 59.59
+    epoch  30  loss 0.6941  val Dice 64.19
+    epoch  35  loss 0.6796  val Dice 63.94
+    epoch  40  loss 0.5968  val Dice 64.17
+    epoch  45  loss 0.6635  val Dice 64.68
+    epoch  50  loss 0.6911  val Dice 66.45
+    epoch  55  loss 0.6333  val Dice 61.96
+    epoch  60  loss 0.5890  val Dice 58.56
+    epoch  65  loss 0.5774  val Dice 63.21
+    epoch  70  loss 0.5012  val Dice 62.84
+    epoch  75  loss 0.5243  val Dice 67.41
+    epoch  80  loss 0.4739  val Dice 65.04
+    epoch  85  loss 0.5055  val Dice 67.48
+    epoch  90  loss 0.4255  val Dice 67.33
+    epoch  95  loss 0.4464  val Dice 67.81
+    epoch 100  loss 0.4458  val Dice 67.04
+  -> best epoch 95  test Dice mean 73.92  pooled 77.45  pore F1 22.59  porosity err 4.29 pp  | 16.8 min  15.3 Wh  peak 3677 MB
+UNet-R50 cv5 fold 2 seed 0
+    epoch   5  loss 0.8006  val Dice 42.46
+    epoch  10  loss 0.7598  val Dice 38.99
+    epoch  15  loss 0.7241  val Dice 37.17
+    epoch  20  loss 0.6602  val Dice 42.69
+    epoch  25  loss 0.6211  val Dice 44.90
+    epoch  30  loss 0.6000  val Dice 47.19
+    epoch  35  loss 0.6093  val Dice 49.94
+    epoch  40  loss 0.6173  val Dice 44.02
+    epoch  45  loss 0.5965  val Dice 54.10
+    epoch  50  loss 0.5779  val Dice 53.72
+    epoch  55  loss 0.5342  val Dice 50.82
+    epoch  60  loss 0.5029  val Dice 52.47
+    epoch  65  loss 0.4531  val Dice 53.94
+    epoch  70  loss 0.4730  val Dice 55.34
+    epoch  75  loss 0.4474  val Dice 57.61
+    epoch  80  loss 0.4288  val Dice 57.17
+    epoch  85  loss 0.4230  val Dice 57.64
+    epoch  90  loss 0.3898  val Dice 60.00
+    epoch  95  loss 0.3917  val Dice 59.68
+    epoch 100  loss 0.3887  val Dice 59.43
+  -> best epoch 90  test Dice mean 68.66  pooled 73.80  pore F1 21.70  porosity err 4.85 pp  | 17.2 min  15.7 Wh  peak 3675 MB
+UNet-R50 cv5 fold 3 seed 0
+    epoch   5  loss 0.8578  val Dice 38.52
+    epoch  10  loss 0.7461  val Dice 52.27
+    epoch  15  loss 0.7558  val Dice 46.61
+    epoch  20  loss 0.7808  val Dice 51.81
+    epoch  25  loss 0.6865  val Dice 48.87
+    epoch  30  loss 0.6073  val Dice 57.94
+    epoch  35  loss 0.6315  val Dice 57.69
+    epoch  40  loss 0.6202  val Dice 55.80
+    epoch  45  loss 0.5919  val Dice 59.62
+    epoch  50  loss 0.5788  val Dice 55.04
+    epoch  55  loss 0.5537  val Dice 55.23
+    epoch  60  loss 0.4570  val Dice 57.50
+    epoch  65  loss 0.4383  val Dice 60.87
+    epoch  70  loss 0.4775  val Dice 59.73
+    epoch  75  loss 0.4261  val Dice 61.23
+    epoch  80  loss 0.3919  val Dice 59.90
+    epoch  85  loss 0.3847  val Dice 61.26
+    epoch  90  loss 0.4032  val Dice 60.77
+    epoch  95  loss 0.3543  val Dice 61.01
+    epoch 100  loss 0.3763  val Dice 62.21
+  -> best epoch 100  test Dice mean 57.17  pooled 66.45  pore F1 22.04  porosity err 5.03 pp  | 17.2 min  15.7 Wh  peak 3676 MB
+UNet-R50 cv5 fold 4 seed 0
+    epoch   5  loss 0.7720  val Dice 44.34
+    epoch  10  loss 0.6655  val Dice 44.69
+    epoch  15  loss 0.6871  val Dice 37.54
+    epoch  20  loss 0.6399  val Dice 46.03
+    epoch  25  loss 0.6106  val Dice 49.30
+    epoch  30  loss 0.6309  val Dice 42.20
+    epoch  35  loss 0.5414  val Dice 41.07
+    epoch  40  loss 0.5858  val Dice 50.60
+    epoch  45  loss 0.5565  val Dice 53.94
+    epoch  50  loss 0.4798  val Dice 53.47
+    epoch  55  loss 0.5098  val Dice 51.24
+    epoch  60  loss 0.4461  val Dice 54.80
+    epoch  65  loss 0.4554  val Dice 53.69
+    epoch  70  loss 0.4021  val Dice 55.04
+    epoch  75  loss 0.3801  val Dice 51.57
+    epoch  80  loss 0.3913  val Dice 53.75
+    epoch  85  loss 0.3013  val Dice 53.68
+    epoch  90  loss 0.3528  val Dice 54.68
+    epoch  95  loss 0.3469  val Dice 54.98
+    epoch 100  loss 0.3571  val Dice 55.42
+  -> best epoch 100  test Dice mean 61.81  pooled 67.79  pore F1 43.79  porosity err 8.24 pp  | 17.2 min  15.7 Wh  peak 3677 MB
+MONAI-UNet cv5 fold 0 seed 0
+    epoch   5  loss 1.4466  val Dice 43.77
+    epoch  10  loss 1.3743  val Dice 59.66
+    epoch  15  loss 1.3388  val Dice 62.75
+    epoch  20  loss 1.2605  val Dice 67.96
+    epoch  25  loss 1.2054  val Dice 61.50
+    epoch  30  loss 1.1319  val Dice 67.90
+    epoch  35  loss 1.1037  val Dice 65.14
+    epoch  40  loss 1.0620  val Dice 68.72
+    epoch  45  loss 1.0221  val Dice 68.21
+    epoch  50  loss 1.0113  val Dice 65.61
+    epoch  55  loss 0.9594  val Dice 69.53
+    epoch  60  loss 0.9289  val Dice 68.11
+    epoch  65  loss 0.9096  val Dice 66.80
+    epoch  70  loss 0.8368  val Dice 70.72
+    epoch  75  loss 0.8464  val Dice 68.23
+    epoch  80  loss 0.7927  val Dice 69.03
+    epoch  85  loss 0.8205  val Dice 69.36
+    epoch  90  loss 0.7780  val Dice 68.65
+    epoch  95  loss 0.8176  val Dice 69.22
+    epoch 100  loss 0.8026  val Dice 69.28
+  -> best epoch 70  test Dice mean 57.13  pooled 61.56  pore F1 0.41  porosity err 9.31 pp  | 3.1 min  3.6 Wh  peak 4275 MB
+MONAI-UNet cv5 fold 1 seed 0
+    epoch   5  loss 1.4123  val Dice 31.38
+    epoch  10  loss 1.3389  val Dice 44.84
+    epoch  15  loss 1.2795  val Dice 47.42
+    epoch  20  loss 1.2109  val Dice 47.75
+    epoch  25  loss 1.1661  val Dice 49.59
+    epoch  30  loss 1.1338  val Dice 53.29
+    epoch  35  loss 1.1023  val Dice 52.60
+    epoch  40  loss 1.0476  val Dice 50.35
+    epoch  45  loss 1.0228  val Dice 52.76
+    epoch  50  loss 0.9982  val Dice 53.65
+    epoch  55  loss 1.0047  val Dice 54.22
+    epoch  60  loss 0.9391  val Dice 56.67
+    epoch  65  loss 0.9237  val Dice 57.08
+    epoch  70  loss 0.8938  val Dice 58.60
+    epoch  75  loss 0.8855  val Dice 53.99
+    epoch  80  loss 0.8795  val Dice 56.27
+    epoch  85  loss 0.8721  val Dice 57.13
+    epoch  90  loss 0.8506  val Dice 56.53
+    epoch  95  loss 0.8591  val Dice 57.38
+    epoch 100  loss 0.8451  val Dice 57.67
+  -> best epoch 70  test Dice mean 69.34  pooled 79.56  pore F1 0.77  porosity err 5.01 pp  | 2.8 min  3.5 Wh  peak 576 MB
+MONAI-UNet cv5 fold 2 seed 0
+    epoch   5  loss 1.3426  val Dice 25.09
+    epoch  10  loss 1.2509  val Dice 33.15
+    epoch  15  loss 1.1750  val Dice 33.27
+    epoch  20  loss 1.1050  val Dice 32.83
+    epoch  25  loss 1.0439  val Dice 37.67
+    epoch  30  loss 1.0205  val Dice 40.79
+    epoch  35  loss 0.9741  val Dice 38.27
+    epoch  40  loss 0.9353  val Dice 38.10
+    epoch  45  loss 0.9400  val Dice 44.31
+    epoch  50  loss 0.8869  val Dice 43.92
+    epoch  55  loss 0.8482  val Dice 48.14
+    epoch  60  loss 0.8430  val Dice 45.26
+    epoch  65  loss 0.7891  val Dice 49.65
+    epoch  70  loss 0.7751  val Dice 49.91
+    epoch  75  loss 0.7965  val Dice 51.88
+    epoch  80  loss 0.7680  val Dice 52.80
+    epoch  85  loss 0.7552  val Dice 50.99
+    epoch  90  loss 0.7372  val Dice 50.63
+    epoch  95  loss 0.7727  val Dice 52.11
+    epoch 100  loss 0.7333  val Dice 52.08
+  -> best epoch 80  test Dice mean 61.49  pooled 75.08  pore F1 1.44  porosity err 5.52 pp  | 2.9 min  3.6 Wh  peak 589 MB
+MONAI-UNet cv5 fold 3 seed 0
+    epoch   5  loss 1.3480  val Dice 40.40
+    epoch  10  loss 1.2622  val Dice 46.97
+    epoch  15  loss 1.1934  val Dice 50.12
+    epoch  20  loss 1.1380  val Dice 50.51
+    epoch  25  loss 1.0854  val Dice 50.45
+    epoch  30  loss 1.0480  val Dice 53.65
+    epoch  35  loss 0.9877  val Dice 52.54
+    epoch  40  loss 0.9867  val Dice 52.92
+    epoch  45  loss 0.9546  val Dice 53.04
+    epoch  50  loss 0.9142  val Dice 53.48
+    epoch  55  loss 0.8961  val Dice 52.91
+    epoch  60  loss 0.8809  val Dice 53.63
+    epoch  65  loss 0.8455  val Dice 55.88
+    epoch  70  loss 0.8096  val Dice 53.75
+    epoch  75  loss 0.8778  val Dice 55.12
+    epoch  80  loss 0.8210  val Dice 54.70
+    epoch  85  loss 0.8238  val Dice 56.64
+    epoch  90  loss 0.7486  val Dice 55.70
+    epoch  95  loss 0.8240  val Dice 56.27
+    epoch 100  loss 0.8153  val Dice 56.34
+  -> best epoch 85  test Dice mean 50.84  pooled 65.45  pore F1 0.55  porosity err 4.82 pp  | 2.9 min  3.6 Wh  peak 562 MB
+MONAI-UNet cv5 fold 4 seed 0
+    epoch   5  loss 1.4066  val Dice 41.30
+    epoch  10  loss 1.3233  val Dice 53.74
+    epoch  15  loss 1.2887  val Dice 51.19
+    epoch  20  loss 1.2561  val Dice 50.22
+    epoch  25  loss 1.1701  val Dice 51.57
+    epoch  30  loss 1.0895  val Dice 50.27
+    epoch  35  loss 1.0871  val Dice 54.69
+    epoch  40  loss 1.0681  val Dice 51.75
+    epoch  45  loss 1.0240  val Dice 53.44
+    epoch  50  loss 0.9740  val Dice 55.11
+    epoch  55  loss 0.9255  val Dice 56.16
+    epoch  60  loss 0.9453  val Dice 54.49
+    epoch  65  loss 0.9028  val Dice 55.76
+    epoch  70  loss 0.8853  val Dice 56.03
+    epoch  75  loss 0.8661  val Dice 55.60
+    epoch  80  loss 0.8385  val Dice 54.66
+    epoch  85  loss 0.8134  val Dice 55.64
+    epoch  90  loss 0.8218  val Dice 55.59
+    epoch  95  loss 0.8224  val Dice 55.82
+    epoch 100  loss 0.8164  val Dice 55.56
+  -> best epoch 55  test Dice mean 54.55  pooled 63.74  pore F1 0.90  porosity err 7.69 pp  | 2.9 min  3.6 Wh  peak 574 MB
+=== [2026-11-05 05:16:28] 4. inference cost, then first summary
+{'model': 'FPN-R50', 'input': 'native', 'shape': '1x1x896x1280', 'params': 26109761, 'gflops': 268.92, 'cpu_ms_1threads': 2947.356, 'cpu_ms_allthreads': 705.459, 'gpu_ms': 44.21, 'gpu_peak_mb': 719.806, 'cpu_threads_all': 16, 'commit': '0f335543a9e72bf84cbd91dc4f75d061604d0cd7'}
+{'model': 'FPN-R50', 'input': 'paper', 'shape': '1x3x256x256', 'params': 26116033, 'gflops': 15.572, 'cpu_ms_1threads': 178.502, 'cpu_ms_allthreads': 59.561, 'gpu_ms': 7.78, 'gpu_peak_mb': 138.423, 'cpu_threads_all': 16, 'commit': '0f335543a9e72bf84cbd91dc4f75d061604d0cd7'}
+{'model': 'DeepLabV3Plus-R50', 'input': 'native', 'shape': '1x1x896x1280', 'params': 26671313, 'gflops': 316.311, 'cpu_ms_1threads': 3410.507, 'cpu_ms_allthreads': 853.384, 'gpu_ms': 50.504, 'gpu_peak_mb': 663.381, 'cpu_threads_all': 16, 'commit': '0f335543a9e72bf84cbd91dc4f75d061604d0cd7'}
+{'model': 'DeepLabV3Plus-R50', 'input': 'paper', 'shape': '1x3x256x256', 'params': 26677585, 'gflops': 18.281, 'cpu_ms_1threads': 194.411, 'cpu_ms_allthreads': 61.185, 'gpu_ms': 10.105, 'gpu_peak_mb': 138.775, 'cpu_threads_all': 16, 'commit': '0f335543a9e72bf84cbd91dc4f75d061604d0cd7'}
+{'model': 'UNet-R50', 'input': 'native', 'shape': '1x1x896x1280', 'params': 32514833, 'gflops': 368.543, 'cpu_ms_1threads': 3616.183, 'cpu_ms_allthreads': 861.204, 'gpu_ms': 57.755, 'gpu_peak_mb': 793.06, 'cpu_threads_all': 16, 'commit': '0f335543a9e72bf84cbd91dc4f75d061604d0cd7'}
+{'model': 'UNet-R50', 'input': 'paper', 'shape': '1x3x256x256', 'params': 32521105, 'gflops': 21.265, 'cpu_ms_1threads': 224.183, 'cpu_ms_allthreads': 68.244, 'gpu_ms': 7.106, 'gpu_peak_mb': 175.787, 'cpu_threads_all': 16, 'commit': '0f335543a9e72bf84cbd91dc4f75d061604d0cd7'}
+{'model': 'MONAI-UNet', 'input': 'native', 'shape': '1x1x896x1280', 'params': 1624844, 'gflops': 26.408, 'cpu_ms_1threads': 373.319, 'cpu_ms_allthreads': 102.986, 'gpu_ms': 11.358, 'gpu_peak_mb': 122.964, 'cpu_threads_all': 16, 'commit': '0f335543a9e72bf84cbd91dc4f75d061604d0cd7'}
+{'model': 'MONAI-UNet', 'input': 'paper', 'shape': '1x3x256x256', 'params': 1625420, 'gflops': 1.528, 'cpu_ms_1threads': 22.923, 'cpu_ms_allthreads': 11.144, 'gpu_ms': 5.157, 'gpu_peak_mb': 12.966, 'cpu_threads_all': 16, 'commit': '0f335543a9e72bf84cbd91dc4f75d061604d0cd7'}
+wrote results\phase1_summary.md
+=== [2026-11-05 05:19:52] 5. cv5 seeds 1 and 2: paper recipe, then ours
+FPN-R50 cv5-f0 seed 1: epochs 57, 86 s, 1.93 Wh | paper metric Dice 55.67 | native-res Dice mean 56.29 pooled 63.13
+FPN-R50 cv5-f1 seed 1: epochs 44, 66 s, 1.51 Wh | paper metric Dice 65.76 | native-res Dice mean 66.35 pooled 68.68
+FPN-R50 cv5-f2 seed 1: epochs 37, 56 s, 1.29 Wh | paper metric Dice 63.67 | native-res Dice mean 65.79 pooled 73.86
+FPN-R50 cv5-f3 seed 1: epochs 43, 66 s, 1.52 Wh | paper metric Dice 48.78 | native-res Dice mean 49.75 pooled 63.88
+FPN-R50 cv5-f4 seed 1: epochs 39, 59 s, 1.38 Wh | paper metric Dice 61.09 | native-res Dice mean 61.55 pooled 72.68
+DeepLabV3Plus-R50 cv5-f0 seed 1: epochs 46, 82 s, 1.90 Wh | paper metric Dice 50.65 | native-res Dice mean 50.98 pooled 58.97
+DeepLabV3Plus-R50 cv5-f1 seed 1: epochs 46, 80 s, 1.88 Wh | paper metric Dice 72.92 | native-res Dice mean 74.50 pooled 80.79
+DeepLabV3Plus-R50 cv5-f2 seed 1: epochs 34, 59 s, 1.40 Wh | paper metric Dice 67.17 | native-res Dice mean 70.33 pooled 78.74
+DeepLabV3Plus-R50 cv5-f3 seed 1: epochs 48, 86 s, 2.01 Wh | paper metric Dice 52.15 | native-res Dice mean 53.17 pooled 68.68
+DeepLabV3Plus-R50 cv5-f4 seed 1: epochs 29, 51 s, 1.20 Wh | paper metric Dice 57.07 | native-res Dice mean 57.07 pooled 72.12
+UNet-R50 cv5-f0 seed 1: epochs 55, 112 s, 2.62 Wh | paper metric Dice 49.78 | native-res Dice mean 50.69 pooled 55.02
+UNet-R50 cv5-f1 seed 1: epochs 57, 116 s, 2.53 Wh | paper metric Dice 65.70 | native-res Dice mean 67.23 pooled 64.19
+UNet-R50 cv5-f2 seed 1: epochs 51, 105 s, 2.29 Wh | paper metric Dice 59.94 | native-res Dice mean 63.48 pooled 71.16
+UNet-R50 cv5-f3 seed 1: epochs 40, 83 s, 1.81 Wh | paper metric Dice 51.10 | native-res Dice mean 54.28 pooled 62.75
+UNet-R50 cv5-f4 seed 1: epochs 52, 108 s, 2.36 Wh | paper metric Dice 58.47 | native-res Dice mean 60.57 pooled 73.13
+MONAI-UNet cv5-f0 seed 1: epochs 90, 23 s, 0.41 Wh | paper metric Dice 52.64 | native-res Dice mean 54.83 pooled 60.29
+MONAI-UNet cv5-f1 seed 1: epochs 100, 25 s, 0.45 Wh | paper metric Dice 66.53 | native-res Dice mean 68.57 pooled 74.30
+MONAI-UNet cv5-f2 seed 1: epochs 100, 24 s, 0.45 Wh | paper metric Dice 51.46 | native-res Dice mean 55.31 pooled 66.79
+MONAI-UNet cv5-f3 seed 1: epochs 100, 25 s, 0.45 Wh | paper metric Dice 40.46 | native-res Dice mean 43.96 pooled 56.12
+MONAI-UNet cv5-f4 seed 1: epochs 100, 25 s, 0.45 Wh | paper metric Dice 55.16 | native-res Dice mean 57.81 pooled 67.90
+FPN-R50 cv5-f0 seed 2: epochs 45, 68 s, 1.57 Wh | paper metric Dice 49.64 | native-res Dice mean 50.22 pooled 55.18
+FPN-R50 cv5-f1 seed 2: epochs 27, 40 s, 0.93 Wh | paper metric Dice 62.26 | native-res Dice mean 63.11 pooled 64.59
+FPN-R50 cv5-f2 seed 2: epochs 46, 70 s, 1.62 Wh | paper metric Dice 67.67 | native-res Dice mean 70.33 pooled 81.63
+FPN-R50 cv5-f3 seed 2: epochs 37, 56 s, 1.31 Wh | paper metric Dice 49.30 | native-res Dice mean 51.02 pooled 63.29
+FPN-R50 cv5-f4 seed 2: epochs 54, 82 s, 1.92 Wh | paper metric Dice 60.43 | native-res Dice mean 60.82 pooled 72.95
+DeepLabV3Plus-R50 cv5-f0 seed 2: epochs 58, 101 s, 2.38 Wh | paper metric Dice 52.60 | native-res Dice mean 52.54 pooled 58.04
+DeepLabV3Plus-R50 cv5-f1 seed 2: epochs 43, 75 s, 1.65 Wh | paper metric Dice 70.24 | native-res Dice mean 71.51 pooled 74.99
+DeepLabV3Plus-R50 cv5-f2 seed 2: epochs 38, 67 s, 1.47 Wh | paper metric Dice 67.09 | native-res Dice mean 70.19 pooled 79.25
+DeepLabV3Plus-R50 cv5-f3 seed 2: epochs 45, 81 s, 1.77 Wh | paper metric Dice 49.60 | native-res Dice mean 51.52 pooled 66.80
+DeepLabV3Plus-R50 cv5-f4 seed 2: epochs 38, 68 s, 1.49 Wh | paper metric Dice 54.56 | native-res Dice mean 55.25 pooled 67.89
+UNet-R50 cv5-f0 seed 2: epochs 46, 95 s, 2.06 Wh | paper metric Dice 51.62 | native-res Dice mean 53.02 pooled 57.61
+UNet-R50 cv5-f1 seed 2: epochs 54, 109 s, 2.40 Wh | paper metric Dice 64.41 | native-res Dice mean 66.23 pooled 66.14
+UNet-R50 cv5-f2 seed 2: epochs 42, 86 s, 1.88 Wh | paper metric Dice 66.17 | native-res Dice mean 69.19 pooled 79.20
+UNet-R50 cv5-f3 seed 2: epochs 60, 125 s, 2.72 Wh | paper metric Dice 52.80 | native-res Dice mean 54.87 pooled 65.41
+UNet-R50 cv5-f4 seed 2: epochs 80, 166 s, 3.63 Wh | paper metric Dice 61.87 | native-res Dice mean 63.86 pooled 75.90
+MONAI-UNet cv5-f0 seed 2: epochs 100, 25 s, 0.45 Wh | paper metric Dice 54.48 | native-res Dice mean 56.89 pooled 60.98
+MONAI-UNet cv5-f1 seed 2: epochs 100, 24 s, 0.44 Wh | paper metric Dice 67.21 | native-res Dice mean 69.50 pooled 76.07
+MONAI-UNet cv5-f2 seed 2: epochs 100, 23 s, 0.44 Wh | paper metric Dice 55.87 | native-res Dice mean 59.76 pooled 69.48
+MONAI-UNet cv5-f3 seed 2: epochs 100, 25 s, 0.45 Wh | paper metric Dice 43.12 | native-res Dice mean 46.47 pooled 58.50
+MONAI-UNet cv5-f4 seed 2: epochs 84, 21 s, 0.38 Wh | paper metric Dice 55.29 | native-res Dice mean 57.92 pooled 67.40
+wrote results\phase1_summary.md
+FPN-R50 cv5 fold 0 seed 1
+    epoch   5  loss 0.7805  val Dice 56.94
+    epoch  10  loss 0.6865  val Dice 59.21
+    epoch  15  loss 0.7032  val Dice 68.65
+    epoch  20  loss 0.6269  val Dice 66.40
+    epoch  25  loss 0.5978  val Dice 73.28
+    epoch  30  loss 0.5491  val Dice 59.87
+    epoch  35  loss 0.5628  val Dice 60.39
+    epoch  40  loss 0.5726  val Dice 64.35
+    epoch  45  loss 0.5492  val Dice 71.89
+    epoch  50  loss 0.5269  val Dice 69.76
+    epoch  55  loss 0.5269  val Dice 71.28
+    epoch  60  loss 0.4651  val Dice 75.35
+    epoch  65  loss 0.5179  val Dice 74.15
+    epoch  70  loss 0.3647  val Dice 75.35
+    epoch  75  loss 0.4049  val Dice 72.94
+    epoch  80  loss 0.4032  val Dice 74.97
+    epoch  85  loss 0.3538  val Dice 74.90
+    epoch  90  loss 0.3360  val Dice 74.96
+    epoch  95  loss 0.3404  val Dice 75.45
+    epoch 100  loss 0.3410  val Dice 75.44
+  -> best epoch 95  test Dice mean 63.71  pooled 69.11  pore F1 36.97  porosity err 6.65 pp  | 11.8 min  13.8 Wh  peak 4968 MB
+FPN-R50 cv5 fold 1 seed 1
+    epoch   5  loss 0.9018  val Dice 55.03
+    epoch  10  loss 0.7481  val Dice 60.80
+    epoch  15  loss 0.7427  val Dice 47.12
+    epoch  20  loss 0.6597  val Dice 64.48
+    epoch  25  loss 0.6302  val Dice 46.01
+    epoch  30  loss 0.6477  val Dice 57.25
+    epoch  35  loss 0.6269  val Dice 57.34
+    epoch  40  loss 0.6499  val Dice 64.81
+    epoch  45  loss 0.6051  val Dice 55.43
+    epoch  50  loss 0.5710  val Dice 58.35
+    epoch  55  loss 0.6013  val Dice 63.42
+    epoch  60  loss 0.5358  val Dice 67.19
+    epoch  65  loss 0.4950  val Dice 63.63
+    epoch  70  loss 0.4806  val Dice 63.97
+    epoch  75  loss 0.5110  val Dice 64.91
+    epoch  80  loss 0.4559  val Dice 71.63
+    epoch  85  loss 0.3887  val Dice 71.21
+    epoch  90  loss 0.3888  val Dice 69.17
+    epoch  95  loss 0.4281  val Dice 69.53
+    epoch 100  loss 0.3990  val Dice 69.79
+  -> best epoch 80  test Dice mean 76.21  pooled 83.38  pore F1 41.72  porosity err 3.71 pp  | 11.6 min  10.6 Wh  peak 3373 MB
+FPN-R50 cv5 fold 2 seed 1
+    epoch   5  loss 0.7650  val Dice 47.68
+    epoch  10  loss 0.6486  val Dice 46.69
+    epoch  15  loss 0.6623  val Dice 48.48
+    epoch  20  loss 0.5542  val Dice 48.67
+    epoch  25  loss 0.6028  val Dice 53.04
+    epoch  30  loss 0.5313  val Dice 48.02
+    epoch  35  loss 0.5292  val Dice 49.85
+    epoch  40  loss 0.5160  val Dice 48.32
+    epoch  45  loss 0.5389  val Dice 48.89
+    epoch  50  loss 0.5221  val Dice 54.79
+    epoch  55  loss 0.4378  val Dice 55.46
+    epoch  60  loss 0.4456  val Dice 55.10
+    epoch  65  loss 0.4257  val Dice 55.20
+    epoch  70  loss 0.3535  val Dice 63.15
+    epoch  75  loss 0.3470  val Dice 58.44
+    epoch  80  loss 0.3564  val Dice 59.95
+    epoch  85  loss 0.3110  val Dice 64.20
+    epoch  90  loss 0.3083  val Dice 63.43
+    epoch  95  loss 0.3368  val Dice 63.15
+    epoch 100  loss 0.3395  val Dice 63.67
+  -> best epoch 85  test Dice mean 74.08  pooled 84.05  pore F1 40.58  porosity err 2.45 pp  | 11.2 min  13.0 Wh  peak 3373 MB
+FPN-R50 cv5 fold 3 seed 1
+    epoch   5  loss 0.9206  val Dice 50.85
+    epoch  10  loss 0.6493  val Dice 51.49
+    epoch  15  loss 0.7257  val Dice 54.29
+    epoch  20  loss 0.6505  val Dice 48.61
+    epoch  25  loss 0.6844  val Dice 54.76
+    epoch  30  loss 0.5257  val Dice 61.38
+    epoch  35  loss 0.5324  val Dice 60.04
+    epoch  40  loss 0.5460  val Dice 61.36
+    epoch  45  loss 0.4785  val Dice 61.73
+    epoch  50  loss 0.4683  val Dice 59.67
+    epoch  55  loss 0.4527  val Dice 61.54
+    epoch  60  loss 0.4491  val Dice 61.88
+    epoch  65  loss 0.4122  val Dice 63.90
+    epoch  70  loss 0.4321  val Dice 63.54
+    epoch  75  loss 0.3507  val Dice 64.57
+    epoch  80  loss 0.3622  val Dice 64.22
+    epoch  85  loss 0.3153  val Dice 65.13
+    epoch  90  loss 0.3345  val Dice 64.00
+    epoch  95  loss 0.3130  val Dice 64.81
+    epoch 100  loss 0.2926  val Dice 64.84
+  -> best epoch 85  test Dice mean 56.73  pooled 69.65  pore F1 32.40  porosity err 5.07 pp  | 11.8 min  10.8 Wh  peak 3371 MB
+FPN-R50 cv5 fold 4 seed 1
+    epoch   5  loss 0.8137  val Dice 47.38
+    epoch  10  loss 0.6748  val Dice 49.46
+    epoch  15  loss 0.7017  val Dice 45.47
+    epoch  20  loss 0.6795  val Dice 47.30
+    epoch  25  loss 0.5982  val Dice 49.27
+    epoch  30  loss 0.6145  val Dice 55.04
+    epoch  35  loss 0.5353  val Dice 57.08
+    epoch  40  loss 0.4581  val Dice 54.98
+    epoch  45  loss 0.4482  val Dice 55.43
+    epoch  50  loss 0.4654  val Dice 56.70
+    epoch  55  loss 0.3537  val Dice 56.87
+    epoch  60  loss 0.4041  val Dice 57.98
+    epoch  65  loss 0.3298  val Dice 62.33
+    epoch  70  loss 0.3835  val Dice 60.74
+    epoch  75  loss 0.3145  val Dice 61.32
+    epoch  80  loss 0.3050  val Dice 62.57
+    epoch  85  loss 0.2965  val Dice 65.27
+    epoch  90  loss 0.2819  val Dice 64.87
+    epoch  95  loss 0.2810  val Dice 66.33
+    epoch 100  loss 0.2882  val Dice 67.20
+  -> best epoch 100  test Dice mean 63.64  pooled 71.54  pore F1 46.27  porosity err 5.83 pp  | 11.0 min  13.6 Wh  peak 3371 MB
+DeepLabV3Plus-R50 cv5 fold 0 seed 1
+    epoch   5  loss 0.7732  val Dice 49.35
+    epoch  10  loss 0.8092  val Dice 64.99
+    epoch  15  loss 0.7728  val Dice 56.21
+    epoch  20  loss 0.6730  val Dice 69.37
+    epoch  25  loss 0.6151  val Dice 60.96
+    epoch  30  loss 0.6252  val Dice 69.77
+    epoch  35  loss 0.6257  val Dice 69.30
+    epoch  40  loss 0.5498  val Dice 68.55
+    epoch  45  loss 0.6079  val Dice 67.94
+    epoch  50  loss 0.5718  val Dice 66.60
+    epoch  55  loss 0.5105  val Dice 73.29
+    epoch  60  loss 0.5362  val Dice 76.10
+    epoch  65  loss 0.5387  val Dice 72.88
+    epoch  70  loss 0.4243  val Dice 73.38
+    epoch  75  loss 0.4774  val Dice 74.90
+    epoch  80  loss 0.4186  val Dice 75.28
+    epoch  85  loss 0.4098  val Dice 73.41
+    epoch  90  loss 0.3723  val Dice 75.99
+    epoch  95  loss 0.3291  val Dice 76.05
+    epoch 100  loss 0.3894  val Dice 76.49
+  -> best epoch 100  test Dice mean 62.76  pooled 66.71  pore F1 30.00  porosity err 5.52 pp  | 13.3 min  14.7 Wh  peak 5672 MB
+DeepLabV3Plus-R50 cv5 fold 1 seed 1
+    epoch   5  loss 0.8570  val Dice 48.04
+    epoch  10  loss 0.8249  val Dice 41.84
+    epoch  15  loss 0.8025  val Dice 58.63
+    epoch  20  loss 0.7419  val Dice 59.80
+    epoch  25  loss 0.7337  val Dice 62.81
+    epoch  30  loss 0.7039  val Dice 64.49
+    epoch  35  loss 0.6153  val Dice 65.87
+    epoch  40  loss 0.6492  val Dice 63.31
+    epoch  45  loss 0.6269  val Dice 66.17
+    epoch  50  loss 0.6311  val Dice 64.56
+    epoch  55  loss 0.5698  val Dice 66.96
+    epoch  60  loss 0.5591  val Dice 70.34
+    epoch  65  loss 0.5790  val Dice 71.94
+    epoch  70  loss 0.5485  val Dice 69.37
+    epoch  75  loss 0.4839  val Dice 71.51
+    epoch  80  loss 0.4176  val Dice 70.94
+    epoch  85  loss 0.4478  val Dice 73.30
+    epoch  90  loss 0.4813  val Dice 71.32
+    epoch  95  loss 0.4147  val Dice 69.81
+    epoch 100  loss 0.4604  val Dice 71.02
+  -> best epoch 85  test Dice mean 77.91  pooled 83.76  pore F1 33.73  porosity err 3.51 pp  | 12.9 min  13.4 Wh  peak 3404 MB
+DeepLabV3Plus-R50 cv5 fold 2 seed 1
+    epoch   5  loss 0.7823  val Dice 46.90
+    epoch  10  loss 0.7572  val Dice 33.01
+    epoch  15  loss 0.6270  val Dice 46.11
+    epoch  20  loss 0.5883  val Dice 45.66
+    epoch  25  loss 0.5504  val Dice 39.76
+    epoch  30  loss 0.5882  val Dice 51.13
+    epoch  35  loss 0.5692  val Dice 58.71
+    epoch  40  loss 0.5744  val Dice 49.86
+    epoch  45  loss 0.5733  val Dice 54.99
+    epoch  50  loss 0.5515  val Dice 54.07
+    epoch  55  loss 0.5348  val Dice 54.42
+    epoch  60  loss 0.5332  val Dice 53.03
+    epoch  65  loss 0.4341  val Dice 53.84
+    epoch  70  loss 0.4441  val Dice 58.00
+    epoch  75  loss 0.4179  val Dice 57.13
+    epoch  80  loss 0.3874  val Dice 63.43
+    epoch  85  loss 0.3839  val Dice 62.11
+    epoch  90  loss 0.3981  val Dice 64.07
+    epoch  95  loss 0.3704  val Dice 64.57
+    epoch 100  loss 0.3314  val Dice 63.77
+  -> best epoch 95  test Dice mean 75.11  pooled 85.48  pore F1 33.20  porosity err 2.33 pp  | 12.3 min  16.2 Wh  peak 3403 MB
+DeepLabV3Plus-R50 cv5 fold 3 seed 1
+    epoch   5  loss 0.7522  val Dice 45.29
+    epoch  10  loss 0.7160  val Dice 47.62
+    epoch  15  loss 0.7473  val Dice 46.79
+    epoch  20  loss 0.6288  val Dice 55.12
+    epoch  25  loss 0.6088  val Dice 52.51
+    epoch  30  loss 0.5641  val Dice 54.47
+    epoch  35  loss 0.6272  val Dice 57.67
+    epoch  40  loss 0.5686  val Dice 55.88
+    epoch  45  loss 0.5542  val Dice 61.80
+    epoch  50  loss 0.5723  val Dice 59.38
+    epoch  55  loss 0.5038  val Dice 54.78
+    epoch  60  loss 0.4548  val Dice 63.63
+    epoch  65  loss 0.4388  val Dice 64.62
+    epoch  70  loss 0.4485  val Dice 58.77
+    epoch  75  loss 0.4622  val Dice 60.55
+    epoch  80  loss 0.4263  val Dice 62.33
+    epoch  85  loss 0.3373  val Dice 61.23
+    epoch  90  loss 0.3497  val Dice 61.94
+    epoch  95  loss 0.3519  val Dice 62.07
+    epoch 100  loss 0.3673  val Dice 62.80
+  -> best epoch 65  test Dice mean 56.87  pooled 67.58  pore F1 27.39  porosity err 4.68 pp  | 13.3 min  13.7 Wh  peak 3404 MB
+DeepLabV3Plus-R50 cv5 fold 4 seed 1
+    epoch   5  loss 0.6992  val Dice 53.99
+    epoch  10  loss 0.8228  val Dice 47.30
+    epoch  15  loss 0.7611  val Dice 48.20
+    epoch  20  loss 0.6759  val Dice 36.02
+    epoch  25  loss 0.6889  val Dice 49.07
+    epoch  30  loss 0.6825  val Dice 48.09
+    epoch  35  loss 0.6883  val Dice 42.00
+    epoch  40  loss 0.5689  val Dice 47.20
+    epoch  45  loss 0.6583  val Dice 52.02
+    epoch  50  loss 0.5533  val Dice 46.85
+    epoch  55  loss 0.5740  val Dice 47.62
+    epoch  60  loss 0.5298  val Dice 51.73
+    epoch  65  loss 0.5089  val Dice 49.88
+    epoch  70  loss 0.4863  val Dice 52.86
+    epoch  75  loss 0.4719  val Dice 51.63
+    epoch  80  loss 0.4823  val Dice 53.49
+    epoch  85  loss 0.4226  val Dice 50.59
+    epoch  90  loss 0.4205  val Dice 53.91
+    epoch  95  loss 0.4098  val Dice 52.94
+    epoch 100  loss 0.4172  val Dice 53.26
+  -> best epoch 5  test Dice mean 48.49  pooled 57.96  pore F1 13.56  porosity err 10.92 pp  | 12.3 min  16.2 Wh  peak 3400 MB
+UNet-R50 cv5 fold 0 seed 1
+    epoch   5  loss 0.9969  val Dice 51.45
+    epoch  10  loss 0.7811  val Dice 61.81
+    epoch  15  loss 0.7759  val Dice 55.22
+    epoch  20  loss 0.6998  val Dice 60.66
+    epoch  25  loss 0.6644  val Dice 54.23
+    epoch  30  loss 0.7029  val Dice 60.37
+    epoch  35  loss 0.6948  val Dice 56.38
+    epoch  40  loss 0.7029  val Dice 64.28
+    epoch  45  loss 0.6607  val Dice 63.37
+    epoch  50  loss 0.6296  val Dice 65.07
+    epoch  55  loss 0.4968  val Dice 62.95
+    epoch  60  loss 0.5618  val Dice 66.95
+    epoch  65  loss 0.5775  val Dice 67.75
+    epoch  70  loss 0.4623  val Dice 68.38
+    epoch  75  loss 0.3900  val Dice 70.63
+    epoch  80  loss 0.3987  val Dice 68.99
+    epoch  85  loss 0.3965  val Dice 70.78
+    epoch  90  loss 0.4315  val Dice 70.92
+    epoch  95  loss 0.4011  val Dice 71.24
+    epoch 100  loss 0.4003  val Dice 71.14
+  -> best epoch 95  test Dice mean 58.84  pooled 62.20  pore F1 28.80  porosity err 7.32 pp  | 16.9 min  16.7 Wh  peak 4693 MB
+UNet-R50 cv5 fold 1 seed 1
+    epoch   5  loss 0.9904  val Dice 51.11
+    epoch  10  loss 0.9142  val Dice 48.84
+    epoch  15  loss 0.8050  val Dice 51.26
+    epoch  20  loss 0.7722  val Dice 58.30
+    epoch  25  loss 0.7521  val Dice 61.35
+    epoch  30  loss 0.6721  val Dice 60.24
+    epoch  35  loss 0.6246  val Dice 58.36
+    epoch  40  loss 0.6803  val Dice 59.51
+    epoch  45  loss 0.6400  val Dice 60.61
+    epoch  50  loss 0.6440  val Dice 60.84
+    epoch  55  loss 0.6272  val Dice 62.22
+    epoch  60  loss 0.5571  val Dice 59.95
+    epoch  65  loss 0.5790  val Dice 69.18
+    epoch  70  loss 0.5050  val Dice 68.23
+    epoch  75  loss 0.5737  val Dice 66.62
+    epoch  80  loss 0.4916  val Dice 66.65
+    epoch  85  loss 0.4283  val Dice 68.55
+    epoch  90  loss 0.4156  val Dice 67.71
+    epoch  95  loss 0.4899  val Dice 68.00
+    epoch 100  loss 0.4405  val Dice 68.71
+  -> best epoch 65  test Dice mean 72.17  pooled 77.98  pore F1 35.11  porosity err 4.12 pp  | 16.6 min  15.1 Wh  peak 3676 MB
+UNet-R50 cv5 fold 2 seed 1
+    epoch   5  loss 0.9326  val Dice 40.10
+    epoch  10  loss 0.8123  val Dice 35.04
+    epoch  15  loss 0.7283  val Dice 43.72
+    epoch  20  loss 0.6803  val Dice 43.08
+    epoch  25  loss 0.6417  val Dice 44.53
+    epoch  30  loss 0.6514  val Dice 45.07
+    epoch  35  loss 0.6832  val Dice 47.93
+    epoch  40  loss 0.6326  val Dice 51.44
+    epoch  45  loss 0.6365  val Dice 47.81
+    epoch  50  loss 0.5557  val Dice 50.28
+    epoch  55  loss 0.5240  val Dice 54.09
+    epoch  60  loss 0.5042  val Dice 56.04
+    epoch  65  loss 0.5017  val Dice 54.90
+    epoch  70  loss 0.4642  val Dice 56.81
+    epoch  75  loss 0.4457  val Dice 57.40
+    epoch  80  loss 0.4514  val Dice 58.06
+    epoch  85  loss 0.4105  val Dice 58.53
+    epoch  90  loss 0.3821  val Dice 58.08
+    epoch  95  loss 0.4074  val Dice 57.46
+    epoch 100  loss 0.3715  val Dice 56.47
+  -> best epoch 85  test Dice mean 69.46  pooled 74.91  pore F1 32.27  porosity err 4.29 pp  | 17.0 min  15.5 Wh  peak 3679 MB
+UNet-R50 cv5 fold 3 seed 1
+    epoch   5  loss 0.9502  val Dice 44.38
+    epoch  10  loss 0.7995  val Dice 44.54
+    epoch  15  loss 0.7872  val Dice 48.93
+    epoch  20  loss 0.8013  val Dice 50.02
+    epoch  25  loss 0.7129  val Dice 50.72
+    epoch  30  loss 0.6750  val Dice 51.67
+    epoch  35  loss 0.6057  val Dice 56.55
+    epoch  40  loss 0.5764  val Dice 56.03
+    epoch  45  loss 0.5579  val Dice 58.06
+    epoch  50  loss 0.5402  val Dice 60.55
+    epoch  55  loss 0.4852  val Dice 55.87
+    epoch  60  loss 0.5225  val Dice 53.52
+    epoch  65  loss 0.4882  val Dice 60.88
+    epoch  70  loss 0.4891  val Dice 59.53
+    epoch  75  loss 0.4064  val Dice 59.86
+    epoch  80  loss 0.3906  val Dice 55.88
+    epoch  85  loss 0.3388  val Dice 61.41
+    epoch  90  loss 0.3705  val Dice 61.92
+    epoch  95  loss 0.3656  val Dice 61.56
+    epoch 100  loss 0.4168  val Dice 61.91
+  -> best epoch 90  test Dice mean 56.73  pooled 62.70  pore F1 25.40  porosity err 5.66 pp  | 17.0 min  15.5 Wh  peak 3679 MB
+UNet-R50 cv5 fold 4 seed 1
+    epoch   5  loss 0.9751  val Dice 46.71
+    epoch  10  loss 0.7779  val Dice 47.96
+    epoch  15  loss 0.7629  val Dice 46.71
+    epoch  20  loss 0.7023  val Dice 48.54
+    epoch  25  loss 0.6189  val Dice 44.93
+    epoch  30  loss 0.5903  val Dice 36.83
+    epoch  35  loss 0.5394  val Dice 50.31
+    epoch  40  loss 0.5934  val Dice 51.79
+    epoch  45  loss 0.4888  val Dice 47.35
+    epoch  50  loss 0.4935  val Dice 53.71
+    epoch  55  loss 0.4748  val Dice 51.78
+    epoch  60  loss 0.4566  val Dice 51.40
+    epoch  65  loss 0.4423  val Dice 52.15
+    epoch  70  loss 0.4193  val Dice 53.09
+    epoch  75  loss 0.3775  val Dice 53.08
+    epoch  80  loss 0.4141  val Dice 54.86
+    epoch  85  loss 0.3569  val Dice 56.75
+    epoch  90  loss 0.3312  val Dice 56.81
+    epoch  95  loss 0.3242  val Dice 57.34
+    epoch 100  loss 0.3010  val Dice 56.97
+  -> best epoch 95  test Dice mean 63.89  pooled 69.38  pore F1 41.12  porosity err 7.55 pp  | 17.0 min  15.5 Wh  peak 3677 MB
+MONAI-UNet cv5 fold 0 seed 1
+    epoch   5  loss 1.3909  val Dice 57.20
+    epoch  10  loss 1.3402  val Dice 63.00
+    epoch  15  loss 1.2634  val Dice 64.67
+    epoch  20  loss 1.2338  val Dice 61.49
+    epoch  25  loss 1.1855  val Dice 67.50
+    epoch  30  loss 1.1346  val Dice 66.69
+    epoch  35  loss 1.1022  val Dice 67.07
+    epoch  40  loss 1.0536  val Dice 68.95
+    epoch  45  loss 1.0464  val Dice 67.69
+    epoch  50  loss 0.9670  val Dice 69.78
+    epoch  55  loss 0.9476  val Dice 66.57
+    epoch  60  loss 0.9454  val Dice 68.03
+    epoch  65  loss 0.9040  val Dice 69.13
+    epoch  70  loss 0.9016  val Dice 68.76
+    epoch  75  loss 0.8603  val Dice 67.38
+    epoch  80  loss 0.8574  val Dice 70.47
+    epoch  85  loss 0.8685  val Dice 71.01
+    epoch  90  loss 0.8272  val Dice 68.85
+    epoch  95  loss 0.8400  val Dice 69.63
+    epoch 100  loss 0.8495  val Dice 69.50
+  -> best epoch 85  test Dice mean 59.10  pooled 62.03  pore F1 0.83  porosity err 9.27 pp  | 3.1 min  3.6 Wh  peak 4275 MB
+MONAI-UNet cv5 fold 1 seed 1
+    epoch   5  loss 1.3336  val Dice 42.25
+    epoch  10  loss 1.3104  val Dice 51.60
+    epoch  15  loss 1.2341  val Dice 53.81
+    epoch  20  loss 1.1838  val Dice 49.85
+    epoch  25  loss 1.1641  val Dice 41.17
+    epoch  30  loss 1.0708  val Dice 55.54
+    epoch  35  loss 1.0582  val Dice 52.88
+    epoch  40  loss 1.0304  val Dice 49.31
+    epoch  45  loss 0.9894  val Dice 56.18
+    epoch  50  loss 0.9561  val Dice 54.21
+    epoch  55  loss 0.9267  val Dice 54.47
+    epoch  60  loss 0.9364  val Dice 56.63
+    epoch  65  loss 0.9022  val Dice 60.35
+    epoch  70  loss 0.9012  val Dice 63.76
+    epoch  75  loss 0.8670  val Dice 65.60
+    epoch  80  loss 0.8213  val Dice 65.06
+    epoch  85  loss 0.8751  val Dice 63.91
+    epoch  90  loss 0.8757  val Dice 64.37
+    epoch  95  loss 0.8485  val Dice 65.17
+    epoch 100  loss 0.8140  val Dice 65.15
+  -> best epoch 75  test Dice mean 70.66  pooled 80.68  pore F1 2.07  porosity err 4.97 pp  | 2.8 min  3.5 Wh  peak 575 MB
+MONAI-UNet cv5 fold 2 seed 1
+    epoch   5  loss 1.2560  val Dice 29.50
+    epoch  10  loss 1.1974  val Dice 30.20
+    epoch  15  loss 1.1481  val Dice 36.31
+    epoch  20  loss 1.0665  val Dice 39.48
+    epoch  25  loss 1.0342  val Dice 37.51
+    epoch  30  loss 0.9837  val Dice 34.93
+    epoch  35  loss 0.9520  val Dice 45.07
+    epoch  40  loss 0.9314  val Dice 41.24
+    epoch  45  loss 0.9280  val Dice 43.53
+    epoch  50  loss 0.8885  val Dice 42.01
+    epoch  55  loss 0.8815  val Dice 46.65
+    epoch  60  loss 0.8224  val Dice 43.43
+    epoch  65  loss 0.8159  val Dice 50.90
+    epoch  70  loss 0.7843  val Dice 49.05
+    epoch  75  loss 0.7544  val Dice 51.15
+    epoch  80  loss 0.7595  val Dice 51.91
+    epoch  85  loss 0.7530  val Dice 52.32
+    epoch  90  loss 0.7673  val Dice 52.16
+    epoch  95  loss 0.7488  val Dice 52.43
+    epoch 100  loss 0.7211  val Dice 52.42
+  -> best epoch 95  test Dice mean 62.26  pooled 75.76  pore F1 1.27  porosity err 5.39 pp  | 2.9 min  3.6 Wh  peak 588 MB
+MONAI-UNet cv5 fold 3 seed 1
+    epoch   5  loss 1.2818  val Dice 47.03
+    epoch  10  loss 1.2251  val Dice 47.48
+    epoch  15  loss 1.1386  val Dice 49.48
+    epoch  20  loss 1.1125  val Dice 50.67
+    epoch  25  loss 1.0605  val Dice 51.23
+    epoch  30  loss 1.0185  val Dice 50.78
+    epoch  35  loss 1.0218  val Dice 52.57
+    epoch  40  loss 0.9593  val Dice 51.91
+    epoch  45  loss 0.9295  val Dice 53.52
+    epoch  50  loss 0.8916  val Dice 53.83
+    epoch  55  loss 0.8844  val Dice 51.83
+    epoch  60  loss 0.8654  val Dice 52.96
+    epoch  65  loss 0.8620  val Dice 54.19
+    epoch  70  loss 0.8140  val Dice 52.98
+    epoch  75  loss 0.8348  val Dice 54.63
+    epoch  80  loss 0.8118  val Dice 54.62
+    epoch  85  loss 0.7889  val Dice 55.02
+    epoch  90  loss 0.8093  val Dice 54.94
+    epoch  95  loss 0.7991  val Dice 54.82
+    epoch 100  loss 0.7849  val Dice 54.80
+  -> best epoch 85  test Dice mean 49.47  pooled 63.68  pore F1 0.73  porosity err 4.88 pp  | 2.9 min  3.7 Wh  peak 602 MB
+MONAI-UNet cv5 fold 4 seed 1
+    epoch   5  loss 1.3472  val Dice 51.93
+    epoch  10  loss 1.2921  val Dice 49.47
+    epoch  15  loss 1.2195  val Dice 53.54
+    epoch  20  loss 1.1572  val Dice 52.93
+    epoch  25  loss 1.1329  val Dice 54.09
+    epoch  30  loss 1.0833  val Dice 53.40
+    epoch  35  loss 1.0356  val Dice 54.71
+    epoch  40  loss 1.0070  val Dice 54.03
+    epoch  45  loss 0.9727  val Dice 51.15
+    epoch  50  loss 0.9953  val Dice 53.40
+    epoch  55  loss 0.9625  val Dice 55.23
+    epoch  60  loss 0.9330  val Dice 55.61
+    epoch  65  loss 0.8749  val Dice 57.28
+    epoch  70  loss 0.8652  val Dice 53.24
+    epoch  75  loss 0.8402  val Dice 56.23
+    epoch  80  loss 0.8219  val Dice 56.66
+    epoch  85  loss 0.8194  val Dice 56.46
+    epoch  90  loss 0.8305  val Dice 55.96
+    epoch  95  loss 0.8187  val Dice 56.49
+    epoch 100  loss 0.8148  val Dice 56.44
+  -> best epoch 65  test Dice mean 57.26  pooled 65.99  pore F1 1.84  porosity err 7.84 pp  | 2.9 min  3.7 Wh  peak 562 MB
+FPN-R50 cv5 fold 0 seed 2
+    epoch   5  loss 0.9032  val Dice 67.50
+    epoch  10  loss 0.7666  val Dice 49.33
+    epoch  15  loss 0.6402  val Dice 69.59
+    epoch  20  loss 0.5709  val Dice 64.68
+    epoch  25  loss 0.5908  val Dice 68.88
+    epoch  30  loss 0.6518  val Dice 62.42
+    epoch  35  loss 0.6149  val Dice 71.80
+    epoch  40  loss 0.6191  val Dice 65.77
+    epoch  45  loss 0.5596  val Dice 71.24
+    epoch  50  loss 0.4498  val Dice 73.20
+    epoch  55  loss 0.5354  val Dice 71.29
+    epoch  60  loss 0.4812  val Dice 75.66
+    epoch  65  loss 0.4195  val Dice 73.88
+    epoch  70  loss 0.3591  val Dice 75.66
+    epoch  75  loss 0.3331  val Dice 77.53
+    epoch  80  loss 0.3670  val Dice 75.67
+    epoch  85  loss 0.3371  val Dice 76.38
+    epoch  90  loss 0.3407  val Dice 75.80
+    epoch  95  loss 0.3111  val Dice 76.02
+    epoch 100  loss 0.3561  val Dice 75.45
+  -> best epoch 75  test Dice mean 62.32  pooled 67.71  pore F1 37.16  porosity err 6.55 pp  | 11.3 min  12.9 Wh  peak 3386 MB
+FPN-R50 cv5 fold 1 seed 2
+    epoch   5  loss 0.9200  val Dice 51.66
+    epoch  10  loss 0.7319  val Dice 54.52
+    epoch  15  loss 0.7331  val Dice 57.58
+    epoch  20  loss 0.6547  val Dice 60.44
+    epoch  25  loss 0.6925  val Dice 53.65
+    epoch  30  loss 0.6002  val Dice 64.91
+    epoch  35  loss 0.6272  val Dice 63.28
+    epoch  40  loss 0.6309  val Dice 66.52
+    epoch  45  loss 0.5675  val Dice 62.94
+    epoch  50  loss 0.5802  val Dice 61.97
+    epoch  55  loss 0.5515  val Dice 62.08
+    epoch  60  loss 0.5235  val Dice 65.97
+    epoch  65  loss 0.4962  val Dice 69.86
+    epoch  70  loss 0.4527  val Dice 65.21
+    epoch  75  loss 0.4689  val Dice 64.21
+    epoch  80  loss 0.4306  val Dice 62.18
+    epoch  85  loss 0.3745  val Dice 70.65
+    epoch  90  loss 0.4137  val Dice 69.76
+    epoch  95  loss 0.3667  val Dice 67.54
+    epoch 100  loss 0.3790  val Dice 69.51
+  -> best epoch 85  test Dice mean 72.71  pooled 73.39  pore F1 44.72  porosity err 6.16 pp  | 11.4 min  11.2 Wh  peak 3392 MB
+FPN-R50 cv5 fold 2 seed 2
+    epoch   5  loss 0.8255  val Dice 35.76
+    epoch  10  loss 0.7029  val Dice 45.08
+    epoch  15  loss 0.7034  val Dice 43.36
+    epoch  20  loss 0.5809  val Dice 50.17
+    epoch  25  loss 0.5744  val Dice 46.49
+    epoch  30  loss 0.5634  val Dice 47.07
+    epoch  35  loss 0.5755  val Dice 48.19
+    epoch  40  loss 0.5811  val Dice 51.96
+    epoch  45  loss 0.5312  val Dice 51.06
+    epoch  50  loss 0.4797  val Dice 52.25
+    epoch  55  loss 0.4766  val Dice 47.60
+    epoch  60  loss 0.5006  val Dice 54.61
+    epoch  65  loss 0.4397  val Dice 55.86
+    epoch  70  loss 0.4164  val Dice 57.71
+    epoch  75  loss 0.4034  val Dice 62.74
+    epoch  80  loss 0.3905  val Dice 59.80
+    epoch  85  loss 0.4010  val Dice 63.55
+    epoch  90  loss 0.3962  val Dice 63.32
+    epoch  95  loss 0.3297  val Dice 62.61
+    epoch 100  loss 0.3395  val Dice 62.95
+  -> best epoch 85  test Dice mean 71.39  pooled 81.26  pore F1 33.63  porosity err 3.44 pp  | 11.3 min  12.6 Wh  peak 3390 MB
+FPN-R50 cv5 fold 3 seed 2
+    epoch   5  loss 0.7548  val Dice 53.31
+    epoch  10  loss 0.7450  val Dice 52.38
+    epoch  15  loss 0.7441  val Dice 52.98
+    epoch  20  loss 0.6132  val Dice 59.53
+    epoch  25  loss 0.5771  val Dice 58.05
+    epoch  30  loss 0.5446  val Dice 60.34
+    epoch  35  loss 0.5071  val Dice 59.53
+    epoch  40  loss 0.5300  val Dice 60.90
+    epoch  45  loss 0.5433  val Dice 62.36
+    epoch  50  loss 0.5460  val Dice 60.94
+    epoch  55  loss 0.5213  val Dice 63.06
+    epoch  60  loss 0.4451  val Dice 63.91
+    epoch  65  loss 0.4025  val Dice 64.13
+    epoch  70  loss 0.3543  val Dice 65.84
+    epoch  75  loss 0.3442  val Dice 63.05
+    epoch  80  loss 0.3822  val Dice 65.28
+    epoch  85  loss 0.3198  val Dice 65.48
+    epoch  90  loss 0.3260  val Dice 66.72
+    epoch  95  loss 0.3075  val Dice 66.20
+    epoch 100  loss 0.2928  val Dice 66.79
+  -> best epoch 100  test Dice mean 60.86  pooled 75.03  pore F1 37.50  porosity err 3.55 pp  | 11.8 min  10.8 Wh  peak 3392 MB
+FPN-R50 cv5 fold 4 seed 2
+    epoch   5  loss 0.7412  val Dice 48.54
+    epoch  10  loss 0.7075  val Dice 55.54
+    epoch  15  loss 0.6329  val Dice 38.08
+    epoch  20  loss 0.5739  val Dice 54.33
+    epoch  25  loss 0.5126  val Dice 59.41
+    epoch  30  loss 0.5393  val Dice 55.52
+    epoch  35  loss 0.5439  val Dice 63.18
+    epoch  40  loss 0.4779  val Dice 53.22
+    epoch  45  loss 0.4578  val Dice 56.18
+    epoch  50  loss 0.4871  val Dice 55.70
+    epoch  55  loss 0.4222  val Dice 59.76
+    epoch  60  loss 0.3995  val Dice 56.57
+    epoch  65  loss 0.4021  val Dice 59.91
+    epoch  70  loss 0.3268  val Dice 60.59
+    epoch  75  loss 0.3143  val Dice 62.08
+    epoch  80  loss 0.3615  val Dice 61.23
+    epoch  85  loss 0.3185  val Dice 64.36
+    epoch  90  loss 0.2920  val Dice 64.15
+    epoch  95  loss 0.2707  val Dice 64.03
+    epoch 100  loss 0.2875  val Dice 64.20
+  -> best epoch 85  test Dice mean 66.48  pooled 74.97  pore F1 45.88  porosity err 4.94 pp  | 11.2 min  12.9 Wh  peak 3387 MB
+DeepLabV3Plus-R50 cv5 fold 0 seed 2
+    epoch   5  loss 0.8884  val Dice 58.60
+    epoch  10  loss 0.8313  val Dice 52.90
+    epoch  15  loss 0.7024  val Dice 59.30
+    epoch  20  loss 0.7440  val Dice 69.22
+    epoch  25  loss 0.7174  val Dice 64.83
+    epoch  30  loss 0.6477  val Dice 67.39
+    epoch  35  loss 0.6864  val Dice 61.79
+    epoch  40  loss 0.6493  val Dice 65.35
+    epoch  45  loss 0.5960  val Dice 69.65
+    epoch  50  loss 0.5967  val Dice 72.90
+    epoch  55  loss 0.5438  val Dice 67.58
+    epoch  60  loss 0.5284  val Dice 71.50
+    epoch  65  loss 0.5803  val Dice 73.58
+    epoch  70  loss 0.4557  val Dice 75.99
+    epoch  75  loss 0.4360  val Dice 76.74
+    epoch  80  loss 0.4744  val Dice 74.85
+    epoch  85  loss 0.4785  val Dice 75.30
+    epoch  90  loss 0.4198  val Dice 77.18
+    epoch  95  loss 0.4206  val Dice 76.80
+    epoch 100  loss 0.4063  val Dice 77.24
+  -> best epoch 100  test Dice mean 55.26  pooled 59.93  pore F1 26.26  porosity err 7.51 pp  | 13.3 min  14.2 Wh  peak 3416 MB
+DeepLabV3Plus-R50 cv5 fold 1 seed 2
+    epoch   5  loss 0.8916  val Dice 52.39
+    epoch  10  loss 0.8582  val Dice 58.14
+    epoch  15  loss 0.7179  val Dice 57.59
+    epoch  20  loss 0.8222  val Dice 52.83
+    epoch  25  loss 0.7759  val Dice 63.17
+    epoch  30  loss 0.7001  val Dice 60.38
+    epoch  35  loss 0.6216  val Dice 57.80
+    epoch  40  loss 0.6285  val Dice 64.95
+    epoch  45  loss 0.6244  val Dice 63.33
+    epoch  50  loss 0.5851  val Dice 60.12
+    epoch  55  loss 0.5578  val Dice 67.50
+    epoch  60  loss 0.5449  val Dice 69.61
+    epoch  65  loss 0.5076  val Dice 65.22
+    epoch  70  loss 0.5185  val Dice 65.66
+    epoch  75  loss 0.4804  val Dice 68.58
+    epoch  80  loss 0.4781  val Dice 71.74
+    epoch  85  loss 0.4509  val Dice 70.86
+    epoch  90  loss 0.5014  val Dice 74.34
+    epoch  95  loss 0.4254  val Dice 71.19
+    epoch 100  loss 0.4771  val Dice 72.63
+  -> best epoch 90  test Dice mean 76.99  pooled 81.65  pore F1 33.06  porosity err 4.17 pp  | 13.2 min  12.9 Wh  peak 3420 MB
+DeepLabV3Plus-R50 cv5 fold 2 seed 2
+    epoch   5  loss 0.8169  val Dice 27.77
+    epoch  10  loss 0.8826  val Dice 32.96
+    epoch  15  loss 0.6739  val Dice 46.52
+    epoch  20  loss 0.6328  val Dice 47.94
+    epoch  25  loss 0.6506  val Dice 49.93
+    epoch  30  loss 0.5616  val Dice 46.09
+    epoch  35  loss 0.6193  val Dice 53.00
+    epoch  40  loss 0.6226  val Dice 52.05
+    epoch  45  loss 0.4956  val Dice 53.34
+    epoch  50  loss 0.5897  val Dice 52.77
+    epoch  55  loss 0.4783  val Dice 57.61
+    epoch  60  loss 0.5273  val Dice 59.00
+    epoch  65  loss 0.5048  val Dice 58.89
+    epoch  70  loss 0.4642  val Dice 57.44
+    epoch  75  loss 0.4146  val Dice 57.59
+    epoch  80  loss 0.4774  val Dice 58.88
+    epoch  85  loss 0.4125  val Dice 61.72
+    epoch  90  loss 0.3699  val Dice 61.88
+    epoch  95  loss 0.3540  val Dice 60.66
+    epoch 100  loss 0.4000  val Dice 61.38
+  -> best epoch 90  test Dice mean 74.31  pooled 84.45  pore F1 33.67  porosity err 2.55 pp  | 13.7 min  16.0 Wh  peak 3422 MB
+DeepLabV3Plus-R50 cv5 fold 3 seed 2
+    epoch   5  loss 0.8305  val Dice 1.12
+    epoch  10  loss 0.7727  val Dice 46.74
+    epoch  15  loss 0.7484  val Dice 50.12
+    epoch  20  loss 0.6741  val Dice 46.56
+    epoch  25  loss 0.6150  val Dice 50.44
+    epoch  30  loss 0.5820  val Dice 54.70
+    epoch  35  loss 0.5697  val Dice 55.04
+    epoch  40  loss 0.6628  val Dice 58.84
+    epoch  45  loss 0.5247  val Dice 61.63
+    epoch  50  loss 0.5340  val Dice 61.70
+    epoch  55  loss 0.5085  val Dice 61.07
+    epoch  60  loss 0.4864  val Dice 57.47
+    epoch  65  loss 0.4881  val Dice 65.46
+    epoch  70  loss 0.4545  val Dice 64.67
+    epoch  75  loss 0.3793  val Dice 64.94
+    epoch  80  loss 0.4008  val Dice 64.67
+    epoch  85  loss 0.3564  val Dice 66.14
+    epoch  90  loss 0.4722  val Dice 64.56
+    epoch  95  loss 0.4023  val Dice 65.11
+    epoch 100  loss 0.3293  val Dice 64.18
+  -> best epoch 85  test Dice mean 58.77  pooled 72.58  pore F1 26.22  porosity err 3.01 pp  | 13.2 min  14.7 Wh  peak 3420 MB
+DeepLabV3Plus-R50 cv5 fold 4 seed 2
+    epoch   5  loss 0.7119  val Dice 41.84
+    epoch  10  loss 0.7913  val Dice 35.32
+    epoch  15  loss 0.6185  val Dice 51.24
+    epoch  20  loss 0.6127  val Dice 50.92
+    epoch  25  loss 0.6364  val Dice 52.50
+    epoch  30  loss 0.5876  val Dice 51.26
+    epoch  35  loss 0.5644  val Dice 50.62
+    epoch  40  loss 0.6009  val Dice 57.05
+    epoch  45  loss 0.4218  val Dice 52.33
+    epoch  50  loss 0.5314  val Dice 52.68
+    epoch  55  loss 0.4241  val Dice 56.03
+    epoch  60  loss 0.4787  val Dice 56.26
+    epoch  65  loss 0.4692  val Dice 57.78
+    epoch  70  loss 0.4312  val Dice 54.98
+    epoch  75  loss 0.3950  val Dice 55.53
+    epoch  80  loss 0.4271  val Dice 57.55
+    epoch  85  loss 0.4483  val Dice 56.47
+    epoch  90  loss 0.3378  val Dice 57.78
+    epoch  95  loss 0.3647  val Dice 56.92
+    epoch 100  loss 0.3312  val Dice 57.63
+  -> best epoch 65  test Dice mean 63.94  pooled 68.79  pore F1 31.07  porosity err 6.39 pp  | 13.7 min  12.5 Wh  peak 3419 MB
+UNet-R50 cv5 fold 0 seed 2
+    epoch   5  loss 0.9816  val Dice 59.72
+    epoch  10  loss 0.7637  val Dice 57.00
+    epoch  15  loss 0.7600  val Dice 62.25
+    epoch  20  loss 0.7096  val Dice 58.55
+    epoch  25  loss 0.7158  val Dice 62.62
+    epoch  30  loss 0.6883  val Dice 53.78
+    epoch  35  loss 0.5985  val Dice 62.10
+    epoch  40  loss 0.6613  val Dice 68.53
+    epoch  45  loss 0.5470  val Dice 68.69
+    epoch  50  loss 0.5244  val Dice 65.21
+    epoch  55  loss 0.5025  val Dice 70.34
+    epoch  60  loss 0.5200  val Dice 66.22
+    epoch  65  loss 0.5269  val Dice 69.48
+    epoch  70  loss 0.4636  val Dice 69.27
+    epoch  75  loss 0.4214  val Dice 68.28
+    epoch  80  loss 0.4097  val Dice 72.76
+    epoch  85  loss 0.4050  val Dice 71.27
+    epoch  90  loss 0.3430  val Dice 72.76
+    epoch  95  loss 0.3588  val Dice 73.05
+    epoch 100  loss 0.3848  val Dice 72.84
+  -> best epoch 95  test Dice mean 60.47  pooled 62.87  pore F1 26.31  porosity err 6.89 pp  | 17.0 min  15.5 Wh  peak 3686 MB
+UNet-R50 cv5 fold 1 seed 2
+    epoch   5  loss 0.9753  val Dice 42.38
+    epoch  10  loss 0.8584  val Dice 58.10
+    epoch  15  loss 0.8293  val Dice 58.01
+    epoch  20  loss 0.8066  val Dice 54.18
+    epoch  25  loss 0.7237  val Dice 54.12
+    epoch  30  loss 0.7198  val Dice 59.95
+    epoch  35  loss 0.7123  val Dice 66.99
+    epoch  40  loss 0.6623  val Dice 62.47
+    epoch  45  loss 0.6268  val Dice 61.88
+    epoch  50  loss 0.5923  val Dice 63.37
+    epoch  55  loss 0.6143  val Dice 64.39
+    epoch  60  loss 0.5900  val Dice 57.55
+    epoch  65  loss 0.5736  val Dice 59.87
+    epoch  70  loss 0.4664  val Dice 66.74
+    epoch  75  loss 0.5148  val Dice 65.49
+    epoch  80  loss 0.4633  val Dice 67.57
+    epoch  85  loss 0.5283  val Dice 65.61
+    epoch  90  loss 0.4594  val Dice 65.67
+    epoch  95  loss 0.4139  val Dice 67.60
+    epoch 100  loss 0.4411  val Dice 67.72
+  -> best epoch 100  test Dice mean 72.47  pooled 77.18  pore F1 23.49  porosity err 4.93 pp  | 16.6 min  15.1 Wh  peak 3686 MB
+UNet-R50 cv5 fold 2 seed 2
+    epoch   5  loss 0.8670  val Dice 36.51
+    epoch  10  loss 0.8116  val Dice 43.21
+    epoch  15  loss 0.7801  val Dice 42.02
+    epoch  20  loss 0.7101  val Dice 51.74
+    epoch  25  loss 0.6893  val Dice 49.10
+    epoch  30  loss 0.6404  val Dice 52.65
+    epoch  35  loss 0.5757  val Dice 40.53
+    epoch  40  loss 0.5701  val Dice 51.17
+    epoch  45  loss 0.6005  val Dice 46.76
+    epoch  50  loss 0.5720  val Dice 53.50
+    epoch  55  loss 0.5336  val Dice 53.46
+    epoch  60  loss 0.4739  val Dice 57.12
+    epoch  65  loss 0.4313  val Dice 55.65
+    epoch  70  loss 0.5014  val Dice 57.58
+    epoch  75  loss 0.3795  val Dice 58.81
+    epoch  80  loss 0.4421  val Dice 57.20
+    epoch  85  loss 0.4037  val Dice 57.44
+    epoch  90  loss 0.3747  val Dice 55.11
+    epoch  95  loss 0.3787  val Dice 57.33
+    epoch 100  loss 0.3899  val Dice 57.57
+  -> best epoch 75  test Dice mean 69.11  pooled 74.65  pore F1 33.13  porosity err 4.70 pp  | 17.0 min  15.5 Wh  peak 3687 MB
+UNet-R50 cv5 fold 3 seed 2
+    epoch   5  loss 0.9036  val Dice 48.38
+    epoch  10  loss 0.8244  val Dice 38.44
+    epoch  15  loss 0.7651  val Dice 46.13
+    epoch  20  loss 0.8562  val Dice 46.07
+    epoch  25  loss 0.6860  val Dice 43.85
+    epoch  30  loss 0.6530  val Dice 51.42
+    epoch  35  loss 0.6671  val Dice 55.20
+    epoch  40  loss 0.6234  val Dice 52.39
+    epoch  45  loss 0.6381  val Dice 49.99
+    epoch  50  loss 0.5759  val Dice 54.24
+    epoch  55  loss 0.5566  val Dice 59.07
+    epoch  60  loss 0.5859  val Dice 59.55
+    epoch  65  loss 0.5184  val Dice 59.48
+    epoch  70  loss 0.4842  val Dice 59.94
+    epoch  75  loss 0.4139  val Dice 58.91
+    epoch  80  loss 0.4131  val Dice 58.20
+    epoch  85  loss 0.3533  val Dice 59.24
+    epoch  90  loss 0.3743  val Dice 60.05
+    epoch  95  loss 0.4059  val Dice 60.81
+    epoch 100  loss 0.3803  val Dice 58.94
+  -> best epoch 95  test Dice mean 57.99  pooled 64.86  pore F1 17.01  porosity err 5.31 pp  | 17.0 min  15.5 Wh  peak 3686 MB
+UNet-R50 cv5 fold 4 seed 2
+    epoch   5  loss 0.9013  val Dice 51.49
+    epoch  10  loss 0.7719  val Dice 45.83
+    epoch  15  loss 0.6737  val Dice 48.70
+    epoch  20  loss 0.6479  val Dice 48.88
+    epoch  25  loss 0.5779  val Dice 45.39
+    epoch  30  loss 0.6971  val Dice 44.62
+    epoch  35  loss 0.5918  val Dice 47.26
+    epoch  40  loss 0.5695  val Dice 47.39
+    epoch  45  loss 0.5536  val Dice 46.84
+    epoch  50  loss 0.5069  val Dice 48.76
+    epoch  55  loss 0.4889  val Dice 48.91
+    epoch  60  loss 0.4734  val Dice 53.73
+    epoch  65  loss 0.4598  val Dice 49.12
+    epoch  70  loss 0.4057  val Dice 53.94
+    epoch  75  loss 0.3848  val Dice 53.50
+    epoch  80  loss 0.3199  val Dice 54.79
+    epoch  85  loss 0.3173  val Dice 54.77
+    epoch  90  loss 0.3737  val Dice 56.46
+    epoch  95  loss 0.3286  val Dice 54.87
+    epoch 100  loss 0.3200  val Dice 55.11
+  -> best epoch 90  test Dice mean 62.99  pooled 69.33  pore F1 42.47  porosity err 6.71 pp  | 17.0 min  15.5 Wh  peak 3686 MB
+MONAI-UNet cv5 fold 0 seed 2
+    epoch   5  loss 1.4729  val Dice 28.10
+    epoch  10  loss 1.4024  val Dice 45.64
+    epoch  15  loss 1.3733  val Dice 56.50
+    epoch  20  loss 1.3226  val Dice 60.76
+    epoch  25  loss 1.2561  val Dice 61.07
+    epoch  30  loss 1.2109  val Dice 66.40
+    epoch  35  loss 1.1480  val Dice 62.45
+    epoch  40  loss 1.1006  val Dice 67.41
+    epoch  45  loss 1.0860  val Dice 67.73
+    epoch  50  loss 1.0210  val Dice 70.10
+    epoch  55  loss 0.9981  val Dice 69.79
+    epoch  60  loss 1.0158  val Dice 67.73
+    epoch  65  loss 0.9383  val Dice 68.97
+    epoch  70  loss 0.9313  val Dice 70.29
+    epoch  75  loss 0.8889  val Dice 68.18
+    epoch  80  loss 0.8986  val Dice 70.25
+    epoch  85  loss 0.9157  val Dice 69.95
+    epoch  90  loss 0.9025  val Dice 70.65
+    epoch  95  loss 0.8872  val Dice 69.16
+    epoch 100  loss 0.8851  val Dice 69.49
+  -> best epoch 90  test Dice mean 57.20  pooled 61.79  pore F1 1.29  porosity err 9.66 pp  | 2.9 min  3.1 Wh  peak 562 MB
+MONAI-UNet cv5 fold 1 seed 2
+    epoch   5  loss 1.4485  val Dice 21.09
+    epoch  10  loss 1.3846  val Dice 35.66
+    epoch  15  loss 1.3333  val Dice 46.56
+    epoch  20  loss 1.2314  val Dice 45.85
+    epoch  25  loss 1.2166  val Dice 53.40
+    epoch  30  loss 1.1827  val Dice 51.82
+    epoch  35  loss 1.1231  val Dice 51.74
+    epoch  40  loss 1.0926  val Dice 53.45
+    epoch  45  loss 1.0712  val Dice 58.77
+    epoch  50  loss 1.0307  val Dice 54.42
+    epoch  55  loss 1.0043  val Dice 54.23
+    epoch  60  loss 0.9631  val Dice 53.36
+    epoch  65  loss 0.9277  val Dice 57.98
+    epoch  70  loss 0.9418  val Dice 59.87
+    epoch  75  loss 0.9022  val Dice 58.38
+    epoch  80  loss 0.9063  val Dice 57.29
+    epoch  85  loss 0.8726  val Dice 59.32
+    epoch  90  loss 0.8967  val Dice 60.66
+    epoch  95  loss 0.8681  val Dice 60.42
+    epoch 100  loss 0.8806  val Dice 60.84
+  -> best epoch 100  test Dice mean 70.22  pooled 79.89  pore F1 2.79  porosity err 5.37 pp  | 2.8 min  3.3 Wh  peak 576 MB
+MONAI-UNet cv5 fold 2 seed 2
+    epoch   5  loss 1.3781  val Dice 18.27
+    epoch  10  loss 1.2830  val Dice 27.36
+    epoch  15  loss 1.1981  val Dice 33.13
+    epoch  20  loss 1.1436  val Dice 35.74
+    epoch  25  loss 1.0802  val Dice 39.44
+    epoch  30  loss 1.0399  val Dice 38.30
+    epoch  35  loss 0.9983  val Dice 41.57
+    epoch  40  loss 1.0012  val Dice 41.18
+    epoch  45  loss 0.9383  val Dice 43.22
+    epoch  50  loss 0.9160  val Dice 43.67
+    epoch  55  loss 0.8724  val Dice 45.15
+    epoch  60  loss 0.8380  val Dice 43.20
+    epoch  65  loss 0.8257  val Dice 44.51
+    epoch  70  loss 0.8085  val Dice 49.95
+    epoch  75  loss 0.7752  val Dice 49.92
+    epoch  80  loss 0.7843  val Dice 49.07
+    epoch  85  loss 0.7811  val Dice 49.74
+    epoch  90  loss 0.7769  val Dice 50.59
+    epoch  95  loss 0.7773  val Dice 50.74
+    epoch 100  loss 0.7579  val Dice 50.77
+  -> best epoch 100  test Dice mean 60.41  pooled 73.92  pore F1 1.30  porosity err 6.11 pp  | 2.9 min  3.4 Wh  peak 589 MB
+MONAI-UNet cv5 fold 3 seed 2
+    epoch   5  loss 1.3823  val Dice 30.78
+    epoch  10  loss 1.3003  val Dice 43.10
+    epoch  15  loss 1.2259  val Dice 48.64
+    epoch  20  loss 1.2032  val Dice 48.70
+    epoch  25  loss 1.1221  val Dice 51.62
+    epoch  30  loss 1.1028  val Dice 50.62
+    epoch  35  loss 1.0524  val Dice 51.32
+    epoch  40  loss 1.0069  val Dice 51.07
+    epoch  45  loss 0.9783  val Dice 53.29
+    epoch  50  loss 0.9551  val Dice 53.62
+    epoch  55  loss 0.8957  val Dice 52.82
+    epoch  60  loss 0.9183  val Dice 53.95
+    epoch  65  loss 0.8821  val Dice 53.89
+    epoch  70  loss 0.8994  val Dice 53.40
+    epoch  75  loss 0.8115  val Dice 54.56
+    epoch  80  loss 0.8443  val Dice 54.97
+    epoch  85  loss 0.8249  val Dice 54.36
+    epoch  90  loss 0.7672  val Dice 54.79
+    epoch  95  loss 0.8208  val Dice 54.90
+    epoch 100  loss 0.7971  val Dice 54.95
+  -> best epoch 80  test Dice mean 47.24  pooled 60.89  pore F1 0.82  porosity err 6.29 pp  | 2.9 min  3.4 Wh  peak 601 MB
+MONAI-UNet cv5 fold 4 seed 2
+    epoch   5  loss 1.4460  val Dice 27.56
+    epoch  10  loss 1.3762  val Dice 45.74
+    epoch  15  loss 1.3024  val Dice 46.68
+    epoch  20  loss 1.2597  val Dice 52.97
+    epoch  25  loss 1.1793  val Dice 50.08
+    epoch  30  loss 1.1453  val Dice 53.61
+    epoch  35  loss 1.1018  val Dice 53.48
+    epoch  40  loss 1.0185  val Dice 56.33
+    epoch  45  loss 1.0325  val Dice 51.11
+    epoch  50  loss 0.9885  val Dice 55.79
+    epoch  55  loss 0.9727  val Dice 58.60
+    epoch  60  loss 0.9062  val Dice 55.05
+    epoch  65  loss 0.8767  val Dice 55.58
+    epoch  70  loss 0.8744  val Dice 55.86
+    epoch  75  loss 0.8364  val Dice 56.39
+    epoch  80  loss 0.8425  val Dice 57.35
+    epoch  85  loss 0.8805  val Dice 54.84
+    epoch  90  loss 0.8404  val Dice 56.68
+    epoch  95  loss 0.7801  val Dice 56.13
+    epoch 100  loss 0.7965  val Dice 56.01
+  -> best epoch 55  test Dice mean 55.56  pooled 65.07  pore F1 0.98  porosity err 6.27 pp  | 2.9 min  3.4 Wh  peak 615 MB
+wrote results\phase1_summary.md
+=== [2026-11-05 13:43:16] 6. our recipe: paper split x 3 seeds
+FPN-R50 paper_seed42 fold 0 seed 42
+    epoch   5  loss 0.8501  val Dice 59.44
+    epoch  10  loss 0.6970  val Dice 56.29
+    epoch  15  loss 0.6687  val Dice 61.29
+    epoch  20  loss 0.7224  val Dice 63.86
+    epoch  25  loss 0.6685  val Dice 64.33
+    epoch  30  loss 0.6337  val Dice 68.50
+    epoch  35  loss 0.6647  val Dice 64.62
+    epoch  40  loss 0.7219  val Dice 69.71
+    epoch  45  loss 0.4521  val Dice 68.63
+    epoch  50  loss 0.5628  val Dice 63.51
+    epoch  55  loss 0.5462  val Dice 66.91
+    epoch  60  loss 0.4902  val Dice 66.75
+    epoch  65  loss 0.4588  val Dice 69.38
+    epoch  70  loss 0.5054  val Dice 70.90
+    epoch  75  loss 0.3792  val Dice 71.00
+    epoch  80  loss 0.4279  val Dice 73.39
+    epoch  85  loss 0.4307  val Dice 73.06
+    epoch  90  loss 0.4137  val Dice 74.25
+    epoch  95  loss 0.3465  val Dice 74.51
+    epoch 100  loss 0.3407  val Dice 74.38
+  -> best epoch 95  test Dice mean 66.71  pooled 79.94  pore F1 46.72  porosity err 3.81 pp  | 12.1 min  14.1 Wh  peak 4969 MB
+DeepLabV3Plus-R50 paper_seed42 fold 0 seed 42
+    epoch   5  loss 0.8572  val Dice 57.62
+    epoch  10  loss 0.7134  val Dice 56.66
+    epoch  15  loss 0.7634  val Dice 55.33
+    epoch  20  loss 0.7299  val Dice 60.46
+    epoch  25  loss 0.6482  val Dice 64.32
+    epoch  30  loss 0.5920  val Dice 65.81
+    epoch  35  loss 0.6060  val Dice 60.47
+    epoch  40  loss 0.5048  val Dice 62.16
+    epoch  45  loss 0.5779  val Dice 68.28
+    epoch  50  loss 0.5793  val Dice 68.71
+    epoch  55  loss 0.5622  val Dice 69.43
+    epoch  60  loss 0.5098  val Dice 69.43
+    epoch  65  loss 0.4480  val Dice 67.43
+    epoch  70  loss 0.4224  val Dice 71.56
+    epoch  75  loss 0.4592  val Dice 67.33
+    epoch  80  loss 0.3883  val Dice 70.19
+    epoch  85  loss 0.4597  val Dice 71.78
+    epoch  90  loss 0.4313  val Dice 71.96
+    epoch  95  loss 0.4175  val Dice 71.74
+    epoch 100  loss 0.4159  val Dice 72.40
+  -> best epoch 100  test Dice mean 68.45  pooled 81.65  pore F1 42.02  porosity err 2.32 pp  | 13.8 min  14.8 Wh  peak 5671 MB
+UNet-R50 paper_seed42 fold 0 seed 42
+    epoch   5  loss 0.9390  val Dice 59.49
+    epoch  10  loss 0.8507  val Dice 57.15
+    epoch  15  loss 0.8084  val Dice 62.13
+    epoch  20  loss 0.7536  val Dice 68.85
+    epoch  25  loss 0.6787  val Dice 61.49
+    epoch  30  loss 0.7136  val Dice 57.91
+    epoch  35  loss 0.6683  val Dice 55.82
+    epoch  40  loss 0.6839  val Dice 67.75
+    epoch  45  loss 0.5655  val Dice 68.50
+    epoch  50  loss 0.6398  val Dice 70.38
+    epoch  55  loss 0.5160  val Dice 68.35
+    epoch  60  loss 0.5003  val Dice 67.15
+    epoch  65  loss 0.5420  val Dice 65.13
+    epoch  70  loss 0.4553  val Dice 67.36
+    epoch  75  loss 0.4748  val Dice 71.28
+    epoch  80  loss 0.5017  val Dice 69.92
+    epoch  85  loss 0.3792  val Dice 73.34
+    epoch  90  loss 0.3510  val Dice 72.24
+    epoch  95  loss 0.3829  val Dice 72.35
+    epoch 100  loss 0.4196  val Dice 72.72
+  -> best epoch 85  test Dice mean 64.83  pooled 75.80  pore F1 42.00  porosity err 4.33 pp  | 17.3 min  17.5 Wh  peak 4693 MB
+MONAI-UNet paper_seed42 fold 0 seed 42
+    epoch   5  loss 1.2939  val Dice 47.13
+    epoch  10  loss 1.2308  val Dice 55.15
+    epoch  15  loss 1.1967  val Dice 50.88
+    epoch  20  loss 1.1527  val Dice 59.17
+    epoch  25  loss 1.1064  val Dice 55.68
+    epoch  30  loss 1.0572  val Dice 59.99
+    epoch  35  loss 1.0387  val Dice 57.36
+    epoch  40  loss 0.9925  val Dice 58.13
+    epoch  45  loss 1.0205  val Dice 62.86
+    epoch  50  loss 0.9495  val Dice 63.81
+    epoch  55  loss 0.9004  val Dice 61.90
+    epoch  60  loss 0.9036  val Dice 65.43
+    epoch  65  loss 0.9013  val Dice 65.40
+    epoch  70  loss 0.8864  val Dice 67.35
+    epoch  75  loss 0.8512  val Dice 66.13
+    epoch  80  loss 0.8296  val Dice 66.69
+    epoch  85  loss 0.8493  val Dice 68.57
+    epoch  90  loss 0.8426  val Dice 67.96
+    epoch  95  loss 0.8194  val Dice 67.63
+    epoch 100  loss 0.8469  val Dice 67.71
+  -> best epoch 85  test Dice mean 66.30  pooled 78.18  pore F1 2.38  porosity err 3.73 pp  | 3.1 min  3.6 Wh  peak 4275 MB
+FPN-R50 paper_seed42 fold 0 seed 0
+    epoch   5  loss 0.8532  val Dice 51.54
+    epoch  10  loss 0.7317  val Dice 62.13
+    epoch  15  loss 0.7098  val Dice 62.94
+    epoch  20  loss 0.7160  val Dice 57.07
+    epoch  25  loss 0.5945  val Dice 68.32
+    epoch  30  loss 0.5627  val Dice 59.62
+    epoch  35  loss 0.6060  val Dice 62.77
+    epoch  40  loss 0.5820  val Dice 65.16
+    epoch  45  loss 0.5760  val Dice 67.74
+    epoch  50  loss 0.5156  val Dice 68.26
+    epoch  55  loss 0.5525  val Dice 67.75
+    epoch  60  loss 0.5117  val Dice 69.30
+    epoch  65  loss 0.5073  val Dice 69.22
+    epoch  70  loss 0.4418  val Dice 73.57
+    epoch  75  loss 0.3940  val Dice 72.97
+    epoch  80  loss 0.4084  val Dice 74.57
+    epoch  85  loss 0.3479  val Dice 73.96
+    epoch  90  loss 0.3138  val Dice 75.36
+    epoch  95  loss 0.3166  val Dice 75.95
+    epoch 100  loss 0.3267  val Dice 75.80
+  -> best epoch 95  test Dice mean 69.84  pooled 80.82  pore F1 47.56  porosity err 3.39 pp  | 11.9 min  12.0 Wh  peak 3374 MB
+DeepLabV3Plus-R50 paper_seed42 fold 0 seed 0
+    epoch   5  loss 0.8486  val Dice 50.60
+    epoch  10  loss 0.8427  val Dice 54.23
+    epoch  15  loss 0.7600  val Dice 64.99
+    epoch  20  loss 0.7255  val Dice 58.09
+    epoch  25  loss 0.6691  val Dice 59.43
+    epoch  30  loss 0.6500  val Dice 65.64
+    epoch  35  loss 0.6749  val Dice 66.57
+    epoch  40  loss 0.6710  val Dice 64.49
+    epoch  45  loss 0.6308  val Dice 64.70
+    epoch  50  loss 0.6038  val Dice 68.30
+    epoch  55  loss 0.4867  val Dice 68.57
+    epoch  60  loss 0.5616  val Dice 69.39
+    epoch  65  loss 0.5127  val Dice 70.13
+    epoch  70  loss 0.4766  val Dice 71.40
+    epoch  75  loss 0.4142  val Dice 70.24
+    epoch  80  loss 0.4101  val Dice 70.67
+    epoch  85  loss 0.3861  val Dice 73.30
+    epoch  90  loss 0.4140  val Dice 74.12
+    epoch  95  loss 0.4260  val Dice 73.37
+    epoch 100  loss 0.3547  val Dice 72.97
+  -> best epoch 90  test Dice mean 69.54  pooled 81.19  pore F1 42.19  porosity err 2.88 pp  | 14.2 min  12.9 Wh  peak 3410 MB
+UNet-R50 paper_seed42 fold 0 seed 0
+    epoch   5  loss 0.9006  val Dice 54.40
+    epoch  10  loss 0.8447  val Dice 59.03
+    epoch  15  loss 0.8071  val Dice 59.19
+    epoch  20  loss 0.7313  val Dice 50.31
+    epoch  25  loss 0.7495  val Dice 67.68
+    epoch  30  loss 0.6541  val Dice 65.00
+    epoch  35  loss 0.6319  val Dice 64.76
+    epoch  40  loss 0.6564  val Dice 64.60
+    epoch  45  loss 0.5655  val Dice 66.14
+    epoch  50  loss 0.6104  val Dice 67.24
+    epoch  55  loss 0.6048  val Dice 66.48
+    epoch  60  loss 0.5257  val Dice 67.06
+    epoch  65  loss 0.4460  val Dice 67.77
+    epoch  70  loss 0.4756  val Dice 67.54
+    epoch  75  loss 0.4663  val Dice 68.74
+    epoch  80  loss 0.4343  val Dice 69.75
+    epoch  85  loss 0.3782  val Dice 71.49
+    epoch  90  loss 0.3969  val Dice 72.02
+    epoch  95  loss 0.3992  val Dice 70.96
+    epoch 100  loss 0.3996  val Dice 72.17
+  -> best epoch 100  test Dice mean 67.53  pooled 78.50  pore F1 37.58  porosity err 3.49 pp  | 17.4 min  15.9 Wh  peak 3677 MB
+MONAI-UNet paper_seed42 fold 0 seed 0
+    epoch   5  loss 1.3913  val Dice 37.39
+    epoch  10  loss 1.2973  val Dice 47.39
+    epoch  15  loss 1.2284  val Dice 57.26
+    epoch  20  loss 1.1704  val Dice 56.76
+    epoch  25  loss 1.1322  val Dice 60.80
+    epoch  30  loss 1.1121  val Dice 53.34
+    epoch  35  loss 1.0583  val Dice 62.19
+    epoch  40  loss 1.0261  val Dice 64.74
+    epoch  45  loss 0.9646  val Dice 60.95
+    epoch  50  loss 0.9982  val Dice 62.42
+    epoch  55  loss 0.9448  val Dice 65.68
+    epoch  60  loss 0.9434  val Dice 64.02
+    epoch  65  loss 0.9159  val Dice 64.12
+    epoch  70  loss 0.8760  val Dice 65.44
+    epoch  75  loss 0.8569  val Dice 65.78
+    epoch  80  loss 0.8285  val Dice 65.81
+    epoch  85  loss 0.8381  val Dice 65.68
+    epoch  90  loss 0.8415  val Dice 66.95
+    epoch  95  loss 0.8130  val Dice 66.90
+    epoch 100  loss 0.8333  val Dice 66.86
+  -> best epoch 90  test Dice mean 63.98  pooled 76.51  pore F1 0.88  porosity err 4.03 pp  | 2.7 min  2.5 Wh  peak 564 MB
+FPN-R50 paper_seed42 fold 0 seed 1
+    epoch   5  loss 0.8836  val Dice 64.92
+    epoch  10  loss 0.7917  val Dice 59.69
+    epoch  15  loss 0.7287  val Dice 58.84
+    epoch  20  loss 0.6822  val Dice 51.03
+    epoch  25  loss 0.6509  val Dice 58.47
+    epoch  30  loss 0.5199  val Dice 65.17
+    epoch  35  loss 0.5514  val Dice 63.40
+    epoch  40  loss 0.5420  val Dice 70.08
+    epoch  45  loss 0.5787  val Dice 61.82
+    epoch  50  loss 0.4627  val Dice 67.52
+    epoch  55  loss 0.4571  val Dice 70.61
+    epoch  60  loss 0.4734  val Dice 69.80
+    epoch  65  loss 0.4649  val Dice 70.20
+    epoch  70  loss 0.3996  val Dice 68.34
+    epoch  75  loss 0.3942  val Dice 69.25
+    epoch  80  loss 0.3831  val Dice 71.52
+    epoch  85  loss 0.3368  val Dice 71.78
+    epoch  90  loss 0.3350  val Dice 73.64
+    epoch  95  loss 0.3498  val Dice 73.81
+    epoch 100  loss 0.3348  val Dice 73.80
+  -> best epoch 95  test Dice mean 67.54  pooled 79.00  pore F1 45.65  porosity err 3.94 pp  | 11.8 min  12.2 Wh  peak 3385 MB
+DeepLabV3Plus-R50 paper_seed42 fold 0 seed 1
+    epoch   5  loss 0.8959  val Dice 54.88
+    epoch  10  loss 0.8086  val Dice 61.45
+    epoch  15  loss 0.7660  val Dice 59.95
+    epoch  20  loss 0.7443  val Dice 65.40
+    epoch  25  loss 0.7334  val Dice 57.21
+    epoch  30  loss 0.6857  val Dice 65.42
+    epoch  35  loss 0.6677  val Dice 63.61
+    epoch  40  loss 0.5777  val Dice 68.81
+    epoch  45  loss 0.5694  val Dice 65.59
+    epoch  50  loss 0.5284  val Dice 68.48
+    epoch  55  loss 0.5757  val Dice 66.64
+    epoch  60  loss 0.4684  val Dice 65.35
+    epoch  65  loss 0.4610  val Dice 66.90
+    epoch  70  loss 0.5044  val Dice 70.63
+    epoch  75  loss 0.4220  val Dice 67.89
+    epoch  80  loss 0.4177  val Dice 71.18
+    epoch  85  loss 0.4430  val Dice 70.78
+    epoch  90  loss 0.4612  val Dice 71.96
+    epoch  95  loss 0.3798  val Dice 71.11
+    epoch 100  loss 0.4219  val Dice 71.15
+  -> best epoch 90  test Dice mean 70.40  pooled 81.43  pore F1 40.96  porosity err 2.72 pp  | 14.2 min  12.9 Wh  peak 3405 MB
+UNet-R50 paper_seed42 fold 0 seed 1
+    epoch   5  loss 0.9745  val Dice 61.55
+    epoch  10  loss 0.8758  val Dice 55.23
+    epoch  15  loss 0.8109  val Dice 54.39
+    epoch  20  loss 0.7461  val Dice 54.94
+    epoch  25  loss 0.7447  val Dice 58.57
+    epoch  30  loss 0.7372  val Dice 64.51
+    epoch  35  loss 0.6712  val Dice 68.64
+    epoch  40  loss 0.7004  val Dice 60.97
+    epoch  45  loss 0.6368  val Dice 61.62
+    epoch  50  loss 0.6169  val Dice 67.00
+    epoch  55  loss 0.5916  val Dice 63.52
+    epoch  60  loss 0.5424  val Dice 72.54
+    epoch  65  loss 0.4694  val Dice 67.29
+    epoch  70  loss 0.5198  val Dice 69.02
+    epoch  75  loss 0.4824  val Dice 71.31
+    epoch  80  loss 0.4579  val Dice 69.34
+    epoch  85  loss 0.4284  val Dice 70.65
+    epoch  90  loss 0.4141  val Dice 72.27
+    epoch  95  loss 0.3902  val Dice 71.41
+    epoch 100  loss 0.3533  val Dice 71.57
+  -> best epoch 60  test Dice mean 60.14  pooled 73.27  pore F1 41.15  porosity err 5.12 pp  | 17.4 min  15.9 Wh  peak 3671 MB
+MONAI-UNet paper_seed42 fold 0 seed 1
+    epoch   5  loss 1.3239  val Dice 47.75
+    epoch  10  loss 1.2884  val Dice 54.23
+    epoch  15  loss 1.1899  val Dice 50.90
+    epoch  20  loss 1.1805  val Dice 53.63
+    epoch  25  loss 1.1369  val Dice 57.81
+    epoch  30  loss 1.1074  val Dice 59.79
+    epoch  35  loss 1.0396  val Dice 53.55
+    epoch  40  loss 0.9943  val Dice 63.30
+    epoch  45  loss 0.9937  val Dice 66.69
+    epoch  50  loss 0.9833  val Dice 66.35
+    epoch  55  loss 0.9483  val Dice 63.53
+    epoch  60  loss 0.9418  val Dice 66.18
+    epoch  65  loss 0.9068  val Dice 65.02
+    epoch  70  loss 0.8838  val Dice 64.69
+    epoch  75  loss 0.8913  val Dice 63.04
+    epoch  80  loss 0.8418  val Dice 67.67
+    epoch  85  loss 0.8730  val Dice 67.22
+    epoch  90  loss 0.8280  val Dice 67.13
+    epoch  95  loss 0.8336  val Dice 67.63
+    epoch 100  loss 0.8316  val Dice 67.55
+  -> best epoch 80  test Dice mean 64.29  pooled 76.58  pore F1 2.21  porosity err 4.16 pp  | 2.8 min  2.5 Wh  peak 564 MB
+wrote results\phase1_summary.md
+=== [2026-11-05 16:03:48] 7. our recipe: leave-one-series-out, seed 0
+FPN-R50 loso fold 0 seed 0
+    epoch   5  loss 0.8186  val Dice 39.22
+    epoch  10  loss 0.6299  val Dice 59.60
+    epoch  15  loss 0.6127  val Dice 37.75
+    epoch  20  loss 0.6546  val Dice 50.77
+    epoch  25  loss 0.5725  val Dice 50.65
+    epoch  30  loss 0.4767  val Dice 57.62
+    epoch  35  loss 0.4859  val Dice 58.79
+    epoch  40  loss 0.4694  val Dice 53.86
+    epoch  45  loss 0.5367  val Dice 53.00
+    epoch  50  loss 0.4800  val Dice 56.06
+    epoch  55  loss 0.4340  val Dice 47.11
+    epoch  60  loss 0.4647  val Dice 58.58
+    epoch  65  loss 0.3236  val Dice 46.65
+    epoch  70  loss 0.3930  val Dice 52.33
+    epoch  75  loss 0.3018  val Dice 62.30
+    epoch  80  loss 0.3035  val Dice 57.63
+    epoch  85  loss 0.3006  val Dice 63.15
+    epoch  90  loss 0.2884  val Dice 65.76
+    epoch  95  loss 0.2750  val Dice 63.69
+    epoch 100  loss 0.2987  val Dice 62.83
+  -> best epoch 90  test Dice mean 63.12  pooled 69.02  pore F1 24.89  porosity err 7.91 pp  | 12.1 min  12.2 Wh  peak 4969 MB
+FPN-R50 loso fold 1 seed 0
+    epoch   5  loss 0.8165  val Dice 51.75
+    epoch  10  loss 0.7482  val Dice 45.39
+    epoch  15  loss 0.7622  val Dice 53.15
+    epoch  20  loss 0.6505  val Dice 63.99
+    epoch  25  loss 0.6918  val Dice 65.72
+    epoch  30  loss 0.5620  val Dice 63.60
+    epoch  35  loss 0.6115  val Dice 63.37
+    epoch  40  loss 0.6175  val Dice 55.61
+    epoch  45  loss 0.5942  val Dice 62.95
+    epoch  50  loss 0.5567  val Dice 62.47
+    epoch  55  loss 0.5258  val Dice 59.58
+    epoch  60  loss 0.4729  val Dice 60.36
+    epoch  65  loss 0.4447  val Dice 63.33
+    epoch  70  loss 0.4282  val Dice 63.29
+    epoch  75  loss 0.4376  val Dice 62.49
+    epoch  80  loss 0.3790  val Dice 60.61
+    epoch  85  loss 0.3730  val Dice 64.63
+    epoch  90  loss 0.3657  val Dice 64.94
+    epoch  95  loss 0.3727  val Dice 65.28
+    epoch 100  loss 0.3780  val Dice 65.19
+  -> best epoch 25  test Dice mean 50.94  pooled 66.64  pore F1 38.65  porosity err 3.13 pp  | 13.9 min  12.7 Wh  peak 3369 MB
+FPN-R50 loso fold 2 seed 0
+    epoch   5  loss 0.8126  val Dice 39.51
+    epoch  10  loss 0.5627  val Dice 50.50
+    epoch  15  loss 0.5978  val Dice 56.49
+    epoch  20  loss 0.5592  val Dice 49.37
+    epoch  25  loss 0.6249  val Dice 50.05
+    epoch  30  loss 0.5206  val Dice 55.58
+    epoch  35  loss 0.4534  val Dice 53.07
+    epoch  40  loss 0.5431  val Dice 47.25
+    epoch  45  loss 0.4116  val Dice 59.40
+    epoch  50  loss 0.4512  val Dice 60.75
+    epoch  55  loss 0.4658  val Dice 51.78
+    epoch  60  loss 0.4723  val Dice 40.18
+    epoch  65  loss 0.3270  val Dice 53.74
+    epoch  70  loss 0.2930  val Dice 62.92
+    epoch  75  loss 0.3239  val Dice 58.58
+    epoch  80  loss 0.2969  val Dice 61.95
+    epoch  85  loss 0.2895  val Dice 65.40
+    epoch  90  loss 0.2791  val Dice 65.18
+    epoch  95  loss 0.2896  val Dice 64.15
+    epoch 100  loss 0.2349  val Dice 62.88
+  -> best epoch 85  test Dice mean 65.18  pooled 67.09  pore F1 41.70  porosity err 6.06 pp  | 11.4 min  10.4 Wh  peak 3370 MB
+FPN-R50 loso fold 3 seed 0
+    epoch   5  loss 0.7547  val Dice 47.57
+    epoch  10  loss 0.7837  val Dice 53.47
+    epoch  15  loss 0.7588  val Dice 46.06
+    epoch  20  loss 0.6208  val Dice 52.31
+    epoch  25  loss 0.6180  val Dice 54.49
+    epoch  30  loss 0.6549  val Dice 58.97
+    epoch  35  loss 0.6095  val Dice 59.59
+    epoch  40  loss 0.5795  val Dice 54.17
+    epoch  45  loss 0.5906  val Dice 51.15
+    epoch  50  loss 0.5035  val Dice 61.74
+    epoch  55  loss 0.5085  val Dice 60.92
+    epoch  60  loss 0.4459  val Dice 63.31
+    epoch  65  loss 0.4218  val Dice 61.53
+    epoch  70  loss 0.4305  val Dice 66.12
+    epoch  75  loss 0.3785  val Dice 64.57
+    epoch  80  loss 0.4606  val Dice 64.63
+    epoch  85  loss 0.4006  val Dice 66.33
+    epoch  90  loss 0.3324  val Dice 64.53
+    epoch  95  loss 0.3546  val Dice 67.10
+    epoch 100  loss 0.3249  val Dice 66.80
+  -> best epoch 95  test Dice mean 65.63  pooled 75.09  pore F1 37.66  porosity err 4.61 pp  | 9.9 min  9.0 Wh  peak 3375 MB
+DeepLabV3Plus-R50 loso fold 0 seed 0
+    epoch   5  loss 0.9087  val Dice 40.82
+    epoch  10  loss 0.7850  val Dice 46.46
+    epoch  15  loss 0.7385  val Dice 46.65
+    epoch  20  loss 0.6530  val Dice 46.55
+    epoch  25  loss 0.6156  val Dice 52.67
+    epoch  30  loss 0.5440  val Dice 52.95
+    epoch  35  loss 0.6070  val Dice 51.44
+    epoch  40  loss 0.5317  val Dice 57.71
+    epoch  45  loss 0.5431  val Dice 61.31
+    epoch  50  loss 0.4755  val Dice 67.10
+    epoch  55  loss 0.5217  val Dice 45.48
+    epoch  60  loss 0.4355  val Dice 64.47
+    epoch  65  loss 0.3939  val Dice 54.48
+    epoch  70  loss 0.4952  val Dice 62.67
+    epoch  75  loss 0.4135  val Dice 55.19
+    epoch  80  loss 0.4125  val Dice 62.12
+    epoch  85  loss 0.3915  val Dice 53.80
+    epoch  90  loss 0.3496  val Dice 58.43
+    epoch  95  loss 0.3852  val Dice 56.44
+    epoch 100  loss 0.3694  val Dice 54.54
+  -> best epoch 50  test Dice mean 56.04  pooled 58.72  pore F1 20.76  porosity err 13.93 pp  | 13.6 min  13.5 Wh  peak 5671 MB
+DeepLabV3Plus-R50 loso fold 1 seed 0
+    epoch   5  loss 0.8671  val Dice 56.50
+    epoch  10  loss 0.7162  val Dice 60.83
+    epoch  15  loss 0.6750  val Dice 57.41
+    epoch  20  loss 0.6542  val Dice 57.27
+    epoch  25  loss 0.7139  val Dice 54.61
+    epoch  30  loss 0.6735  val Dice 61.30
+    epoch  35  loss 0.6346  val Dice 62.06
+    epoch  40  loss 0.5497  val Dice 68.64
+    epoch  45  loss 0.6008  val Dice 65.52
+    epoch  50  loss 0.5633  val Dice 63.89
+    epoch  55  loss 0.5333  val Dice 68.32
+    epoch  60  loss 0.5676  val Dice 63.08
+    epoch  65  loss 0.4585  val Dice 63.53
+    epoch  70  loss 0.4216  val Dice 68.48
+    epoch  75  loss 0.4482  val Dice 70.55
+    epoch  80  loss 0.4276  val Dice 64.68
+    epoch  85  loss 0.4369  val Dice 69.45
+    epoch  90  loss 0.3870  val Dice 67.11
+    epoch  95  loss 0.4135  val Dice 68.96
+    epoch 100  loss 0.4066  val Dice 68.54
+  -> best epoch 75  test Dice mean 63.55  pooled 73.35  pore F1 39.77  porosity err 2.30 pp  | 16.2 min  14.8 Wh  peak 3404 MB
+DeepLabV3Plus-R50 loso fold 2 seed 0
+    epoch   5  loss 0.8198  val Dice 28.05
+    epoch  10  loss 0.6628  val Dice 48.45
+    epoch  15  loss 0.6189  val Dice 49.58
+    epoch  20  loss 0.5567  val Dice 39.13
+    epoch  25  loss 0.5289  val Dice 54.89
+    epoch  30  loss 0.5804  val Dice 49.87
+    epoch  35  loss 0.5521  val Dice 57.91
+    epoch  40  loss 0.5116  val Dice 46.50
+    epoch  45  loss 0.4739  val Dice 53.76
+    epoch  50  loss 0.4050  val Dice 47.66
+    epoch  55  loss 0.4453  val Dice 51.24
+    epoch  60  loss 0.4388  val Dice 58.44
+    epoch  65  loss 0.3847  val Dice 58.55
+    epoch  70  loss 0.3471  val Dice 58.90
+    epoch  75  loss 0.3990  val Dice 58.42
+    epoch  80  loss 0.3723  val Dice 62.18
+    epoch  85  loss 0.3496  val Dice 62.02
+    epoch  90  loss 0.3079  val Dice 58.84
+    epoch  95  loss 0.2907  val Dice 61.72
+    epoch 100  loss 0.3255  val Dice 59.66
+  -> best epoch 80  test Dice mean 62.80  pooled 63.68  pore F1 33.56  porosity err 6.29 pp  | 13.3 min  12.1 Wh  peak 3404 MB
+DeepLabV3Plus-R50 loso fold 3 seed 0
+    epoch   5  loss 0.7494  val Dice 47.05
+    epoch  10  loss 0.8108  val Dice 46.56
+    epoch  15  loss 0.6506  val Dice 50.44
+    epoch  20  loss 0.6214  val Dice 50.72
+    epoch  25  loss 0.6276  val Dice 59.21
+    epoch  30  loss 0.6950  val Dice 46.45
+    epoch  35  loss 0.6430  val Dice 50.08
+    epoch  40  loss 0.6369  val Dice 56.98
+    epoch  45  loss 0.5648  val Dice 59.24
+    epoch  50  loss 0.5618  val Dice 58.34
+    epoch  55  loss 0.4799  val Dice 57.52
+    epoch  60  loss 0.4930  val Dice 54.46
+    epoch  65  loss 0.4968  val Dice 57.84
+    epoch  70  loss 0.4432  val Dice 61.39
+    epoch  75  loss 0.4508  val Dice 58.91
+    epoch  80  loss 0.4099  val Dice 61.94
+    epoch  85  loss 0.4545  val Dice 63.76
+    epoch  90  loss 0.4099  val Dice 65.20
+    epoch  95  loss 0.4491  val Dice 63.95
+    epoch 100  loss 0.4281  val Dice 63.88
+  -> best epoch 90  test Dice mean 64.88  pooled 74.92  pore F1 29.74  porosity err 3.99 pp  | 11.5 min  10.5 Wh  peak 3404 MB
+UNet-R50 loso fold 0 seed 0
+    epoch   5  loss 0.8031  val Dice 41.65
+    epoch  10  loss 0.7819  val Dice 50.33
+    epoch  15  loss 0.7286  val Dice 45.96
+    epoch  20  loss 0.6292  val Dice 45.56
+    epoch  25  loss 0.6468  val Dice 52.54
+    epoch  30  loss 0.6947  val Dice 50.24
+    epoch  35  loss 0.6071  val Dice 44.44
+    epoch  40  loss 0.6144  val Dice 50.46
+    epoch  45  loss 0.5604  val Dice 51.96
+    epoch  50  loss 0.5383  val Dice 46.18
+    epoch  55  loss 0.5125  val Dice 44.47
+    epoch  60  loss 0.4306  val Dice 50.31
+    epoch  65  loss 0.4295  val Dice 51.76
+    epoch  70  loss 0.3496  val Dice 56.71
+    epoch  75  loss 0.4769  val Dice 43.28
+    epoch  80  loss 0.4236  val Dice 57.56
+    epoch  85  loss 0.3283  val Dice 57.05
+    epoch  90  loss 0.3357  val Dice 60.49
+    epoch  95  loss 0.3190  val Dice 59.21
+    epoch 100  loss 0.3491  val Dice 59.17
+  -> best epoch 90  test Dice mean 59.42  pooled 63.38  pore F1 14.01  porosity err 10.62 pp  | 16.7 min  16.5 Wh  peak 4693 MB
+UNet-R50 loso fold 1 seed 0
+    epoch   5  loss 0.8643  val Dice 51.94
+    epoch  10  loss 0.8226  val Dice 49.71
+    epoch  15  loss 0.7366  val Dice 52.83
+    epoch  20  loss 0.6863  val Dice 52.53
+    epoch  25  loss 0.7108  val Dice 51.36
+    epoch  30  loss 0.6752  val Dice 53.85
+    epoch  35  loss 0.5897  val Dice 53.39
+    epoch  40  loss 0.6591  val Dice 60.14
+    epoch  45  loss 0.6135  val Dice 54.63
+    epoch  50  loss 0.5386  val Dice 56.90
+    epoch  55  loss 0.5146  val Dice 50.75
+    epoch  60  loss 0.5403  val Dice 56.36
+    epoch  65  loss 0.4757  val Dice 58.49
+    epoch  70  loss 0.4289  val Dice 60.68
+    epoch  75  loss 0.5091  val Dice 60.86
+    epoch  80  loss 0.4251  val Dice 62.23
+    epoch  85  loss 0.4363  val Dice 63.73
+    epoch  90  loss 0.3519  val Dice 64.52
+    epoch  95  loss 0.3957  val Dice 64.99
+    epoch 100  loss 0.3696  val Dice 64.32
+  -> best epoch 95  test Dice mean 59.58  pooled 71.40  pore F1 44.63  porosity err 2.61 pp  | 19.8 min  18.1 Wh  peak 3677 MB
+UNet-R50 loso fold 2 seed 0
+    epoch   5  loss 0.8876  val Dice 42.94
+    epoch  10  loss 0.6927  val Dice 45.53
+    epoch  15  loss 0.6742  val Dice 33.23
+    epoch  20  loss 0.5886  val Dice 49.64
+    epoch  25  loss 0.6267  val Dice 48.38
+    epoch  30  loss 0.5739  val Dice 41.52
+    epoch  35  loss 0.5289  val Dice 40.74
+    epoch  40  loss 0.4984  val Dice 48.51
+    epoch  45  loss 0.4635  val Dice 46.45
+    epoch  50  loss 0.4638  val Dice 45.78
+    epoch  55  loss 0.4820  val Dice 45.09
+    epoch  60  loss 0.4052  val Dice 52.31
+    epoch  65  loss 0.4354  val Dice 54.19
+    epoch  70  loss 0.3859  val Dice 54.08
+    epoch  75  loss 0.3887  val Dice 51.71
+    epoch  80  loss 0.3525  val Dice 53.65
+    epoch  85  loss 0.3561  val Dice 57.71
+    epoch  90  loss 0.3232  val Dice 56.01
+    epoch  95  loss 0.3342  val Dice 57.08
+    epoch 100  loss 0.2991  val Dice 56.78
+  -> best epoch 85  test Dice mean 59.09  pooled 61.00  pore F1 27.19  porosity err 6.62 pp  | 16.3 min  14.8 Wh  peak 3673 MB
+UNet-R50 loso fold 3 seed 0
+    epoch   5  loss 0.8122  val Dice 45.34
+    epoch  10  loss 0.7684  val Dice 37.75
+    epoch  15  loss 0.7031  val Dice 49.48
+    epoch  20  loss 0.6488  val Dice 51.00
+    epoch  25  loss 0.7252  val Dice 48.03
+    epoch  30  loss 0.5948  val Dice 48.82
+    epoch  35  loss 0.6318  val Dice 51.34
+    epoch  40  loss 0.5862  val Dice 50.62
+    epoch  45  loss 0.6152  val Dice 52.81
+    epoch  50  loss 0.5907  val Dice 52.37
+    epoch  55  loss 0.5661  val Dice 57.44
+    epoch  60  loss 0.4803  val Dice 54.17
+    epoch  65  loss 0.4508  val Dice 53.82
+    epoch  70  loss 0.4457  val Dice 58.82
+    epoch  75  loss 0.4613  val Dice 54.15
+    epoch  80  loss 0.4079  val Dice 53.83
+    epoch  85  loss 0.4297  val Dice 55.10
+    epoch  90  loss 0.4145  val Dice 56.84
+    epoch  95  loss 0.4045  val Dice 57.04
+    epoch 100  loss 0.4452  val Dice 56.80
+  -> best epoch 70  test Dice mean 55.60  pooled 64.83  pore F1 27.65  porosity err 7.78 pp  | 14.1 min  12.9 Wh  peak 3678 MB
+MONAI-UNet loso fold 0 seed 0
+    epoch   5  loss 1.3787  val Dice 27.49
+    epoch  10  loss 1.3128  val Dice 30.39
+    epoch  15  loss 1.2480  val Dice 40.68
+    epoch  20  loss 1.1708  val Dice 39.55
+    epoch  25  loss 1.1170  val Dice 35.19
+    epoch  30  loss 1.0809  val Dice 42.69
+    epoch  35  loss 1.0295  val Dice 42.72
+    epoch  40  loss 1.0090  val Dice 50.51
+    epoch  45  loss 0.9967  val Dice 47.78
+    epoch  50  loss 0.9275  val Dice 52.50
+    epoch  55  loss 0.9024  val Dice 51.97
+    epoch  60  loss 0.8623  val Dice 51.56
+    epoch  65  loss 0.8322  val Dice 59.14
+    epoch  70  loss 0.7856  val Dice 53.80
+    epoch  75  loss 0.7804  val Dice 53.66
+    epoch  80  loss 0.7639  val Dice 55.52
+    epoch  85  loss 0.7820  val Dice 55.24
+    epoch  90  loss 0.7777  val Dice 54.74
+    epoch  95  loss 0.7252  val Dice 55.28
+    epoch 100  loss 0.7466  val Dice 55.15
+  -> best epoch 65  test Dice mean 60.85  pooled 66.47  pore F1 0.72  porosity err 9.59 pp  | 3.1 min  3.6 Wh  peak 4274 MB
+MONAI-UNet loso fold 1 seed 0
+    epoch   5  loss 1.3297  val Dice 39.64
+    epoch  10  loss 1.2704  val Dice 43.22
+    epoch  15  loss 1.1986  val Dice 51.57
+    epoch  20  loss 1.1111  val Dice 49.41
+    epoch  25  loss 1.0850  val Dice 54.58
+    epoch  30  loss 1.0360  val Dice 48.57
+    epoch  35  loss 0.9987  val Dice 52.50
+    epoch  40  loss 0.9527  val Dice 54.43
+    epoch  45  loss 0.9051  val Dice 56.82
+    epoch  50  loss 0.8833  val Dice 56.37
+    epoch  55  loss 0.8460  val Dice 58.93
+    epoch  60  loss 0.8162  val Dice 62.15
+    epoch  65  loss 0.8042  val Dice 60.02
+    epoch  70  loss 0.7297  val Dice 63.15
+    epoch  75  loss 0.7213  val Dice 63.91
+    epoch  80  loss 0.7196  val Dice 62.53
+    epoch  85  loss 0.7120  val Dice 62.10
+    epoch  90  loss 0.6571  val Dice 63.37
+    epoch  95  loss 0.7270  val Dice 63.58
+    epoch 100  loss 0.7071  val Dice 63.46
+  -> best epoch 75  test Dice mean 50.71  pooled 59.09  pore F1 0.78  porosity err 5.05 pp  | 3.4 min  4.3 Wh  peak 576 MB
+MONAI-UNet loso fold 2 seed 0
+    epoch   5  loss 1.3603  val Dice 33.34
+    epoch  10  loss 1.2822  val Dice 36.44
+    epoch  15  loss 1.2343  val Dice 39.92
+    epoch  20  loss 1.1332  val Dice 44.72
+    epoch  25  loss 1.0828  val Dice 45.20
+    epoch  30  loss 1.0363  val Dice 41.59
+    epoch  35  loss 0.9860  val Dice 44.48
+    epoch  40  loss 0.9273  val Dice 45.03
+    epoch  45  loss 0.9342  val Dice 49.28
+    epoch  50  loss 0.9258  val Dice 41.92
+    epoch  55  loss 0.8453  val Dice 43.47
+    epoch  60  loss 0.8099  val Dice 43.86
+    epoch  65  loss 0.8354  val Dice 46.97
+    epoch  70  loss 0.7782  val Dice 49.20
+    epoch  75  loss 0.7669  val Dice 45.87
+    epoch  80  loss 0.7750  val Dice 47.60
+    epoch  85  loss 0.7312  val Dice 46.95
+    epoch  90  loss 0.6984  val Dice 48.52
+    epoch  95  loss 0.7364  val Dice 47.20
+    epoch 100  loss 0.6972  val Dice 47.48
+  -> best epoch 45  test Dice mean 57.78  pooled 61.08  pore F1 0.78  porosity err 7.29 pp  | 2.8 min  3.5 Wh  peak 588 MB
+MONAI-UNet loso fold 3 seed 0
+    epoch   5  loss 1.3851  val Dice 32.27
+    epoch  10  loss 1.3300  val Dice 37.42
+    epoch  15  loss 1.2773  val Dice 43.72
+    epoch  20  loss 1.1831  val Dice 42.39
+    epoch  25  loss 1.1425  val Dice 49.98
+    epoch  30  loss 1.0917  val Dice 49.41
+    epoch  35  loss 1.0804  val Dice 48.80
+    epoch  40  loss 1.0298  val Dice 52.54
+    epoch  45  loss 1.0200  val Dice 46.11
+    epoch  50  loss 0.9718  val Dice 47.09
+    epoch  55  loss 0.9854  val Dice 50.23
+    epoch  60  loss 0.9362  val Dice 51.75
+    epoch  65  loss 0.9131  val Dice 52.20
+    epoch  70  loss 0.9079  val Dice 55.79
+    epoch  75  loss 0.9180  val Dice 52.79
+    epoch  80  loss 0.8511  val Dice 53.66
+    epoch  85  loss 0.8635  val Dice 54.38
+    epoch  90  loss 0.8588  val Dice 55.91
+    epoch  95  loss 0.9089  val Dice 54.30
+    epoch 100  loss 0.8568  val Dice 54.17
+  -> best epoch 90  test Dice mean 53.17  pooled 66.76  pore F1 1.14  porosity err 8.97 pp  | 2.4 min  2.9 Wh  peak 603 MB
+wrote results\phase1_summary.md
+=== [2026-11-05 19:07:11] done

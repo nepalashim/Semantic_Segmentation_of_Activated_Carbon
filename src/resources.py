@@ -2,8 +2,13 @@
 
 FLOPs come from torch's built-in FlopCounterMode (1 multiply-add = 2 FLOPs), so no extra
 dependency is needed. GPU energy is read from the driver's cumulative energy counter (NVML).
+
+One-thread CPU latency is measured pinned to the fastest logical CPU. The laptop's Core Ultra 9 185H
+mixes performance, efficiency and low-power cores (a fixed convolution takes 2.5, 6 and 9.5 ms on
+them), and unpinned one-thread timings jumped ~2x depending on where Windows put the thread.
 """
 
+import functools
 import statistics
 import time
 from contextlib import contextmanager
@@ -104,11 +109,41 @@ def wait_for_ac_power(poll_seconds: float = 60):
         print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] AC power back", flush=True)
 
 
+@contextmanager
+def pinned(cpus: list[int] | None):
+    """Restricts this process to `cpus` (None = no change), restoring the previous affinity after."""
+    process = psutil.Process()
+    previous = process.cpu_affinity()
+    if cpus is not None:
+        process.cpu_affinity(cpus)
+    try:
+        yield
+    finally:
+        process.cpu_affinity(previous)
+
+
+@functools.lru_cache(maxsize=1)
+def fastest_cpu() -> int:
+    """The logical CPU that runs a fixed one-thread convolution fastest (a performance core)."""
+    conv, x = torch.nn.Conv2d(32, 32, 3, padding=1).eval(), torch.randn(1, 32, 128, 128)
+    times = {}
+    for cpu in range(psutil.cpu_count()):
+        with pinned([cpu]):
+            times[cpu] = latency_ms(conv, tuple(x.shape), "cpu", threads=1, warmup=3, repeats=15)
+    return min(times, key=times.get)
+
+
+def cpu_latency_ms(model: torch.nn.Module, input_shape=FULL_IMAGE, threads: int | None = None) -> float:
+    """CPU latency; a one-thread run is pinned to the fastest core, a multi-thread run is not pinned."""
+    with pinned([fastest_cpu()] if threads == 1 else None):
+        return latency_ms(model, input_shape, "cpu", threads)
+
+
 def profile(model: torch.nn.Module, input_shape=FULL_IMAGE, cpu_threads=(1, None)) -> dict:
     """All inference-cost numbers for one model at one input size."""
     stats = {"params": count_params(model), "gflops": count_flops(model.cpu(), input_shape) / 1e9}
     for threads in cpu_threads:
-        stats[f"cpu_ms_{threads or 'all'}threads"] = latency_ms(model, input_shape, "cpu", threads)
+        stats[f"cpu_ms_{threads or 'all'}threads"] = cpu_latency_ms(model, input_shape, threads)
     if torch.cuda.is_available():
         stats["gpu_ms"] = latency_ms(model, input_shape, "cuda")
         stats["gpu_peak_mb"] = peak_gpu_memory_mb(model, input_shape)

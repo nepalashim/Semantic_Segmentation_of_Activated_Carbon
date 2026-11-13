@@ -102,3 +102,95 @@ def test_family_labels():
     assert family("EfficientNetB0-FPN-MicroNet") == "Pretraining variant"
     assert family("MobileNetV3L-FPN@0.5") == "Input resolution"
     assert family("EGE-UNet") == "Purpose-built tiny"
+
+
+def test_retime_merges_passes_into_median_and_range():
+    from src.retime_models import merge_passes, pass_order
+    names = ["a", "b", "c", "d"]
+    assert pass_order(names, 0) == names and pass_order(names, 1) == names[::-1]
+    assert sorted(pass_order(names, 2)) == names
+    rows = [{"model": "a", "input": "native", "cpu_ms_1threads": "999", "gflops": "1.0"},
+            {"model": "a", "input": "paper", "cpu_ms_1threads": "5"}]
+    passes = [{"model": "a", "input": "native", "cpu_ms_1threads": v, "cpu_ms_allthreads": 1.0, "gpu_ms": 2.0}
+              for v in (100.0, 300.0, 120.0)]
+    native, paper = merge_passes(rows, passes)
+    assert native["cpu_ms_1threads"] == 120.0 and native["cpu_ms_1threads_min"] == 100.0
+    assert native["cpu_ms_1threads_max"] == 300.0 and native["timing_passes"] == 3 and native["gflops"] == "1.0"
+    assert paper == {"model": "a", "input": "paper", "cpu_ms_1threads": "5"}  # other inputs untouched
+
+
+def test_pinned_restores_affinity():
+    import psutil
+
+    from src.resources import pinned
+    process = psutil.Process()
+    before = process.cpu_affinity()
+    with pinned([before[0]]):
+        assert process.cpu_affinity() == [before[0]]
+    assert process.cpu_affinity() == before
+    with pinned(None):
+        assert process.cpu_affinity() == before
+
+
+def test_parse_mods_and_band_target():
+    from src.models import band_target, parse_mods
+    assert parse_mods("TinyNetD-FPN@0.5+film+kd") == ("TinyNetD-FPN@0.5", ["film", "kd"])
+    assert parse_name("TinyNetD-FPN@0.5+film") == ("TinyNetD-FPN", 0.5)
+    assert band_target("TinyNetD-FPN+film+band20") == 20.0 and band_target("TinyNetD-FPN+kd") is None
+
+
+def test_band_factor_shrinks_only_in_powers_of_two():
+    from src.models import band_factor
+    nm = torch.tensor([0.1, 2.0, 5.0, 7.0, 10.0, 14.0, 300.0])
+    assert band_factor(nm, 10.0).tolist() == [0.25, 0.25, 0.5, 0.5, 1.0, 1.0, 1.0]
+
+
+def test_scale_bands_groups_items_and_reports_the_seen_pixel_size():
+    from src.models import ScaleBands
+    seen = []
+
+    class Probe(torch.nn.Module):
+        takes_scale = True
+
+        def forward(self, x, scale):
+            seen.append((tuple(x.shape), (scale[:, 0] / scale[:, 1]).tolist()))
+            return x.mean(dim=1, keepdim=True)
+
+    x = torch.rand(3, 1, 64, 96)
+    scale = torch.tensor([[2.5, 1.0], [40.0, 2.0], [2.5, 1.0]])  # bands 1/4, 1, 1/4 for T = 10
+    out = ScaleBands(Probe(), 10.0, multiple=8)(x, scale)
+    assert out.shape == (3, 1, 64, 96)
+    assert sorted(seen) == [((1, 1, 64, 96), [20.0]), ((2, 1, 16, 24), [10.0, 10.0])]
+    assert torch.allclose(out[1], x[1])  # band 1 runs at full size, unchanged
+
+
+def test_film_starts_as_the_unconditioned_network():
+    import segmentation_models_pytorch as smp
+
+    from src.models import FiLMDecoder, SLIM_FPN
+    torch.manual_seed(0)
+    net = smp.FPN(encoder_name="resnet18", encoder_weights=None, in_channels=1, classes=1, **SLIM_FPN).eval()
+    film = FiLMDecoder(net).eval()
+    assert sum(p.numel() for p in film.film.parameters()) == 1120
+    x, scale = torch.rand(2, 1, 64, 64), torch.tensor([[1.0, 1.0], [100.0, 0.5]])
+    with torch.no_grad():
+        assert torch.allclose(film(x, scale), net(x), atol=1e-6)
+
+
+def test_build_phase3_models_take_scale():
+    for name in ("TinyNetD-FPN+band20", "TinyNetD-FPN+film", "TinyNetD-FPN+film+band10", "TinyNetD-FPN+kd"):
+        model = build_model(name, pretrained=False).eval()
+        with torch.no_grad():
+            out = model(torch.rand(2, 1, 128, 192), torch.tensor([[2.0, 1.0], [30.0, 1.0]]))
+        assert out.shape == (2, 1, 128, 192)
+        assert model.takes_scale == (name != "TinyNetD-FPN+kd")
+
+
+def test_band_batch_sampler_keeps_bands_apart():
+    from src.data import BandBatchSampler
+    bands = [1.0] * 19 + [0.5] * 9 + [0.25] * 4
+    sampler = BandBatchSampler(bands, batch_size=4)
+    batches = list(sampler)
+    assert len(batches) == len(sampler) == 4 + 2 + 1
+    assert all(len(b) == 4 and len({bands[i] for i in b}) == 1 for b in batches)
+    assert len({i for b in batches for i in b}) == 28  # no item twice

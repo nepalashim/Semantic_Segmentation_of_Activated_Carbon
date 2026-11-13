@@ -1,0 +1,7 @@
+  torch_fp32: 1 thr x1.0: 246.8 ms, x0.5: 61.5 ms, x0.25: 21.2 ms  all thr x1.0: 167.2 ms, x0.5: 65.2 ms, x0.25: 44.7 ms
+  ort_fp32: 1 thr x1.0: 162.5 ms, x0.5: 43.4 ms, x0.25: 22.8 ms  all thr x1.0: 340.7 ms, x0.5: 150.2 ms, x0.25: 71.6 ms
+  ort_int8: 1 thr x1.0: 141.7 ms, x0.5: 39.2 ms, x0.25: 20.2 ms  all thr x1.0: 477.0 ms, x0.5: 195.8 ms, x0.25: 77.0 ms
+  torch_fp32: 1 thr x0.5: 61.0 ms  all thr x0.5: 67.6 ms
+  ort_fp32: 1 thr x0.5: 42.8 ms  all thr x0.5: 156.7 ms
+  ort_int8: 1 thr x0.5: 37.9 ms  all thr x0.5: 184.7 ms
+wrote results\deploy_int8.json

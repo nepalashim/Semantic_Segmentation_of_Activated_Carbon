@@ -1,0 +1,10 @@
+MobileNetV3L-FPN128
+MobileNetV3L-FPN
+MobileNetV3L-FPN256
+EfficientNetB0-FPN-MicroNet
+EfficientNetB0-FPN
+MobileViTXS-FPN
+MobileNetV3L-UNet
+TinyNetD-FPN
+MobileNetV3S075-FPN
+MobileNetV3S050-FPN

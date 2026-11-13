@@ -9,6 +9,11 @@ Protocol (identical for every model):
           resolution, threshold 0.5); the best checkpoint is kept
   test    the selected checkpoint, once, on the test fold, with all metrics from src/metrics.py
 
+Phase 3 modifiers (src/models.py) keep this protocol. "+band<T>" models get batches whose tiles share
+a shrink factor (`BandBatchSampler`). "+kd" adds BCE(student logits, teacher probabilities) to the
+loss, with the teacher's seed-0 checkpoint for the same fold and split (`DISTILL`), run on the same
+augmented batch.
+
 Usage:  python -m src.train --models FPN-R50 MONAI-UNet --split cv5 --folds 0 1 2 3 4 --seeds 0
 """
 
@@ -24,9 +29,9 @@ import torch.nn.functional as F
 from PIL import Image
 from torch.utils.data import DataLoader
 
-from src.data import PROJECT_ROOT, FullImageDataset, TileDataset, augment_intensity, samples_by_name
+from src.data import PROJECT_ROOT, BandBatchSampler, FullImageDataset, TileDataset, augment_intensity, samples_by_name
 from src.metrics import aggregate, dice_iou, evaluate_pair
-from src.models import build_model
+from src.models import band_factor, band_target, build_model, parse_mods
 from src.provenance import code_version
 from src.resources import count_params, gpu_energy, on_ac_power, wait_for_ac_power
 from src.splits import load_fold
@@ -35,6 +40,7 @@ RESULTS_DIR = PROJECT_ROOT / "results" / "ours"
 CHECKPOINT_DIR = PROJECT_ROOT / "checkpoints"
 CONFIG = {"tile": 512, "tiles_per_image": 4, "scale_jitter": (0.5, 2.0), "batch_size": 8, "epochs": 100,
           "lr": 5e-4, "weight_decay": 1e-4, "warmup_epochs": 5, "val_every": 5, "threshold": 0.5}
+DISTILL = {"teacher": "MobileNetV3L-FPN256", "teacher_seed": 0, "weight": 1.0}
 
 
 def loss_fn(logits: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
@@ -48,8 +54,8 @@ def loss_fn(logits: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
 def predict(model, samples: list[dict], threshold: float):
     """Yield (name, predicted bool mask, true bool mask) for whole images."""
     model.eval()
-    for image, mask, name in DataLoader(FullImageDataset(samples), batch_size=1):
-        prob = model(image.cuda()).sigmoid()
+    for image, mask, name, scale in DataLoader(FullImageDataset(samples), batch_size=1):
+        prob = model(image.cuda(), scale.cuda()).sigmoid()
         yield name[0], (prob[0, 0] > threshold).cpu().numpy(), mask[0, 0].numpy()
 
 
@@ -65,10 +71,23 @@ def run(model_name: str, split: str, fold: int, seed: int, config: dict, save_ch
     parts = load_fold(split, fold)
     train_set = TileDataset(samples_by_name(parts["train"]), config["tile"], config["tiles_per_image"],
                             scale_jitter=config["scale_jitter"])
-    loader = DataLoader(train_set, batch_size=config["batch_size"], shuffle=True, drop_last=True)
+    target = band_target(model_name)
+    if target is None:
+        loader = DataLoader(train_set, batch_size=config["batch_size"], shuffle=True, drop_last=True)
+    else:
+        factors = band_factor(torch.tensor(train_set.nm), target).tolist()
+        bands = [factors[i // train_set.tiles_per_image] for i in range(len(train_set))]
+        loader = DataLoader(train_set, batch_sampler=BandBatchSampler(bands, config["batch_size"]))
     val_samples, test_samples = samples_by_name(parts["val"]), samples_by_name(parts["test"])
 
     model = build_model(model_name).cuda()
+    teacher = None
+    if "kd" in parse_mods(model_name)[1]:
+        config = {**config, "distill": DISTILL}
+        teacher = build_model(DISTILL["teacher"]).cuda().eval()
+        state = CHECKPOINT_DIR / DISTILL["teacher"] / f"{split}-f{fold}_seed{DISTILL['teacher_seed']}.pt"
+        teacher.load_state_dict(torch.load(state, map_location="cuda", weights_only=True))
+        teacher.requires_grad_(False)
     optimizer = torch.optim.AdamW(model.parameters(), lr=config["lr"], weight_decay=config["weight_decay"])
     total, warmup = config["epochs"] * len(loader), config["warmup_epochs"] * len(loader)
     schedule = lambda i: (i + 1) / warmup if i < warmup else 0.5 * (1 + math.cos(math.pi * (i - warmup) / (total - warmup)))
@@ -81,11 +100,17 @@ def run(model_name: str, split: str, fold: int, seed: int, config: dict, save_ch
         for epoch in range(1, config["epochs"] + 1):
             model.train()
             losses = []
-            for x, y in loader:
+            for x, y, scale in loader:
                 x, y = augment_intensity(x.cuda(non_blocking=True)), y.cuda(non_blocking=True)
+                scale = scale.cuda(non_blocking=True)
                 with torch.autocast("cuda", dtype=torch.bfloat16):
-                    logits = model(x)
+                    logits = model(x, scale)
+                    if teacher is not None:
+                        with torch.no_grad():
+                            soft = teacher(x).float().sigmoid()
                 loss = loss_fn(logits, y)
+                if teacher is not None:
+                    loss = loss + DISTILL["weight"] * F.binary_cross_entropy_with_logits(logits.float(), soft)
                 optimizer.zero_grad(set_to_none=True)
                 loss.backward()
                 optimizer.step()

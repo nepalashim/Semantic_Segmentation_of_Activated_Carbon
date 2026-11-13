@@ -1,0 +1,45 @@
+TinyNetD-FPN+film+band40: INT8 sensitivity on fold-0 validation images
+  conv_stem          1 convs  -5.91
+  conv_dw           11 convs  -21.16
+  conv_reduce       11 convs  +0.24
+  conv_expand       11 convs  +0.27
+  conv_pw           11 convs  -12.83
+  conv_pwl          10 convs  +0.40
+  decoder+head      12 convs  -0.02
+  INT8 groups: conv_reduce, conv_expand, conv_pwl, decoder+head; recipe on validation +0.78
+  cv5-f0_seed0: test Dice torch 58.51  ORT fp32 58.51  INT8 58.00
+  cv5-f1_seed0: test Dice torch 72.86  ORT fp32 72.86  INT8 72.69
+  cv5-f2_seed0: test Dice torch 75.63  ORT fp32 75.63  INT8 75.31
+  cv5-f3_seed0: test Dice torch 59.37  ORT fp32 59.37  INT8 59.39
+  cv5-f4_seed0: test Dice torch 58.11  ORT fp32 58.11  INT8 57.36
+  cv5-f0_seed1: test Dice torch 58.79  ORT fp32 58.79  INT8 58.90
+  cv5-f1_seed1: test Dice torch 78.04  ORT fp32 78.04  INT8 77.74
+  cv5-f2_seed1: test Dice torch 73.63  ORT fp32 73.63  INT8 73.64
+  cv5-f3_seed1: test Dice torch 53.40  ORT fp32 53.40  INT8 52.43
+  cv5-f4_seed1: test Dice torch 64.24  ORT fp32 64.24  INT8 64.21
+  cv5-f0_seed2: test Dice torch 59.31  ORT fp32 59.31  INT8 59.62
+  cv5-f1_seed2: test Dice torch 74.81  ORT fp32 74.81  INT8 74.74
+  cv5-f2_seed2: test Dice torch 66.91  ORT fp32 66.91  INT8 66.80
+  cv5-f3_seed2: test Dice torch 56.75  ORT fp32 56.75  INT8 56.14
+  cv5-f4_seed2: test Dice torch 58.08  ORT fp32 58.08  INT8 58.26
+  torch_fp32: 1 thr x1.0: 332.4 ms, x0.5: 85.9 ms, x0.25: 28.1 ms  all thr x1.0: 135.5 ms, x0.5: 51.1 ms, x0.25: 52.1 ms
+  ort_fp32: 1 thr x1.0: 182.3 ms, x0.5: 49.2 ms, x0.25: 24.2 ms  all thr x1.0: 283.2 ms, x0.5: 136.2 ms, x0.25: 55.7 ms
+  ort_int8: 1 thr x1.0: 156.6 ms, x0.5: 43.0 ms, x0.25: 17.4 ms  all thr x1.0: 332.1 ms, x0.5: 149.6 ms, x0.25: 58.5 ms
+TinyNetD-FPN@0.5: INT8 sensitivity on fold-0 validation images
+  conv_stem          1 convs  -6.59
+  conv_dw           11 convs  -35.66
+  conv_reduce       11 convs  +0.02
+  conv_expand       11 convs  -0.01
+  conv_pw           11 convs  -37.34
+  conv_pwl          10 convs  -0.33
+  decoder+head      12 convs  -0.11
+  INT8 groups: conv_reduce, conv_expand, conv_pwl, decoder+head; recipe on validation -0.37
+  cv5-f0_seed0: test Dice torch 56.83  ORT fp32 56.83  INT8 56.24
+  cv5-f1_seed0: test Dice torch 72.89  ORT fp32 72.89  INT8 72.41
+  cv5-f2_seed0: test Dice torch 71.50  ORT fp32 71.50  INT8 71.86
+  cv5-f3_seed0: test Dice torch 49.18  ORT fp32 49.18  INT8 48.38
+  cv5-f4_seed0: test Dice torch 69.94  ORT fp32 69.94  INT8 68.67
+  torch_fp32: 1 thr x0.5: 87.2 ms  all thr x0.5: 60.4 ms
+  ort_fp32: 1 thr x0.5: 48.8 ms  all thr x0.5: 141.9 ms
+  ort_int8: 1 thr x0.5: 42.6 ms  all thr x0.5: 171.1 ms
+wrote results\deploy_int8.json

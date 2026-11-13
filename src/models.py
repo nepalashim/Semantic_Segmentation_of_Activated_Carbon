@@ -6,6 +6,13 @@ exported/deployed models all take raw [0, 1] images.
 A name may end in "@<scale>", e.g. "MobileNetV3L-FPN@0.5": the network then runs on the input
 downscaled by that factor and its logits are upsampled back (`Rescaled`), so resizing is part of
 the model, its cost is measured with it, and the loss and metrics stay at native resolution.
+
+Phase 3 modifiers follow "+": "TinyNetD-FPN+film+band20" (`parse_mods`). They use the pixel size,
+passed as `scale` = (nm/px of the source image, zoom) next to the image (src/data.py):
+  +band<T>  shrink each image by f = 2^round(log2(nm/px / T)), clipped to [1/4, 1], never enlarging
+            (`ScaleBands`); training batches must share a band (`BandBatchSampler`)
+  +film     scale and shift the decoder channels from log10(nm/px of the network input) (`FiLMDecoder`)
+  +kd       distillation; changes training only (src/train.py), not the network
 """
 
 import segmentation_models_pytorch as smp
@@ -63,13 +70,42 @@ MICRONET_PATH = PROJECT_ROOT / "checkpoints" / "pretrained" / MICRONET_URL.rspli
 MICRONET_SHA256 = "a23a69fdaede7bf6e43567813e043cf77d5153c3e8ef890f902a511a3d33c7dd"
 
 
+def takes_scale(net: torch.nn.Module) -> bool:
+    return getattr(net, "takes_scale", False)
+
+
+def call(net: torch.nn.Module, x: torch.Tensor, scale: torch.Tensor | None):
+    """Runs `net`, passing the pixel size only to networks that use it."""
+    return net(x, scale) if takes_scale(net) else net(x)
+
+
 class WithNormalization(torch.nn.Module):
     def __init__(self, net: torch.nn.Module, mean: float = NORM_MEAN, std: float = NORM_STD):
         super().__init__()
         self.net, self.mean, self.std = net, mean, std
+        self.takes_scale = takes_scale(net)
 
-    def forward(self, x):
-        return self.net((x - self.mean) / self.std)
+    def forward(self, x, scale=None):
+        return call(self.net, (x - self.mean) / self.std, scale)
+
+
+def resample_and_run(net, x, scale, factor: float, multiple: int):
+    """Runs `net` on x downscaled by `factor` (area averaging), reflect-padded at the bottom and right
+    to a multiple of `multiple`, and returns its logits cropped and upsampled back to x's size. The
+    zoom in `scale` is multiplied by `factor`, so the network is told the pixel size it really sees."""
+    if factor == 1.0 and x.shape[-2] % multiple == 0 and x.shape[-1] % multiple == 0:
+        return call(net, x, scale)
+    small = x if factor == 1.0 else F.interpolate(x, scale_factor=factor, mode="area")
+    h, w = small.shape[-2:]
+    pad_h, pad_w = -h % multiple, -w % multiple
+    if pad_h or pad_w:
+        small = F.pad(small, (0, pad_w, 0, pad_h), mode="reflect")
+    if scale is not None:
+        scale = torch.stack([scale[:, 0], scale[:, 1] * factor], dim=1)
+    logits = call(net, small, scale)[..., :h, :w]
+    if logits.shape[-2:] == x.shape[-2:]:
+        return logits
+    return F.interpolate(logits, size=x.shape[-2:], mode="bilinear", align_corners=False)
 
 
 class Rescaled(torch.nn.Module):
@@ -83,15 +119,63 @@ class Rescaled(torch.nn.Module):
     def __init__(self, net: torch.nn.Module, scale: float, multiple: int = 64):
         super().__init__()
         self.net, self.scale, self.multiple = net, scale, multiple
+        self.takes_scale = takes_scale(net)
 
-    def forward(self, x):
-        small = F.interpolate(x, scale_factor=self.scale, mode="area")
-        h, w = small.shape[-2:]
-        pad_h, pad_w = -h % self.multiple, -w % self.multiple
-        if pad_h or pad_w:
-            small = F.pad(small, (0, pad_w, 0, pad_h), mode="reflect")
-        logits = self.net(small)[..., :h, :w]
-        return F.interpolate(logits, size=x.shape[-2:], mode="bilinear", align_corners=False)
+    def forward(self, x, scale=None):
+        return resample_and_run(self.net, x, scale, self.scale, self.multiple)
+
+
+def band_factor(nm_per_px: torch.Tensor, target_nm: float, max_shrink: float = 4.0) -> torch.Tensor:
+    """Shrink factor 2^round(log2(nm/px / target)), clipped to [1/max_shrink, 1]: images with finer
+    pixels than the target are shrunk by a power of two, coarser ones are never enlarged."""
+    return (2.0 ** torch.round(torch.log2(nm_per_px / target_nm))).clamp(1 / max_shrink, 1.0)
+
+
+class ScaleBands(torch.nn.Module):
+    """Runs `net` on each image shrunk by its `band_factor` and upsamples the logits back. Items of
+    a batch are grouped by band, so training batches should share one (`BandBatchSampler`). The band
+    comes from the source image's pixel size, so scale jitter stays an augmentation around it."""
+
+    takes_scale = True
+
+    def __init__(self, net: torch.nn.Module, target_nm: float, max_shrink: float = 4.0, multiple: int = 32):
+        super().__init__()
+        self.net, self.target_nm, self.max_shrink, self.multiple = net, target_nm, max_shrink, multiple
+
+    def forward(self, x, scale):
+        factors = band_factor(scale[:, 0], self.target_nm, self.max_shrink)
+        out = None
+        for factor in torch.unique(factors).tolist():
+            index = (factors == factor).nonzero(as_tuple=True)[0]
+            logits = resample_and_run(self.net, x[index], scale[index], factor, self.multiple)
+            if out is None:
+                out = logits.new_empty((x.shape[0], *logits.shape[1:]))
+            out[index] = logits
+        return out
+
+
+class FiLMDecoder(torch.nn.Module):
+    """An smp encoder-decoder whose decoder output is scaled and shifted per channel from the pixel
+    size of the network's input: z = log10(nm/px) - 1 -> MLP 1-16-2C. The last layer starts at zero,
+    so training starts from the unconditioned network."""
+
+    takes_scale = True
+
+    def __init__(self, net: torch.nn.Module, hidden: int = 16):
+        super().__init__()
+        channels = net.segmentation_head[0].in_channels
+        self.net = net
+        self.film = torch.nn.Sequential(torch.nn.Linear(1, hidden), torch.nn.SiLU(),
+                                        torch.nn.Linear(hidden, 2 * channels))
+        torch.nn.init.zeros_(self.film[-1].weight)
+        torch.nn.init.zeros_(self.film[-1].bias)
+
+    def forward(self, x, scale):
+        z = torch.log10(scale[:, 0] / scale[:, 1]) - 1
+        gamma, beta = self.film(z[:, None].float()).chunk(2, dim=1)
+        decoded = self.net.decoder(self.net.encoder(x))
+        decoded = decoded * (1 + gamma[..., None, None]) + beta[..., None, None]
+        return self.net.segmentation_head(decoded)
 
 
 class OutputOf(torch.nn.Module):
@@ -127,13 +211,29 @@ def load_micronet(encoder: torch.nn.Module, in_channels: int):
     encoder.load_state_dict(state)  # strict: every encoder weight must come from MicroNet
 
 
+def parse_mods(name: str) -> tuple[str, list[str]]:
+    """'TinyNetD-FPN@0.5+film+kd' -> ('TinyNetD-FPN@0.5', ['film', 'kd'])."""
+    core, *mods = name.split("+")
+    return core, mods
+
+
 def parse_name(name: str) -> tuple[str, float]:
-    base, _, scale = name.partition("@")
+    base, _, scale = parse_mods(name)[0].partition("@")
     return base, float(scale) if scale else 1.0
+
+
+def band_target(name: str) -> float | None:
+    """T of a '+band<T>' modifier, or None."""
+    bands = [float(m.removeprefix("band")) for m in parse_mods(name)[1] if m.startswith("band")]
+    return bands[0] if bands else None
 
 
 def build_model(name: str, in_channels: int = 1, pretrained: bool = True, normalize: bool = True) -> torch.nn.Module:
     base, scale = parse_name(name)
+    mods = parse_mods(name)[1]
+    unknown = [m for m in mods if m not in ("film", "kd") and not m.startswith("band")]
+    if unknown or ("film" in mods and base not in SMP_MODELS):
+        raise KeyError(f"unsupported modifiers {mods} for {base!r}")
     if base in MONAI_WIDTHS:  # "MONAI-UNet" is the network behind the baseline paper's "UNet" (1.6 M params)
         from monai.networks.nets import UNet  # imported lazily: MONAI pulls in TensorFlow
         w = MONAI_WIDTHS[base]
@@ -159,6 +259,12 @@ def build_model(name: str, in_channels: int = 1, pretrained: bool = True, normal
         net = EGEUNet(in_channels)
     else:
         raise KeyError(f"unknown model {name!r}; available: {MODELS}")
+    if "film" in mods:
+        net = FiLMDecoder(net)
+    if band_target(name) is not None:
+        if scale != 1.0:
+            raise KeyError(f"{name!r}: '@' and '+band' both set the input scale")
+        net = ScaleBands(net, band_target(name))
     if scale != 1.0:
         net = Rescaled(net, scale)
     return WithNormalization(net) if normalize else net

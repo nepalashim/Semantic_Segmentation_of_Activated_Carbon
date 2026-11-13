@@ -47,8 +47,8 @@ def sample(tmp_path):
 def test_scale_jitter_keeps_tile_size_and_alignment(sample):
     tiles = TileDataset([sample], tile=128, tiles_per_image=40, scale_jitter=(0.5, 2.0))
     for i in range(len(tiles)):
-        x, y = tiles[i]
-        assert x.shape == y.shape == (1, 128, 128)
+        x, y, scale = tiles[i]
+        assert x.shape == y.shape == (1, 128, 128) and scale.shape == (2,) and 0.5 <= scale[1] <= 2.0
         assert set(y.unique().tolist()) <= {0.0, 1.0}
         assert ((x < 0.45) == (y > 0.5)).float().mean() > 0.97  # resampled image and mask still agree
 

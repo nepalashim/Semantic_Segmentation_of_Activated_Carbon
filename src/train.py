@@ -14,6 +14,9 @@ a shrink factor (`BandBatchSampler`). "+kd" adds BCE(student logits, teacher pro
 loss, with the teacher's seed-0 checkpoint for the same fold and split (`DISTILL`), run on the same
 augmented batch.
 
+Phase 5 (src/learning_curve.py) trains on a subset of a fold's training images (`train_names`) for
+the same number of steps as the full set (config "epoch_tiles").
+
 Usage:  python -m src.train --models FPN-R50 MONAI-UNet --split cv5 --folds 0 1 2 3 4 --seeds 0
 """
 
@@ -65,18 +68,23 @@ def mean_dice(model, samples, threshold) -> float:
 
 
 def run(model_name: str, split: str, fold: int, seed: int, config: dict, save_checkpoint: bool,
-        results_dir=RESULTS_DIR) -> dict:
+        results_dir=RESULTS_DIR, train_names: list[str] | None = None, tag: str | None = None,
+        keep: dict | None = None) -> dict:
+    """One training run. `train_names` replaces the fold's training images; `tag` names the run's
+    prediction folder and checkpoint (default "<split>-f<fold>_seed<seed>"); a `keep` dict receives
+    the model (holding the selected weights) and the "best" and "final" state dicts."""
     torch.manual_seed(seed)
     np.random.seed(seed)
     parts = load_fold(split, fold)
-    train_set = TileDataset(samples_by_name(parts["train"]), config["tile"], config["tiles_per_image"],
-                            scale_jitter=config["scale_jitter"])
+    train_set = TileDataset(samples_by_name(parts["train"] if train_names is None else train_names), config["tile"],
+                            config["tiles_per_image"], scale_jitter=config["scale_jitter"],
+                            epoch_tiles=config.get("epoch_tiles"))
     target = band_target(model_name)
     if target is None:
         loader = DataLoader(train_set, batch_size=config["batch_size"], shuffle=True, drop_last=True)
     else:
         factors = band_factor(torch.tensor(train_set.nm), target).tolist()
-        bands = [factors[i // train_set.tiles_per_image] for i in range(len(train_set))]
+        bands = [factors[train_set.image_of(i)] for i in range(len(train_set))]
         loader = DataLoader(train_set, batch_sampler=BandBatchSampler(bands, config["batch_size"]))
     val_samples, test_samples = samples_by_name(parts["val"]), samples_by_name(parts["test"])
 
@@ -127,8 +135,10 @@ def run(model_name: str, split: str, fold: int, seed: int, config: dict, save_ch
     train_peak_mb = torch.cuda.max_memory_allocated() / 2**20
     ac_power = {"start": ac_at_start, "end": on_ac_power()}  # a run unplugged midway has distorted costs
 
+    if keep is not None:
+        keep.update(model=model, best=best_state, final=copy.deepcopy(model.state_dict()))
     model.load_state_dict(best_state)
-    tag = f"{split}-f{fold}_seed{seed}"
+    tag = tag or f"{split}-f{fold}_seed{seed}"
     pred_dir = results_dir / model_name / "pred" / tag
     pred_dir.mkdir(parents=True, exist_ok=True)
     rows = []

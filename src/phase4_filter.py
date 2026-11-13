@@ -62,12 +62,12 @@ def apply_filter(mask, prob, nm, family, value):
     return keep_components(mask, nm)
 
 
-def score_image(mask_path, gt: dict, nm: float) -> np.ndarray:
-    """One row of COLS per setting in SETTINGS."""
+def score_image(mask_path, gt: dict, nm: float, settings=SETTINGS) -> np.ndarray:
+    """One row of COLS per setting (default: every one in SETTINGS)."""
     mask = np.asarray(Image.open(mask_path)) > 0
     prob = np.asarray(Image.open(mask_path.with_name(mask_path.stem + "_p.png"))) / 256.0  # rounded down
     raw, rows = gt["raw"], []
-    for family, value in SETTINGS:
+    for family, value in settings:
         kept = apply_filter(mask, prob, nm, family, value)
         inst, n = split_pores(kept, NECK)
         hit_gt, _ = match_instances(inst, n, gt["inst"], gt["n"])

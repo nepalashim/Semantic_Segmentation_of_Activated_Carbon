@@ -99,25 +99,31 @@ def augment_intensity(x: torch.Tensor) -> torch.Tensor:
 class TileDataset(torch.utils.data.Dataset):
     """Random square tiles cropped from full-resolution images, with random scale, rot90 and flips.
 
-    One epoch draws `tiles_per_image` tiles from every image. `scale_jitter` (lo, hi) draws a
+    One epoch draws `tiles_per_image` tiles from every image, or, with `epoch_tiles`, that many tiles
+    spread evenly over the images (tile k comes from image k mod images), so a subset of the images
+    can be trained for the same number of steps as the full set. `scale_jitter` (lo, hi) draws a
     log-uniform zoom: a crop of tile/zoom px, at most the image height, is resized to the tile;
     None keeps native pixels. Randomness comes from torch's RNG so each DataLoader worker gets
     a different stream.
     """
 
     def __init__(self, samples: list[dict], tile: int = 512, tiles_per_image: int = 4,
-                 augment: bool = True, scale_jitter: tuple[float, float] | None = None):
+                 augment: bool = True, scale_jitter: tuple[float, float] | None = None,
+                 epoch_tiles: int | None = None):
         self.images = [load_image(s["image"]) for s in samples]
         self.masks = [load_mask(s["mask"]) for s in samples]
         self.nm = [pixel_size(s) for s in samples]
         self.tile, self.tiles_per_image, self.augment = tile, tiles_per_image, augment
-        self.scale_jitter = scale_jitter
+        self.scale_jitter, self.epoch_tiles = scale_jitter, epoch_tiles
 
     def __len__(self):
-        return len(self.images) * self.tiles_per_image
+        return self.epoch_tiles or len(self.images) * self.tiles_per_image
+
+    def image_of(self, index: int) -> int:
+        return index // self.tiles_per_image if self.epoch_tiles is None else index % len(self.images)
 
     def __getitem__(self, index):
-        i = index // self.tiles_per_image
+        i = self.image_of(index)
         image, mask = self.images[i], self.masks[i]
         crop = self.tile
         if self.augment and self.scale_jitter:

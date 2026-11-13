@@ -384,7 +384,22 @@ Output: Pareto front and "knee" model.
 - **Random forest:** 40 pore-F1 points below the tiny model (11.3, with 72 predicted pores per image against 14 labelled), porosity error 2.3× larger, PSD distance 2.6× larger, and 46× slower even on 8 threads.
 
 ### Phase 5 — Annotation efficiency (≈ 1–2 weeks) · *G6, G7, RQ5*
-- Learning curves: 5 / 10 / 20 / 40 / all training images (grouped, repeated draws).
+
+**Pre-registered rules (written 2026-11-13, before any Phase 5 run):**
+- *Models:* TinyNetD-FPN native, the headline model, at 5, 10, 20, 40 and all training images (75–77 per fold). FPN-R50 at 5, 10, 20 and all, to see whether the tiny model falls further behind when labels are scarce (user decision 2026-11-13).
+- *Subsets* (`src/learning_curve.py`): 3 draws per fold and size. A draw orders the fold's training images by whole zoom series (`splits/groups.json`) in random order, with the images of a series in random order, and takes the first n. So the subsets of a draw are nested, an annotator's series stay together, and both models get the same subsets. Draw d trains with seed d. "All" is Phase 2's run with seed d, repeated so that both read-outs exist.
+- *Training:* Phase 1's recipe with the same number of steps as the full set (each epoch is 4 × the fold's full training-set size in tiles, spread evenly over the subset), so a small set is not also trained for less.
+- *Two read-outs per run:*
+  - **Labels-only (primary):** the final weights (epoch 100), with Phase 4's speck filter for that model and fold (chosen there with the full-label model on that fold's validation images). The model uses no labels beyond its n images. A 25-image validation set beside a 5-image training set is not realistic, and selecting on it flatters small sets (Oliver et al., NeurIPS 2018).
+  - **+Validation (secondary):** the weights with the best validation Dice and a speck filter chosen on that run's validation images, as in Phases 1–4.
+- *Test metrics:* Dice (mean per image, mask p > 0.5), pore F1 (Phase 4's pooled, filtered instances) and porosity error (filtered mask). Per-image values are averaged over the 3 draws. Intervals: 95% bootstrap over zoom series.
+- *RQ5 decision:* the smallest n whose labels-only Dice deficit to "all" has an upper interval bound below 3 points. RQ5 is supported if that n ≤ 20, partly supported if it is 40, and not supported otherwise.
+- *Tiny vs FPN-R50:* FPN-R50 − Tiny gaps in Dice and pore F1 at each shared size. The lightweight claim gets a label-scarcity caveat if, at some n ≤ 20, the Dice gap exceeds the gap at "all" by ≥ 3 points with an interval that excludes 0.
+- *Labelling cost:* the authors' 45 min per image, converted to annotator hours.
+
+- [x] Code (2026-11-13): subset runner with both read-outs (`src/learning_curve.py`), fixed-length epochs (`src/data.py`), subset option in `src/train.py`, summary (`src/summarize_phase5.py`); 61 tests pass; runner and summary tested end to end on 2-epoch runs
+- [ ] Queue (`scripts/phase5.sh`): 75 TinyNetD-FPN runs (≈ 7.5 h), then 60 FPN-R50 runs (≈ 12 h)
+- [ ] Summary and RQ5 (`src/summarize_phase5.py` → `results/phase5_summary.md`)
 - Optional: sparse labels or SAM/µSAM-assisted label drafting, timing annotation per image.
 - Optional: re-label 10–15 test images to estimate the annotation-noise ceiling.
 
@@ -420,11 +435,11 @@ Output: Pareto front and "knee" model.
 ```
 src/        data.py  metadata.py  splits.py  metrics.py  resources.py  provenance.py  models.py  tiny_models.py
             train.py  reproduce_paper.py  classical.py  profile_models.py  retime_models.py  pore_filter.py  keep_awake.py  select_phase3.py
-            deploy_int8.py  pores.py  predict_probs.py  phase4_filter.py  phase4_metrology.py
-            summarize.py (Phase 1)  summarize_phase2.py  summarize_phase3.py  summarize_phase4.py
-scripts/    phase1.sh  phase1_followup.sh  phase2.sh  phase3.sh  phase4.sh  (queues)  check_unet_epoch_cap.py
+            deploy_int8.py  pores.py  predict_probs.py  phase4_filter.py  phase4_metrology.py  learning_curve.py
+            summarize.py (Phase 1)  summarize_phase2.py  summarize_phase3.py  summarize_phase4.py  summarize_phase5.py
+scripts/    phase1.sh  phase1_followup.sh  phase2.sh  phase3.sh  phase4.sh  phase5.sh  (queues)  check_unet_epoch_cap.py
 tests/      test_metrics.py  test_classical_and_data.py  test_summarize.py  test_pore_filter.py  test_models.py  test_deploy.py
-            test_pores.py  test_phase4.py
+            test_pores.py  test_phase4.py  test_phase5.py
 data/       metadata.csv  overlap_pairs.csv          (generated)
 splits/     cv5.json  loso.json  paper_seed42.json  groups.json
 results/    per-run JSON, predictions, summary tables  (superseded/ holds runs not used)

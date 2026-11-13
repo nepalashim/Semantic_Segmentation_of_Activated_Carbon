@@ -1,0 +1,7 @@
+W1113 21:08:58.766000 7408 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+TinyNetD-FPN.int8 fold 0 done
+TinyNetD-FPN.int8 fold 1 done
+TinyNetD-FPN.int8 fold 2 done
+TinyNetD-FPN.int8 fold 3 done
+TinyNetD-FPN.int8 fold 4 done
+TinyNetD-FPN.int8: 127 test masks, 1574945 of 145653760 pixels differ from training (1.08e-02)

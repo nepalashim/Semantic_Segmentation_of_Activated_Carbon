@@ -1,0 +1,26 @@
+W1113 20:59:16.633000 28324 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+TinyNetD-FPN: INT8 sensitivity on fold-0 validation images
+WARNING:root:Expected bias '/net/decoder/seg_blocks.0/block/block.0/block/block.1/Constant_2_output_0' to be an initializer
+WARNING:root:Expected bias '/net/decoder/seg_blocks.0/block/block.1/block/block.1/Constant_2_output_0' to be an initializer
+WARNING:root:Expected bias '/net/decoder/seg_blocks.0/block/block.2/block/block.1/Constant_2_output_0' to be an initializer
+WARNING:root:Expected bias '/net/decoder/seg_blocks.1/block/block.0/block/block.1/Constant_2_output_0' to be an initializer
+WARNING:root:Expected bias '/net/decoder/seg_blocks.1/block/block.1/block/block.1/Constant_2_output_0' to be an initializer
+WARNING:root:Expected bias '/net/decoder/seg_blocks.2/block/block.0/block/block.1/Constant_2_output_0' to be an initializer
+WARNING:root:Expected bias '/net/decoder/seg_blocks.3/block/block.0/block/block.1/Constant_2_output_0' to be an initializer
+  conv_stem          1 convs  -8.00
+  conv_dw           11 convs  -43.98
+  conv_reduce       11 convs  +0.03
+  conv_expand       11 convs  -0.11
+  conv_pw           11 convs  -44.29
+  conv_pwl          10 convs  -0.07
+  decoder+head      12 convs  -0.11
+  INT8 groups: conv_reduce, conv_expand, conv_pwl, decoder+head; recipe on validation +0.14
+  cv5-f0_seed0: test Dice torch 59.88  ORT fp32 59.88  INT8 59.63
+  cv5-f1_seed0: test Dice torch 73.30  ORT fp32 73.30  INT8 72.06
+  cv5-f2_seed0: test Dice torch 67.62  ORT fp32 67.62  INT8 70.26
+  cv5-f3_seed0: test Dice torch 55.76  ORT fp32 55.76  INT8 57.08
+  cv5-f4_seed0: test Dice torch 65.16  ORT fp32 65.16  INT8 64.76
+  torch_fp32: 1 thr x1.0: 239.7 ms  all thr x1.0: 171.8 ms
+  ort_fp32: 1 thr x1.0: 160.6 ms  all thr x1.0: 323.6 ms
+  ort_int8: 1 thr x1.0: 139.5 ms  all thr x1.0: 393.1 ms
+wrote results\deploy_int8.json

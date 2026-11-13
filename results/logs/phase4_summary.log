@@ -1,0 +1,2 @@
+W1113 21:33:20.032000 24764 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+wrote results\phase4_summary.md; chosen resolution: TinyNetD-FPN

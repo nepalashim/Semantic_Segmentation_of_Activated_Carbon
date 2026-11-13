@@ -51,7 +51,9 @@ from src.resources import fastest_cpu, pinned, wait_for_ac_power
 from src.splits import load_fold
 from src.train import CHECKPOINT_DIR, RESULTS_DIR
 
-MODELS = {"TinyNetD-FPN+film+band40": (0, 1, 2), "TinyNetD-FPN@0.5": (0,)}  # model: seeds with checkpoints
+# model: seeds with checkpoints. TinyNetD-FPN (native resolution) added in Phase 4, whose
+# pre-registered rule chooses the deployment resolution on validation pore metrics.
+MODELS = {"TinyNetD-FPN+film+band40": (0, 1, 2), "TinyNetD-FPN@0.5": (0,), "TinyNetD-FPN": (0,)}
 SPLIT, FOLDS = "cv5", (0, 1, 2, 3, 4)
 ONNX_DIR = CHECKPOINT_DIR / "onnx"
 OUT = PROJECT_ROOT / "results" / "deploy_int8.json"

@@ -1,0 +1,39 @@
+W1113 18:57:28.785000 8736 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+C:\Research-Personal\Semantic_segmentation_of_pores_in_activated_carbon\src\data.py:177: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  image = torch.from_numpy(load_image(s["image"])).float()[None] / 255
+FPN-R50 fold 0 done
+FPN-R50 fold 1 done
+FPN-R50 fold 2 done
+FPN-R50 fold 3 done
+FPN-R50 fold 4 done
+FPN-R50: 127 test masks, 2831 of 145653760 pixels differ from training (1.94e-05)
+TinyNetD-FPN fold 0 done
+TinyNetD-FPN fold 1 done
+TinyNetD-FPN fold 2 done
+TinyNetD-FPN fold 3 done
+TinyNetD-FPN fold 4 done
+TinyNetD-FPN: 127 test masks, 4422 of 145653760 pixels differ from training (3.04e-05)
+TinyNetD-FPN@0.5 fold 0 done
+TinyNetD-FPN@0.5 fold 1 done
+TinyNetD-FPN@0.5 fold 2 done
+TinyNetD-FPN@0.5 fold 3 done
+TinyNetD-FPN@0.5 fold 4 done
+TinyNetD-FPN@0.5: 127 test masks, 5606 of 145653760 pixels differ from training (3.85e-05)
+TinyNetD-FPN@0.25 fold 0 done
+TinyNetD-FPN@0.25 fold 1 done
+TinyNetD-FPN@0.25 fold 2 done
+TinyNetD-FPN@0.25 fold 3 done
+TinyNetD-FPN@0.25 fold 4 done
+TinyNetD-FPN@0.25: 127 test masks, 12947 of 145653760 pixels differ from training (8.89e-05)
+TinyNetD-FPN+film+band40 fold 0 done
+TinyNetD-FPN+film+band40 fold 1 done
+TinyNetD-FPN+film+band40 fold 2 done
+TinyNetD-FPN+film+band40 fold 3 done
+TinyNetD-FPN+film+band40 fold 4 done
+TinyNetD-FPN+film+band40: 127 test masks, 9201 of 145653760 pixels differ from training (6.32e-05)
+rf fold 0 done (threshold 0.55)
+rf fold 1 done (threshold 0.75)
+rf fold 2 done (threshold 0.6)
+rf fold 3 done (threshold 0.6)
+rf fold 4 done (threshold 0.6)
+rf: 127 test masks, 0 of 145653760 pixels differ from training (0.00e+00)

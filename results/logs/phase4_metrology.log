@@ -1,0 +1,18 @@
+W1113 21:20:03.710000 29704 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+W1113 21:20:44.469000 12068 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+W1113 21:20:44.475000 392 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+W1113 21:20:44.490000 13676 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+W1113 21:20:44.493000 25524 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+W1113 21:20:44.495000 32232 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+W1113 21:20:44.499000 22120 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+W1113 21:20:44.515000 5372 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+W1113 21:20:44.535000 13292 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+FPN-R50: porosity MAE 4.71 pp, PSD W1 0.162 dec (test)
+TinyNetD-FPN: porosity MAE 4.96 pp, PSD W1 0.194 dec (test)
+TinyNetD-FPN@0.5: porosity MAE 3.69 pp, PSD W1 0.172 dec (test)
+TinyNetD-FPN@0.25: porosity MAE 4.27 pp, PSD W1 0.157 dec (test)
+TinyNetD-FPN+film+band40: porosity MAE 3.88 pp, PSD W1 0.154 dec (test)
+TinyNetD-FPN+film+band40.int8: porosity MAE 3.76 pp, PSD W1 0.154 dec (test)
+TinyNetD-FPN.int8: porosity MAE 4.84 pp, PSD W1 0.188 dec (test)
+rf: porosity MAE 11.55 pp, PSD W1 0.497 dec (test)
+wrote results\phase4_metrology.json

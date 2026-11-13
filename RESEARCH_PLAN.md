@@ -67,7 +67,7 @@
 | **RQ1** | How much of the baseline's performance comes from the model, and how much from the protocol? | A1–A8 | Full-resolution tiles + augmentation improve the paper's heavy baselines by more than the gaps between their architectures. **Supported for the heavy models (Phase 1)** |
 | **RQ2** | How small can a model be before pore-measurement quality drops, and does it beat classical tools? | G1, G2 | A < 1 M-param model stays within 2–3 Dice points of the best heavy model and clearly beats the best classical method (Dice 48). The accuracy–size curve has a clear "knee". **Supported (Phase 2):** TinyNetD-FPN (0.95 M) 66.0 vs FPN-R50 66.7, no significant difference |
 | **RQ3** *(core novelty)* | Can free SEM metadata replace model capacity? | G3 | Physical-scale normalization lets a tiny model match a large one, and helps small models more than large ones. **Not supported (Phase 3):** pixel-size bands and FiLM help TinyNetD-FPN no more than FPN-R50 (difference of gains +0.1 and −0.2 points, intervals ±2–3), and neither measurably improves either model. The tiny model already matches the heavy one without metadata (RQ2) |
-| **RQ4** | Do Dice differences matter for physical measurement? | G4, G5 | Models 2–3 Dice points apart give porosity and pore-size-distribution errors within annotation noise |
+| **RQ4** | Do Dice differences matter for physical measurement? | G4, G5 | Models 2–3 Dice points apart give porosity and pore-size-distribution errors within annotation noise. **Partly supported (Phase 4):** TinyNetD-FPN and FPN-R50 (Dice tie) have the same porosity error and size distributions within 0.025 decades, but FPN-R50 detects individual pores better (pore F1 +5.7, +2.5 to +8.9). Downscaling keeps Dice and porosity but loses pores. The annotation-noise ceiling is not measured |
 | **RQ5** | How much annotation is needed? | G6, G7 | 20–30 labeled images get within ~3 Dice points of the full set |
 
 **Success criteria (calibrated 2026-11-05 against Phase 1, leak-free cv5):**
@@ -308,7 +308,7 @@ Output: Pareto front and "knee" model.
 - **Lower resolution keeps Dice but loses small pores.**
   - With on average a quarter of the pixels, Dice holds (65.6–66.3 vs 66.0) and porosity error even falls (4.5 → 3.2–3.7 pp).
   - Filtered pore F1, however, drops from 48 to 37–42: small pores vanish. band40 shrinks 67% of the images by 4 and loses the most (37.2).
-  - So Phase 4 must choose the resolution on pore-level and size-distribution metrics, not on Dice.
+  - So Phase 4 must choose the resolution on pore-level and size-distribution metrics, not on Dice. (It chose native; see Phase 4.)
 - **RQ3 not supported.**
   - Gain on TinyNetD-FPN minus gain on FPN-R50: FiLM −0.2 (−2.2 to +2.0), band40 +0.1 (−2.8 to +3.1).
   - By magnification, only below ×2,000 do both changes help both models, by 2–8 points. FPN-R50 leads the tiny model by 6.2 there, but there are only 7 images.
@@ -327,11 +327,61 @@ Output: Pareto front and "knee" model.
 
 **Dropped:** the boundary-aware loss (generic, does not serve the minimal-resource claim; user decision 2026-11-12). The material and activation temperature hinted at by the file names (section 1.1) are not used as inputs until the authors confirm them.
 
-### Phase 4 — Pore metrology and instances (≈ 1 week) · *G4, G5, RQ4*
-- Instance separation post-processing; pore counts and per-pore sizes. Replace the fixed pixel-area speck filter from Phase 1, which also removes real small pores, with one that is justified physically or learned.
-- Porosity and PSD agreement in µm (Bland–Altman, PSD overlays) for heavy vs tiny vs random forest.
-- Resolution analysis: which pore size classes are measurable at each magnification (mesopores only at high magnification; micropores at or below instrument resolution).
-- Size-based pore classification output.
+### Phase 4 — Pore metrology and instances (≈ 1 week) · *G4, G5, RQ4* · **done 2026-11-13**
+
+**Pre-registered rules (written 2026-11-13, before any Phase 4 result):**
+- *Data:* the seed-0 checkpoint of each fold (the only seed with checkpoints for most models), re-run on each fold's validation and test images (`src/predict_probs.py`). Every post-processing choice uses validation images only.
+- *Post-processing, identical for all models and for the labels:* resolvability floor (equivalent diameter ≥ 2 × max(pixel size, 1.0 nm), the S-4800's rated resolution), then a speck filter, then instance separation (distance-transform watershed, neck ratio 0.5). Per fold, the speck filter is the setting with the best pooled pore F1 (IoU > 0.5) on that fold's validation images, among: none, minimum area 16–1,024 px, minimum peak probability 0.6–0.99 (`src/phase4_filter.py`).
+- *Deployment resolution* (Phase 3 left it open): among native, ½, ¼ and D (PyTorch fp32), keep those whose pooled validation pore F1 is within 2 points of the best and whose mean validation pore-size-distribution distance (local thickness, W1 in decades) is within 0.05 decades of the best. Then take the one with the lowest expected one-thread CPU time. The 2-point margin is Phase 3's selection noise.
+
+- [x] Instance separation; pore counts and per-pore sizes; the fixed pixel-area speck filter replaced by a validation-chosen one (`src/pores.py`, `src/phase4_filter.py`)
+- [x] Porosity and PSD agreement in physical units (Bland–Altman, PSD overlays) for heavy vs tiny vs random forest (`src/phase4_metrology.py`)
+- [x] Resolution analysis: which pore classes each magnification can resolve
+- [x] Size-based pore classification output (meso/macro per pore, with recall and precision per class)
+- [x] Masks and probabilities of every validation and test image re-generated from the seed-0 checkpoints (`src/predict_probs.py`). They match the masks saved during training to within 0.002–0.009% of pixels (GPU arithmetic at p = 0.5); the random forest exactly. INT8 build of the chosen native model (`src/deploy_int8.py`). Queue `scripts/phase4.sh`, summary `src/summarize_phase4.py` → `results/phase4_summary.md`, figures `results/figures/phase4_*.png`; 56 tests pass
+
+**Results (2026-11-13).** Seed-0 checkpoints, test images of all five folds, chosen filter. Intervals: 95% bootstrap over zoom series. Pore F1: pooled, pores matched at IoU > 0.5 after the split. PSD W1: distance of area-weighted local-thickness distributions in decades of diameter (0.30 = a uniform 2× size error). Full tables: `results/phase4_summary.md`.
+
+| Model | CPU ms (1 thread) | Pore F1 | Porosity MAE (pp) | Porosity limits of agreement (pp) | PSD W1 | Meso recall | Macro recall |
+|---|---|---|---|---|---|---|---|
+| **Tiny (TinyNetD-FPN), native** | 248 | 51.2 | 4.96 | ±19.0 | 0.194 | 24% | 50% |
+| Tiny, native, ONNX Runtime INT8 | 140 | 49.0 | 4.84 | ±18.6 | 0.188 | 26% | 47% |
+| Tiny ½ | 63 | 46.8 | 3.69 | ±14.4 | 0.172 | 24% | 41% |
+| Tiny ¼ | 24 | 40.9 | 4.27 | ±11.7 | 0.157 | 25% | 35% |
+| D (+film+band40) | 67 | 39.3 | 3.88 | ±13.0 | 0.154 | 10% | 34% |
+| D, INT8 | 43 | 40.0 | 3.76 | ±12.7 | 0.154 | 8% | 34% |
+| FPN-R50 | 2,818 | 56.8 | 4.71 | ±16.6 | 0.162 | 33% | 55% |
+| Random forest | 6,500 (8 threads) | 11.3 | 11.55 | ±33.2 | 0.497 | 20% | 36% |
+
+- **Labels.**
+  - The resolvability floor removes 39 specks of 1–3 px in 12 masks (1,766 → 1,727 components).
+  - The split adds 36 pores in 23 images (1,754): the annotator mostly drew touching pores separately.
+  - Labelled pore size follows pixels, not nanometres (Spearman ρ with log pixel size −0.27 in px, +0.64 in nm), so a pixel-based detection limit matches the labels.
+  - Only 87 of the 1,754 labelled pores are mesopores, all at ≥ ×10k.
+- **Speck filter.** The confidence filter (keep a component only if one pixel has p ≥ 0.9–0.99) replaces the area filter.
+  - Validation chose it in every fold for every model (one fold of D INT8 excepted).
+  - Test pore F1 gain over the validation-chosen area filter: FPN-R50 +11.9 (+8.4 to +15.7), Tiny +6.0 (+4.5 to +7.8); every model gains.
+  - The gain comes from keeping mid-sized pores the area filter deletes. Recall of 100–1,000 px pores: FPN-R50 21% → 51%, Tiny ½ 6% → 16%.
+  - Pores under 100 px (diameter < 11 px) are found by no model (≤ 3% recall with the filter, ≤ 7.5% without).
+- **Deployment resolution (pre-registered rule): native.**
+  - Validation pore F1: native 51.7, ½ 47.8, D 44.9, ¼ 40.0. Only native is within 2 points of the best, and its PSD distance (0.164) is within 0.05 decades of the best (D, 0.137).
+  - On test, native − ½ = +4.4 (+1.5 to +6.8) and native − D = +11.8 (+6.5 to +16.8). Downscaling keeps Dice (Phase 3) but loses individual pores, as Phase 3's pore-F1 column hinted.
+  - The native model in INT8 ONNX Runtime keeps the same layers in fp32 as D (the sensitivity rule picked the same groups).
+    - Time: 140 ms per image on one pinned performance core, vs 240 ms in PyTorch and 161 ms in ONNX fp32.
+    - File: 3.67 → 2.17 MB.
+    - Accuracy: test Dice 64.4 → 64.9, but pore F1 −2.1 (−0.0 to +4.0).
+    - That is 1/20 of FPN-R50's one-thread time, not the 1/65 of D.
+- **RQ4 (Tiny vs FPN-R50, 0.7 Dice points apart and not significantly different).**
+  - Porosity: no difference (|error| −0.24 pp, −1.16 to +0.84). The two models agree with each other (±14.0 pp) more closely than either agrees with the labels (±16.6, ±19.0).
+  - Size distributions: FPN-R50 is closer to the labels by 0.025 decades (−0.043 to −0.010; Holm p = 0.041), a 6% size scale, small against the 0.16–0.19 decades between either model and the labels.
+  - Individual pores: FPN-R50 finds them better, by +5.7 pore-F1 points (+2.5 to +8.9). The gap holds across seeds (unfiltered pore F1 34.1–34.6 for Tiny vs 39.8–40.5 for FPN-R50 over seeds 0–2), so it is not a seed-0 effect; seed 0 is, however, the tiny model's weakest seed on Dice (64.4 vs 67.7 and 66.2).
+  - **So a Dice tie does carry over to porosity and size distributions, but hides a pore-detection gap.** The annotation-noise ceiling of the hypothesis is not measured (no re-labelling, section 8 item 4).
+- **Resolution trade-off.** The downscaled models have *lower* porosity error and PSD distance than native (D: −1.07 pp, −0.039 decades; not significant after Holm), because they produce fewer false small pores. For porosity and size distributions alone, ½ or D at a quarter of the cost would serve. For pore counts and detection, native is needed.
+- **What can be resolved.**
+  - Micropores (< 2 nm) are below the floor in every image: the best floor is 2 nm (1 nm rated resolution, sampled twice).
+  - Mesopores (2–50 nm) need ≥ ×10k at native resolution, matching where the labelled mesopores are. At ×2k–10k only 30 of 44 images could show them, and none has a labelled one.
+  - D's shrinking removes the mesopore floor from 20 of the 48 images at ×10k–50k, and its meso recall drops to 10% (native 24%, FPN-R50 33%).
+- **Random forest:** 40 pore-F1 points below the tiny model (11.3, with 72 predicted pores per image against 14 labelled), porosity error 2.3× larger, PSD distance 2.6× larger, and 46× slower even on 8 threads.
 
 ### Phase 5 — Annotation efficiency (≈ 1–2 weeks) · *G6, G7, RQ5*
 - Learning curves: 5 / 10 / 20 / 40 / all training images (grouped, repeated draws).
@@ -370,9 +420,11 @@ Output: Pareto front and "knee" model.
 ```
 src/        data.py  metadata.py  splits.py  metrics.py  resources.py  provenance.py  models.py  tiny_models.py
             train.py  reproduce_paper.py  classical.py  profile_models.py  retime_models.py  pore_filter.py  keep_awake.py  select_phase3.py
-            deploy_int8.py  summarize.py (Phase 1)  summarize_phase2.py  summarize_phase3.py
-scripts/    phase1.sh  phase1_followup.sh  phase2.sh  phase3.sh  (resumable queues)  check_unet_epoch_cap.py
+            deploy_int8.py  pores.py  predict_probs.py  phase4_filter.py  phase4_metrology.py
+            summarize.py (Phase 1)  summarize_phase2.py  summarize_phase3.py  summarize_phase4.py
+scripts/    phase1.sh  phase1_followup.sh  phase2.sh  phase3.sh  phase4.sh  (queues)  check_unet_epoch_cap.py
 tests/      test_metrics.py  test_classical_and_data.py  test_summarize.py  test_pore_filter.py  test_models.py  test_deploy.py
+            test_pores.py  test_phase4.py
 data/       metadata.csv  overlap_pairs.csv          (generated)
 splits/     cv5.json  loso.json  paper_seed42.json  groups.json
 results/    per-run JSON, predictions, summary tables  (superseded/ holds runs not used)
@@ -400,6 +452,4 @@ results/    per-run JSON, predictions, summary tables  (superseded/ holds runs n
 3. **Deployment target (needed before Phase 2):** laptop CPU only, or a smaller device (e.g. Raspberry Pi)? Section 3 assumes a laptop CPU on one thread.
 4. **Re-labeling:** willing to re-label ~10–15 images (G7), or keep it optional?
 5. **SEM access:** is new imaging possible (e.g. other materials, or the same samples at fixed magnification)?
-6. **Central claim after Phase 3 (needed before the write-up):** the claim at the top says the < 1 M model *uses free SEM magnification metadata*, but Phase 3 found that metadata adds nothing measurable (RQ3 not supported), while the tiny model matches FPN-R50 without it. Proposed revision: *"A < 1 M-parameter model matches 26 M-parameter models under a leak-free protocol at 1/65–1/75 of the one-thread CPU time (38–43 ms per image with INT8 ONNX Runtime) and at most a sixth of the training energy; magnification metadata, scale bands and distillation do not improve it."* The metadata result then becomes a reported negative finding. Which model to headline is also open:
-   - **D**, as the pre-registered rules chose it: band40 + FiLM, 64.4 Dice in INT8, just under the 64.7 criterion.
-   - **Uniform ½**: no metadata, 65.6 Dice, 38 ms in INT8. The argument for it is parsimony (A found no measurable difference), not its test score.
+6. **Central claim after Phases 3–4 (needed before the write-up):** the claim at the top says the < 1 M model *uses free SEM magnification metadata*, but Phase 3 found that metadata adds nothing measurable (RQ3 not supported), while the tiny model matches FPN-R50 without it. Phase 4's pre-registered rule then settled the headline model: **TinyNetD-FPN at native resolution**, because ½, ¼ and D lose 4–12 points of pore F1. Proposed revision, updated with Phase 4: *"A < 1 M-parameter model matches a 26 M-parameter model on pixel accuracy, porosity and pore-size distributions under a leak-free protocol, at 1/20 of the one-thread CPU time (140 ms per 1280×896 image with INT8 ONNX Runtime) and under half the training energy. It detects individual pores less well (pore F1 51 vs 57). Shrinking images to a quarter of the cost keeps porosity and size distributions but loses pores; magnification metadata and distillation do not help."* The metadata and downscaling results become reported findings, and the 1/65 figure belongs to D, which is not the headline model.

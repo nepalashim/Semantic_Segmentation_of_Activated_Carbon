@@ -169,16 +169,26 @@ def run_tuned(method, scorer, predict, grid, split, folds, by_name):
               "tune_seconds": tune_seconds, "tune_combos": len(combos)})
 
 
-def run_rf(split, folds, by_name, n_jobs=8):
+def sample_all(by_name: dict) -> dict:
     names = sorted(by_name)
-    sampled = dict(zip(names, Parallel(n_jobs=4)(delayed(sample_pixels)(by_name[n]) for n in names)))
+    return dict(zip(names, Parallel(n_jobs=4)(delayed(sample_pixels)(by_name[n]) for n in names)))
+
+
+def fit_forest(sampled: dict, train_names: list[str], n_jobs: int = 8) -> RandomForestClassifier:
+    """The fold's forest; fixed seeds, so refitting gives the same forest (src/predict_probs.py)."""
+    x = np.concatenate([sampled[n][0] for n in train_names])
+    y = np.concatenate([sampled[n][1] for n in train_names])
+    forest = RandomForestClassifier(n_estimators=100, min_samples_leaf=5, n_jobs=n_jobs, random_state=0)
+    return forest.fit(x, y)
+
+
+def run_rf(split, folds, by_name, n_jobs=8):
+    sampled = sample_all(by_name)
     for fold, parts in folds.items():
-        x = np.concatenate([sampled[n][0] for n in parts["train"]])
-        y = np.concatenate([sampled[n][1] for n in parts["train"]])
-        forest = RandomForestClassifier(n_estimators=100, min_samples_leaf=5, n_jobs=n_jobs, random_state=0)
         start = time.perf_counter()
-        forest.fit(x, y)
+        forest = fit_forest(sampled, parts["train"], n_jobs)
         fit_seconds = time.perf_counter() - start
+        y = np.concatenate([sampled[n][1] for n in parts["train"]])
 
         # Threshold choice on val images, on a stride-4 pixel grid to keep it cheap.
         val = [(rf_probability(forest, load_image(by_name[n]["image"]), stride=4), load_mask(by_name[n]["mask"])[::4, ::4])

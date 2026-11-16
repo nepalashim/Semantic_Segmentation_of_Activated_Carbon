@@ -1,0 +1,474 @@
+% Manuscript draft in IEEE journal format (IEEEtran), structured after the IEEE Access paper it re-evaluates.
+% Build: copy figures with scripts/build_paper.sh, then pdflatex + bibtex (or upload paper/ to Overleaf).
+% To submit to IEEE Access, move the body into the official IEEE Access LaTeX template.
+% Every number comes from results/*.md and RESEARCH_PLAN.md; placeholders are in [square brackets].
+\documentclass[journal]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{adjustbox}
+\usepackage{array}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\newcommand{\ci}[2]{(#1, #2)}
+
+\begin{document}
+
+\title{A Leak-Free, Resource-Aware Study of Lightweight Deep Learning Models for Pore Segmentation in Scanning Electron Microscope Images of Activated Carbon}
+
+\author{[First Author], [Second Author], and [Corresponding Author]%
+\thanks{[Affiliations.]}%
+\thanks{Corresponding author: [name] ([e-mail]).}}
+
+\markboth{[Journal], Draft}{[Author] \MakeLowercase{\textit{et al.}}: Lightweight Pore Segmentation in SEM Images of Activated Carbon}
+
+\maketitle
+
+\begin{abstract}
+Measuring the pores of activated carbon in scanning electron microscope (SEM) images by hand is slow, and a recent study showed that segmentation networks with 24--67 million parameters can automate it. Whether such large models are needed, and how reliable the reported scores are, has not been examined. We re-evaluate pore segmentation on the same 127 images under a leak-free protocol. Fourteen of the 25 test images of the original split share content with training images (the same region at another magnification), so we use five-fold cross-validation that keeps every zoom series within one fold, three training seeds, and confidence intervals bootstrapped over zoom series. We then benchmark 25 lightweight configurations, four heavy references and four classical methods on accuracy and on measured cost. A 0.95-million-parameter network (TinyNet-D with a slim feature pyramid decoder) is not significantly different from a 26-million-parameter FPN with a ResNet-50 encoder in Dice (66.0 vs.\ 66.7), porosity error and pore-size distribution, needs 1/20 of its single-thread CPU time after INT8 quantization (140~ms per 1280$\times$896 image), trains with under half the energy, and beats the best classical method by 18 Dice points. It detects individual pores less well (pore F1 51 vs.\ 57). The Dice tie holds at every label budget from 5 to 76 training images, and accuracy is still rising at 76, so labels limit accuracy more than model size does. SEM magnification metadata and knowledge distillation did not help.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Activated carbon, scanning electron microscopy, semantic segmentation, lightweight neural networks, data leakage, pore size distribution, quantization, learning curves.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{A}{ctivated} carbon is a porous carbon prepared from carbon-rich precursors, including agricultural wastes such as fruit stones, nut shells and seeds, by carbonization followed by physical or chemical activation \cite{heidarinejad2020,marsh2006}. Its performance in water purification, gas separation and energy storage depends on its pores, which IUPAC classifies by width as micropores (below 2~nm), mesopores (2--50~nm) and macropores (above 50~nm) \cite{thommes2015}. Gas adsorption measures the smaller pores in bulk; scanning electron microscopy (SEM) shows the surface, where macropores and the larger mesopores can be seen and measured directly. Measuring them by hand is slow: labelling one SEM image of activated carbon pixel by pixel takes about 45 minutes \cite{pokharel2024}, and general tools such as ImageJ/Fiji \cite{schindelin2012} and ilastik \cite{berg2019} still need tuning or interactive training for each set of images.
+
+Pokharel et al.\ \cite{pokharel2024} introduced a dataset of SEM images of activated carbon prepared from Rudraksha seeds, peach stones, walnut and corncob, with pixel-level pore labels, and compared nine segmentation networks with 24--67 million parameters. DeepLabV3+ reached the best reported test Dice of 68.68\%, and the study concluded that deep learning makes pore segmentation reliable, computationally cheap and fast. Because the authors released their code and data, three questions that the study left open can now be examined.
+
+First, how reliable are the reported scores? The images form zoom series: the same sample region imaged at several magnifications. A random split by image can put one view of a region in training and another in the test set, and small test sets amplify such leakage \cite{kapoor2023,roberts2017}. Second, are large models needed? Laboratories that characterize carbons often have no GPU, the cost of the models was not measured, and lightweight networks designed for mobile devices \cite{howard2019,han2020tinynet,tan2019} have not been evaluated on this task. Third, do pixel scores answer the materials question? A materials scientist needs porosity, pore counts and pore-size distributions in physical units, and at 45 minutes per label it matters how many labelled images are needed.
+
+This paper answers these questions with a leak-free, resource-aware study on the same images. Its contributions are:
+\begin{itemize}
+\item \emph{A leak-free re-evaluation.} We detect zoom series automatically from scale-consistent feature matches and find that 14 of the 25 test images of the original split share content with training images. Under five-fold cross-validation that keeps each zoom series in one fold, with three seeds and intervals bootstrapped over zoom series, we re-run the original models and show that protocol choices move the scores more than the choice among the heavy architectures (Section~\ref{sec:exp1}).
+\item \emph{A resource-aware benchmark.} We train 25 lightweight configurations, four heavy references and four classical methods with one recipe, and report accuracy together with parameters, FLOPs, single-thread CPU time, memory, training time and GPU energy (Section~\ref{sec:exp2}).
+\item \emph{A sub-million-parameter pore segmenter.} TinyNet-D with a slim feature pyramid decoder (0.95~M parameters) is not significantly different from FPN with a ResNet-50 encoder (26.1~M) in Dice, porosity error and pore-size distribution. Quantized to INT8, it needs 140~ms per 1280$\times$896 image on one CPU thread, 1/20 of the large model, and it trains with under half the energy. It detects individual pores less well (pore F1 51 vs.\ 57).
+\item \emph{Pore measurement, not only masks.} We add instance separation, a validation-chosen confidence filter, porosity and pore-size distributions in nanometres, and an analysis of which IUPAC pore classes the images can resolve (Section~\ref{sec:exp4}).
+\item \emph{Label efficiency.} Learning curves from 5 to 76 training images show that the small and the large model tie at every label budget, that accuracy is still rising with all labels, and that a validation set is not worth its labels (Section~\ref{sec:exp5}).
+\item \emph{Negative results.} SEM magnification metadata, used to rescale images or to condition the decoder, and knowledge distillation do not improve the small model (Section~\ref{sec:exp3}).
+\end{itemize}
+
+Section~\ref{sec:related} reviews related work. Section~\ref{sec:data} describes the dataset and our audit of it, Section~\ref{sec:challenges} the key research challenges, and Section~\ref{sec:methods} the methods. Section~\ref{sec:experiments} reports five experiments, a failure analysis and the limitations, and Section~\ref{sec:conclusion} concludes.
+
+\section{Related Works}\label{sec:related}
+\subsection{Pore Characterization of Activated Carbon}
+Activated carbons are prepared from many precursors by carbonization followed by physical or chemical activation \cite{heidarinejad2020,marsh2006}. Their pore structure is usually characterized by gas physisorption, which gives surface areas and pore-size distributions dominated by micro- and mesopores \cite{thommes2015}, and by SEM, which shows the surface morphology and the larger pores directly. Quantitative SEM analysis typically relies on global thresholding \cite{otsu1979}, watershed segmentation \cite{vincent1991} or interactive pixel classifiers such as ilastik \cite{berg2019} within ImageJ/Fiji \cite{schindelin2012}. These tools need parameters tuned per image or per session, and their accuracy on activated carbon had not been measured; we include them as baselines.
+
+\subsection{Deep Learning for SEM Image Segmentation}
+Encoder--decoder networks such as U-Net \cite{ronneberger2015}, the feature pyramid network (FPN) \cite{lin2017fpn} and DeepLabV3+ \cite{chen2018deeplab}, usually with ImageNet-pretrained ResNet encoders \cite{he2016resnet}, are standard tools for microscopy segmentation. In materials science they have segmented steel microstructures \cite{decost2019} and pores and grains in mudrock SEM images \cite{bihani2022}, and encoders pre-trained on microscopy images (MicroNet) help on some of these tasks \cite{stuckner2022}. For activated carbon, Pokharel et al.\ \cite{pokharel2024} compared nine networks, from FCN to Swin-UNet, on the dataset used here. Training recipes can matter as much as architectures: nnU-Net showed that a well-configured U-Net matches most newer designs in medical image segmentation \cite{isensee2021}.
+
+\subsection{Lightweight Segmentation and Efficient Inference}
+Mobile encoders reduce cost with depthwise-separable convolutions and compound scaling: MobileNetV3 with its LR-ASPP head \cite{howard2019}, EfficientNet \cite{tan2019}, TinyNets, which shrink EfficientNet's resolution, depth and width together \cite{han2020tinynet}, and MobileOne \cite{vasu2023mobileone}. Hybrid and transformer designs include MobileViT \cite{mehta2022mobilevit,mehta2023separable} and SegFormer \cite{xie2021segformer}, and UNeXt \cite{valanarasu2022unext} and EGE-UNet \cite{ruan2023egeunet} are tiny segmenters for medical images. After training, INT8 quantization \cite{jacob2018} and optimized runtimes such as ONNX Runtime \cite{onnxruntime} reduce CPU time further, and knowledge distillation transfers a large model's behaviour to a small one \cite{hinton2015}. Feature-wise linear modulation (FiLM) \cite{perez2018film} conditions a network on side information, which here is the pixel size. Reporting the hardware and energy cost of training is increasingly recommended \cite{strubell2019,schwartz2020green}.
+
+\subsection{Evaluation Practice for Small Datasets}
+When related samples fall on both sides of a train--test split, test scores are inflated; this leakage is common across machine-learning-based science \cite{kapoor2023}, and grouped or blocked cross-validation is the standard remedy for structured data \cite{roberts2017}. With few labels, a large validation set used for model selection flatters the results \cite{oliver2018}. Metrics should follow the downstream question \cite{maierhein2024}; for pore analysis that means pore-level and physical measures in addition to Dice.
+
+\section{Dataset and Data Audit}\label{sec:data}
+\subsection{Images and Labels}
+We use the dataset of \cite{pokharel2024}: SEM images of activated carbon prepared from Rudraksha seeds, peach stones, walnut and corncob, taken with a Hitachi S-4800 field-emission SEM, with binary pore masks drawn in Fiji with the LabKit plugin. Each image is 1280$\times$960 pixels, 8-bit grayscale; the bottom 64 rows hold the instrument's information bar (accelerating voltage, working distance, magnification and scale bar), so the usable field is 1280$\times$896. Two of the 128 files are pixel-identical copies (image and mask), leaving 127 unique images, which we use throughout. Table~\ref{tab:data} summarizes the data and Fig.~\ref{fig:data} shows examples.
+
+\begin{table}[!t]
+\caption{Dataset Properties (Read From the Images, Masks and Information Bars)}
+\label{tab:data}
+\centering
+\small
+\begin{tabular}{p{0.34\columnwidth}p{0.56\columnwidth}}
+\toprule
+Property & Value \\
+\midrule
+Images & 128 files, 127 unique \\
+Size & 1280$\times$960; 1280$\times$896 above the information bar \\
+Instrument & Hitachi S-4800, 10~kV, working distance 8.3--11.1~mm; SE(U) detector 93 files, SE(M) 35 \\
+Magnification & $\times$400 to $\times$800{,}000 (39 distinct values) \\
+Pixel size & 0.12--248~nm/px \\
+File-name series & P 33, W 13, mo 35, no prefix 47 \\
+Labelled pore fraction & mean 11.8\%, median 7.0\%, range 0.23--66\% \\
+Labelled pores & 1,766 (median 9.5 per image, max.\ 85) \\
+Equivalent diameter & 1~nm to 49~$\mu$m (median 464~nm) \\
+Zoom series & 28 groups covering 100 images; 55 independent units \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{paper_dataset.png}
+\caption{Examples from the dataset, one per magnification band: the image whose labelled pore fraction is closest to the band's median. Top: SEM images with magnification and pixel size; bottom: pore labels (shaded). Across the dataset, pixel size spans more than three orders of magnitude.}
+\label{fig:data}
+\end{figure*}
+
+\subsection{Pixel Size From the Information Bar}
+A pore of a given physical size can be 2,000 times larger in pixels in one image than in another. We read the magnification of every image from its information bar by matching the bar's glyphs, and convert it to pixel size with the instrument's display convention (a 127~mm field width over 1280 pixels, i.e.\ 99{,}219~nm per pixel at $\times$1). These values agree with a direct measurement of the scale bar within 0.12\% for all 128 files. All physical measurements below use them.
+
+\subsection{Zoom Series and Overlap Between Images}
+Many images show the same region at increasing magnification. To find them without relying on file names, we match SIFT features \cite{lowe2004} between every pair of images, fit a similarity transform with RANSAC \cite{fischler1981}, and call a pair overlapping if at least 10 matches agree with a transform whose scale equals the ratio of the two magnifications (within 5\%). Pairs from different series never exceed 6 such matches, while pairs within a zoom series reach 792. The overlap graph has 28 connected groups covering 100 of the 127 images; with the remaining single images this gives 55 independent units, which we use for splitting and for every confidence interval. In the original 60/20/20 split \cite{pokharel2024}, 14 of the 25 test images share content with training images: one duplicates a training image and 13 overlap one (Fig.~\ref{fig:overlap}).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.9\textwidth]{paper_overlap.png}
+\caption{A test image of the original split that overlaps a training image. Image 614 (test, $\times$2,200) shows the region outlined in image 613 (training, $\times$1,500): 792 SIFT matches agree with a similarity transform whose scale equals the magnification ratio.}
+\label{fig:overlap}
+\end{figure*}
+
+\subsection{Differences Between the Described and the Released Protocol}
+Re-running the original experiments from the released code, we found the differences listed in Table~\ref{tab:audit}. We report them because they explain why our numbers differ from the published ones, together with the effect of each that we could measure. They do not change the original conclusion that pretrained encoder--decoder networks segment these pores well.
+
+\begin{table}[!t]
+\caption{Differences Between the Protocol Described in \cite{pokharel2024} and Its Released Code, and Their Measured Effect}
+\label{tab:audit}
+\centering
+\footnotesize
+\begin{tabular}{p{0.16\columnwidth}p{0.36\columnwidth}p{0.36\columnwidth}}
+\toprule
+Aspect & Description vs.\ code & Measured effect \\
+\midrule
+Split & Random split by image; 14 of 25 test images share content with training images & The same 13 overlapping images score 9.1 points higher with their partners in training (heavy models; not significant, $p=0.13$) \\
+Input & Described: 572$\times$572 centre crop. Code: full frame, information bar included, resized to 256$\times$256 & Part of the recipe effect (Table~\ref{tab:rq1}) \\
+Selection & Epochs, learning rates and batch sizes compared on the test images; one seed & The seed alone moves test Dice by 2.8 points on the same split \\
+Checkpoint & Final weights tested, not the best validation checkpoint & No practical effect \\
+Metric & Dice at 256$\times$256 against resized, non-binary masks & 2.2 points below Dice of binary masks at native resolution \\
+Training & No augmentation; pretrained encoders without ImageNet normalization & Part of the recipe effect (+3.9 to +6.7 points) \\
+U-Net & The model named U-Net is MONAI's U-Net (1.6~M parameters), not a ResNet-50 U-Net & The reported U-Net results most likely come from it: its training curve matches them, the ResNet-50 U-Net's does not \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Key Research Challenges}\label{sec:challenges}
+\emph{Few, correlated images.} The 127 images form only 55 independent units, so any split must keep zoom series together, and confidence intervals between close models are about 4 Dice points wide.
+
+\emph{Three orders of magnitude in scale.} Pixel sizes range from 0.12 to 248~nm/px. The operator mostly zoomed until pores filled the frame: the labelled pore diameter in pixels falls only weakly with pixel size (log--log slope $-0.26$), so a pore's size in pixels says little about its size in nanometres.
+
+\emph{Imbalance and small pores.} Pores cover a median 7\% of an image, 27\% of the labelled pores are smaller than 256 pixels, and only 87 labelled pores are mesopores, all in images at $\times$10{,}000 or more.
+
+\emph{Ambiguous labels.} Dark gaps between carbon particles are labelled as background while dark pores are labelled as pores; some large pores have a visible floor covered with debris; some pore-like openings are unlabelled; and one annotator labelled all images, so label noise cannot be estimated from the data.
+
+\emph{Limited computing.} A CPU-only workstation is the realistic target in many materials laboratories, so inference cost must be measured on a CPU, and training must fit modest hardware.
+
+\section{Methods}\label{sec:methods}
+\subsection{Evaluation Protocol}
+\emph{Splits.} We use five-fold cross-validation stratified by file-name series, with every zoom-series group in one fold. In fold $k$, part $k$ is the test set, part $k{+}1$ the validation set and the other three parts the training set (75--77 training, 25--26 validation and 25--26 test images), so each image is a test image exactly once. Every network is trained with three seeds unless stated otherwise. All choices---checkpoints, filters, thresholds and model selection---use validation images only, and test images are scored once. To probe generalization to unseen material we also hold out each file-name series in turn (one seed). The original split is used only to compare with the published numbers.
+
+\emph{Metrics.} Dice and IoU are computed per image on binary masks (threshold 0.5) at native resolution and averaged over images. Pore precision, recall and F1 match predicted and labelled pore instances at IoU $>0.5$ (Section~\ref{sec:metrology}) and are pooled over images. Without post-processing they mostly count specks (the MONAI U-Net predicts about 1,600 components per image against about 14 labelled pores), so in Experiments 1--3 predicted components below a minimum area are removed, with the area for each fold chosen on the other folds' images; Experiment~4 replaces this with a filter chosen on validation images. Porosity error is the absolute difference between predicted and labelled pore area fractions in percentage points (pp). Pore-size distributions are compared with the Wasserstein-1 distance (W1) between area-weighted distributions of $\log_{10}$ diameter, in decades; 0.30 corresponds to a uniform factor-of-two size error.
+
+\emph{Statistics.} Comparisons use paired per-image differences. 95\% confidence intervals come from 10{,}000 bootstrap resamples of the 55 zoom-series units \cite{efron1993}, and $p$-values from Wilcoxon signed-rank tests \cite{wilcoxon1945} on series means with Holm correction \cite{holm1979}. Because these intervals are wide, we write ``no significant difference'' rather than ``equivalent'' unless a whole interval lies within $\pm$2 points. The selection rules and decision criteria of Experiments 2--5 were written down before their runs.
+
+\subsection{Training Recipe}
+All networks share one recipe, so that differences come from the models. Each epoch draws four random 512$\times$512 tiles per training image at native resolution with a log-uniform zoom of $\times$0.5--2, random 90$^\circ$ rotations and flips, and per-image gamma, contrast, brightness and noise perturbations. Inputs are normalized with ImageNet statistics converted to grayscale, and pretrained encoders use the sum of their first-layer RGB filters. The loss is binary cross-entropy plus soft Dice \cite{milletari2016}. We use AdamW \cite{loshchilov2019adamw} (learning rate $5\times10^{-4}$, weight decay $10^{-4}$), batch size 8, a five-epoch linear warm-up followed by cosine decay \cite{loshchilov2017sgdr}, 100 epochs and bfloat16 mixed precision. Validation Dice on whole images is computed every five epochs and the best checkpoint is kept. Inference runs on whole 1280$\times$896 images.
+
+\subsection{Models}
+Table~\ref{tab:families} lists the configurations. The heavy references are the original study's best models with ResNet-50 encoders---FPN, DeepLabV3+ and U-Net---and the MONAI U-Net \cite{cardoso2022monai} that its code trains under the name U-Net. The lightweight sweep has 25 configurations in seven families; mobile encoders get a slim FPN decoder with 64 pyramid and 32 segmentation channels, because default decoders hold most of the parameters of small encoders. Encoders come from timm \cite{wightman2019timm} and decoders from Segmentation Models PyTorch \cite{iakubovskii2019smp}. The three best models on validation Dice, and the best one under 1~M parameters, were also run at $\frac{1}{2}$ and $\frac{1}{4}$ input resolution: the input is averaged down, the network runs, and its logits are upsampled back, so that the loss and all metrics stay at native resolution and the resampling cost is measured. The classical baselines are Otsu's threshold \cite{otsu1979}, an adaptive threshold with morphological clean-up, marker-controlled watershed \cite{vincent1991}, and an ilastik-style random forest \cite{breiman2001,berg2019} on a multi-scale filter bank, with parameters chosen on the training and validation images.
+
+\begin{table}[!t]
+\caption{Configurations (Parameters in Millions). All Encoders ImageNet-Pretrained Unless Stated}
+\label{tab:families}
+\centering
+\footnotesize
+\begin{tabular}{p{0.30\columnwidth}p{0.60\columnwidth}}
+\toprule
+Family & Configurations \\
+\midrule
+Heavy references & FPN-R50 (26.1), DeepLabV3+-R50 (26.7), U-Net-R50 (32.5), MONAI U-Net (1.62, from scratch) \\
+U-Net, from scratch & MONAI U-Net at base width 4, 8 and 32 (0.10, 0.41, 6.50) \\
+Mobile CNN + slim FPN & MobileNetV3-Small $\times$0.5, $\times$0.75, $\times$1.0 (0.40, 0.71, 1.07), TinyNet-D (0.95), MobileOne-S0 (1.25), MobileNetV3-Large (3.15), EfficientNet-B0 (4.14) \\
+Hybrid + slim FPN & MobileViT-XXS, XS, S (1.08, 2.07, 5.10), MobileViTv2-0.5, 0.75 (1.26, 2.64) \\
+Tiny segmenters & EGE-UNet (0.053), UNeXt-S (0.25), UNeXt (1.47), LR-ASPP MobileNetV3-Large (3.22); UNeXt and EGE-UNet from scratch \\
+Transformer & SegFormer-B0 (3.71) \\
+Decoder variants & MobileNetV3-Large with FPN 128/64 (3.52), FPN 256/128 (4.89), slim U-Net (3.69) \\
+Pretraining variants & EfficientNet-B0 + slim FPN: ImageNet then MicroNet \cite{stuckner2022} (4.14), from scratch (4.14) \\
+Lower resolution & $\frac{1}{2}$ and $\frac{1}{4}$ input for TinyNetD-FPN, MobileNetV3L-FPN128, MobileNetV3L-FPN256, EfficientNetB0-FPN-MicroNet \\
+Classical & Otsu, adaptive threshold, watershed, random forest \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Cost Measurement}
+For every model we report parameters, FLOPs at 1280$\times$896 (PyTorch's counter), CPU time per 1280$\times$896 image, peak CPU memory, and the wall-clock time and GPU energy of training (from the GPU's energy counter through NVML). CPU time is measured on one thread pinned to a performance core of an Intel Core Ultra 9 185H laptop processor, as the median of three passes run in different orders; on this hybrid processor, unpinned single-thread times varied by up to 2.5$\times$ depending on the core the scheduler chose, while pinned passes agreed within 4\%. Training runs on an NVIDIA RTX 4070 Laptop GPU (8~GB). Every job ran alone, on mains power, with the computer kept awake; between comparable runs, GPU energy varied by up to $\pm$15\% and training time by about $\pm$4\%.
+
+\subsection{Pixel-Size Conditioning and Distillation}\label{sec:metadata}
+Because the pixel size of every image is known, a small network need not learn the full range of scales. We test two ways to use it on TinyNetD-FPN and, where relevant, FPN-R50. (A) \emph{Pixel-size bands}: each image is shrunk by $f = 2^{\mathrm{round}(\log_2(s/T))}$, clipped to $[\frac{1}{4}, 1]$, where $s$ is its pixel size in nm/px and $T \in \{10, 20, 40\}$~nm/px; the network runs on the shrunk image and its logits are upsampled back. (B) \emph{FiLM}: a small MLP maps $\log_{10}$ of the input's pixel size to a scale and a shift for each decoder channel (1,120 added parameters for the tiny model). We also test (C) \emph{distillation}: the loss adds binary cross-entropy to the probabilities of a teacher, MobileNetV3-Large with a 256-channel FPN (the best model on validation), trained on the same fold. The label statistics of Section~\ref{sec:challenges} guided the design: since pore size in pixels barely depends on pixel size, full normalization to one pixel size would widen the spread of pore sizes in pixels, so we did not run it. A change was kept if it raised mean validation Dice by at least 0.5 points, and the kept changes were combined into one model (D). The question whether metadata helps the tiny model more than the large one is tested as the difference between the two models' paired per-image gains.
+
+\subsection{Deployment on CPU}
+We export the networks to ONNX and run them with ONNX Runtime \cite{onnxruntime}, timing the whole pipeline, resampling included, on one pinned thread. For INT8 we use static post-training quantization \cite{jacob2018} of the convolutions (per-channel INT8 weights, UINT8 activations, MinMax calibration on 16 training images of each fold). Quantizing every convolution destroys the tiny model, so each group of convolutions is quantized alone on fold-0 validation images and kept in INT8 only if it costs at most 0.5 Dice points.
+
+\subsection{Pore Instances and Measurement}\label{sec:metrology}
+Every mask, predicted or labelled, passes through the same steps. (i) A resolvability floor removes components whose equivalent diameter is below $2\max(s, 1.0~\mathrm{nm})$: twice the larger of the pixel size and the instrument's rated resolution. (ii) A speck filter removes small false detections: either components below a minimum area (16--1,024 pixels) or, as a hysteresis rule \cite{canny1986}, components in which no pixel reaches a minimum probability (0.6--0.99). In each fold, the setting with the best pooled pore F1 on the validation images is chosen. (iii) Touching pores are separated by a marker-controlled watershed on the distance transform, with markers at the regional maxima of an h-dome reconstruction \cite{vincent1993} of the logarithm of the distance, so that two pores are split when the inscribed radius at the neck between them is less than half that of the smaller pore. (iv) The local thickness \cite{hildebrand1997} of each pore gives an area-weighted pore-size distribution in nanometres, and its equivalent diameter assigns it to an IUPAC class \cite{thommes2015}. Porosity agreement is summarized by Bland--Altman limits \cite{bland1986}. Before measuring, we fixed a rule for the deployed input resolution: among native, $\frac{1}{2}$, $\frac{1}{4}$ and D, keep those within 2 points of the best validation pore F1 and within 0.05 decades of the best validation W1, then take the one with the lowest CPU time.
+
+\subsection{Learning Curves}
+To measure how many labels are needed, we train on 5, 10, 20 and 40 of a fold's training images and on all of them, with three random draws per size and fold. A draw orders the training images by whole zoom series in random order and takes the first $n$, so the subsets of a draw are nested and both models get the same subsets; draw $d$ uses seed $d$. Every run has the same number of optimizer steps as a full-data run, so a small set is not also trained for less. Each run is read out twice. The primary read-out uses the final weights and the speck filter chosen for that model and fold in Section~\ref{sec:metrology}, so that no labels beyond the $n$ training images are used: a 25-image validation set beside a 5-image training set is unrealistic and flatters small sets \cite{oliver2018}. The secondary read-out uses the best validation checkpoint and a filter chosen on validation. The tiny model is trained at every size and FPN-R50 at 5, 10, 20 and all images. The question is answered by the smallest $n$ whose Dice deficit to the full set has an upper 95\% bound below 3 points.
+
+\section{Experiments and Discussion}\label{sec:experiments}
+\subsection{Implementation Details}
+The code uses PyTorch \cite{paszke2019}, timm, Segmentation Models PyTorch, MONAI (for the MONAI U-Net and to cross-check our metrics), scikit-image \cite{vanderwalt2014}, scikit-learn \cite{pedregosa2011}, OpenCV \cite{bradski2000} and ONNX Runtime. All experiments ran on one laptop (Intel Core Ultra 9 185H with 16 threads; NVIDIA RTX 4070 Laptop GPU with 8~GB; Windows 11). In total we trained 780 networks in about 94 hours (Appendix~\ref{app:repro}). Every run stores its configuration, its per-image results and a fingerprint of the code that produced it.
+
+\subsection{Experiment 1: Protocol Versus Architecture}\label{sec:exp1}
+Table~\ref{tab:rq1} re-evaluates the original models. On the original split and with its metric, our re-runs reach 64.6 (FPN-R50) and 64.2 (DeepLabV3+-R50), 2--4 points below the published 66.94 and 68.68; selection on the test images could explain the rest, but we did not test this.
+
+\begin{table*}[!t]
+\caption{Experiment 1: The Original Study's Models Under Its Protocol and Ours (Dice, \%, Mean $\pm$ SD Over Runs). Original metric: per-image Dice at 256$\times$256 against resized masks. Native metric: per-image Dice of binary masks at 1280$\times$896. $^{a}$Published as ``UNet'' (Table~\ref{tab:audit}).}
+\label{tab:rq1}
+\centering
+\footnotesize
+\begin{tabular}{lccccc}
+\toprule
+ & Published \cite{pokharel2024} & \multicolumn{2}{c}{Original split, original recipe} & \multicolumn{2}{c}{Leak-free cross-validation, native metric} \\
+Model & & Original metric & Native metric & Original recipe & Our recipe \\
+\midrule
+FPN-R50 & 66.94 & 64.6 $\pm$ 2.5 & 66.3 $\pm$ 2.4 & 60.0 $\pm$ 6.9 & \textbf{66.7} $\pm$ 6.7 \\
+DeepLabV3+-R50 & 68.68 & 64.2 $\pm$ 1.4 & 66.2 $\pm$ 0.9 & 60.5 $\pm$ 8.9 & 65.4 $\pm$ 9.9 \\
+U-Net-R50 & -- & 63.7 $\pm$ 2.8 & 66.8 $\pm$ 2.9 & 60.4 $\pm$ 7.1 & 64.3 $\pm$ 6.1 \\
+MONAI U-Net & 60.20$^{a}$ & 54.6 $\pm$ 0.3 & 58.1 $\pm$ 0.7 & 56.7 $\pm$ 8.1 & 58.8 $\pm$ 7.2 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Three protocol choices then move the scores more than the choice among the three heavy architectures (mean of FPN-R50, DeepLabV3+-R50 and U-Net-R50): scoring the same predictions with binary masks at native resolution adds 2.2 points, moving to leak-free cross-validation removes 6.1, and our training recipe adds 5.2 (Fig.~\ref{fig:protocol}). The three heavy models are 0.4 points apart under the original recipe and 2.4 under ours. The recipe gain is significant for FPN-R50 (+6.7, 95\% CI +4.3 to +9.1) and DeepLabV3+-R50 (+4.9, +1.6 to +8.0) after Holm correction, but not for U-Net-R50 (+3.9) or the MONAI U-Net (+2.1). It is not free: for FPN-R50 it costs 17$\times$ the FLOPs, 16$\times$ the single-thread CPU time, 10$\times$ the training time and 8$\times$ the energy of the original 256$\times$256 setting, which motivates the lightweight study.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{paper_protocol.png}
+\caption{Protocol effects on the original study's models (Dice at native resolution, means over runs). Left: on the original split and recipe, test images that overlap training images score higher than the other test images; the two groups are different images, so part of this gap is image difficulty (the paired estimate is in the text). Right: on leak-free cross-validation, our training recipe improves every model.}
+\label{fig:protocol}
+\end{figure*}
+
+\emph{Leakage.} Scored once with their zoom-series partners in training (original split) and once without (cross-validation), the 13 overlapping test images average 71.4 and 62.3 Dice for the heavy models, a 9.1-point difference, against $-0.6$ on the 11 clean test images. This raises the original 25-image test mean by about 4.6 points. Six images drive the effect, however (median +2.2, $p=0.13$), and the MONAI U-Net shows none, so we report it as an estimate rather than an established effect.
+
+\emph{Classical methods and generalization.} FPN-R50 with our recipe beats the best classical methods by about 19 points (adaptive threshold 48.0, watershed 47.6, random forest 41.3, Otsu 29.9). Holding out a whole file-name series costs the heavy references 3.2--5.9 points.
+
+\subsection{Experiment 2: How Small Can a Pore Segmenter Be?}\label{sec:exp2}
+Fig.~\ref{fig:pareto} and Table~\ref{tab:rq2} show accuracy against cost (all configurations are in Table~\ref{tab:sweep}, Appendix~\ref{app:sweep}). TinyNetD-FPN has 27$\times$ fewer parameters than FPN-R50 and runs 11$\times$ faster on one CPU thread (248 vs.\ 2,818~ms), and its Dice is not significantly different (66.0 vs.\ 66.7; $-0.7$, 95\% CI $-3.1$ to $+1.4$). No lightweight model differs significantly from FPN-R50 after Holm correction; the best, MobileNetV3-Large with a 256-channel FPN, is numerically ahead (+2.1, $-0.3$ to $+4.5$). The heavy encoder buys nothing measurable on this data.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{paper_pareto.png}
+\caption{Accuracy against model size (left) and against single-thread CPU time per 1280$\times$896 image (right) for every configuration (leak-free cross-validation, means over runs). Open circles: lower input resolution; squares: classical methods; dashed: Pareto front. The arrow shows the tiny model's INT8 build in ONNX Runtime.}
+\label{fig:pareto}
+\end{figure*}
+
+\begin{table}[!t]
+\caption{Experiment 2: Selected Configurations (Leak-Free Cross-Validation; CPU: One Pinned Thread, PyTorch; Training: Mean Minutes / Wh)}
+\label{tab:rq2}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lrrrcc}
+\toprule
+Model & Params (M) & CPU ms & Dice & $\Delta$ vs FPN-R50 & Training \\
+\midrule
+FPN-R50 & 26.1 & 2,818 & 66.7 & -- & 11.6 / 12.0 \\
+MobileNetV3L-FPN256 & 4.89 & 948 & \textbf{68.9} & +2.1 \ci{$-$0.3}{4.5} & 7.0 / 8.4 \\
+MobileNetV3L-FPN128 & 3.52 & 457 & 68.6 & +1.8 \ci{$-$1.0}{4.7} & 6.1 / 6.9 \\
+\quad @$\frac{1}{2}$ & 3.52 & 118 & 67.4 & +0.7 \ci{$-$2.0}{3.1} & 4.9 / 1.8 \\
+\quad @$\frac{1}{4}$ & 3.52 & 38 & 65.8 & $-$0.9 \ci{$-$3.7}{1.7} & 4.9 / 1.1 \\
+\textbf{TinyNetD-FPN} & \textbf{0.95} & 248 & 66.0 & $-$0.7 \ci{$-$3.1}{1.4} & 5.8 / 5.5 \\
+\quad @$\frac{1}{2}$ & 0.95 & 63 & 65.6 & $-$1.1 \ci{$-$3.7}{1.2} & 4.7 / 1.4 \\
+MobileNetV3S075-FPN & 0.71 & 143 & 65.1 & $-$1.6 \ci{$-$4.0}{0.4} & 5.0 / 2.4 \\
+MONAI U-Net w8 (scratch) & 0.41 & 133 & 58.5 & $-$8.3 \ci{$-$11.9}{$-$4.5} & 3.3 / 2.8 \\
+EGE-UNet (scratch) & 0.053 & 242 & 53.5 & $-$13.3 \ci{$-$17.3}{$-$9.3} & 10.0 / 7.2 \\
+Adaptive threshold & 0 & 1,904 & 48.0 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\emph{Pretraining matters, size does not.} Networks trained from scratch plateau at 53--59 Dice from 0.05 to 6.5~M parameters (MONAI U-Net at widths 4, 8, 16 and 32: 57.8, 58.5, 58.8 and 58.6), and EfficientNet-B0 trained from scratch loses 4.5 points ($-7.1$ to $-1.9$) against ImageNet weights. Microscopy pretraining (MicroNet) adds 0.4 points, which is not significant.
+
+\emph{Input resolution is the cheapest knob for Dice.} Half resolution costs 0.4--1.2 Dice points for a quarter of the CPU time, and a quarter costs 2.6--4.8 points. MobileNetV3-Large with a 128-channel FPN at $\frac{1}{4}$ resolution scores 65.8 in 38~ms, 74$\times$ faster than FPN-R50. Experiment~4 shows that this Dice hides a loss of small pores.
+
+\emph{Cost axes disagree.} MobileViT-XXS has few parameters (1.08~M) but takes 1.19~s on one thread, MobileNetV3-Large with a slim FPN (3.15~M) takes 0.28~s, and EGE-UNet (0.053~M) is as slow as TinyNetD-FPN. The hybrid transformers and SegFormer-B0 bring no accuracy gain and are slow on a CPU. Parameter counts alone are a poor proxy for deployment cost.
+
+\emph{Training has a time floor.} No pretrained model trains in under 4 minutes, even at $\frac{1}{4}$ resolution, because data loading and per-layer overheads dominate; energy does fall, from 12.0~Wh for FPN-R50 to 5.5~Wh for TinyNetD-FPN and 1.0--1.4~Wh at $\frac{1}{4}$ resolution. One seed also misleads: at seed 0, MobileNetV3-Large with a 128-channel FPN led FPN-R50 by 3.2 points; with three seeds its lead is 1.8 and not significant.
+
+\subsection{Experiment 3: Metadata, Distillation and Quantization}\label{sec:exp3}
+No change measurably improves the tiny model (Table~\ref{tab:rq3}); every interval includes zero. FiLM (+0.4) was kept on validation and distillation was dropped; 40~nm/px was the best band. The combination D (FiLM and bands at 40~nm/px) had the highest validation Dice (69.5) but the lowest test Dice ($-1.4$, $-4.0$ to $+0.9$). Taking the best of 20 validation evaluations inflates validation Dice by 1--2.5 points, more than the 0.5-point selection margin, which explains this reversal: selection margins should exceed selection noise.
+
+\begin{table}[!t]
+\caption{Experiment 3: Pixel-Size Bands, FiLM, Distillation and INT8 (Test $\Delta$: Paired Difference to the Plain Model; Training: Median Minutes / Mean Wh)}
+\label{tab:rq3}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lrccc c}
+\toprule
+Model & CPU ms & Test & Val. & Test $\Delta$ & Training \\
+\midrule
+TinyNetD-FPN & 248 & 66.0 & 68.0 & -- & 5.5 / 5.5 \\
+\quad @$\frac{1}{2}$ & 63 & 65.6 & 67.8 & $-$0.4 \ci{$-$1.7}{0.9} & 4.5 / 1.4 \\
+\quad +band10 & 149 & 66.2 & 67.8 & +0.2 \ci{$-$1.6}{1.9} & 5.4 / 4.0 \\
+\quad +band20 & 106 & 65.8 & 68.4 & $-$0.2 \ci{$-$2.2}{1.8} & 5.1 / 3.2 \\
+\quad +band40 & 67 & 66.3 & 68.6 & +0.3 \ci{$-$1.9}{2.5} & 4.8 / 2.0 \\
+\quad +FiLM & 248 & 66.4 & 68.6 & +0.4 \ci{$-$1.2}{2.2} & 5.5 / 5.3 \\
+\quad +distillation & 248 & 66.0 & 67.2 & +0.0 \ci{$-$1.4}{1.5} & 7.0 / 7.9 \\
+\quad D (+FiLM+band40) & 67 & 64.6 & 69.5 & $-$1.4 \ci{$-$4.0}{0.9} & 5.4 / 2.0 \\
+\quad D, INT8 & 43 & 64.4 & -- & $-$0.2 vs D \ci{$-$0.5}{0.0} & -- \\
+FPN-R50 & 2,818 & 66.7 & 68.8 & -- & 11.4 / 12.0 \\
+\quad +band40 & 716 & 67.0 & 68.6 & +0.2 \ci{$-$2.6}{2.9} & 7.0 / 6.4 \\
+\quad +FiLM & 2,818 & 67.4 & 68.8 & +0.7 \ci{$-$0.8}{2.2} & 11.7 / 14.3 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\emph{Metadata does not help the small model more.} The gain on the tiny model minus the gain on FPN-R50 is $-0.2$ ($-2.2$ to $+2.0$) for FiLM and $+0.1$ ($-2.8$ to $+3.1$) for bands. Using the pixel size to decide how far each image is shrunk is also not better than shrinking every image by half, which needs no metadata ($+0.7$, $-1.7$ to $+3.1$, at 67 vs.\ 63~ms). This agrees with the label statistics: pore size in pixels barely depends on pixel size, so there is little scale variation for metadata to explain, and once the tiny model matches the large one (Experiment~2) there is no gap left to close. Distillation from a teacher with 68.9 test Dice gave no gain and cost 27\% more training time.
+
+\emph{Lower resolution keeps Dice but not pores.} With a quarter of the pixels on average, Dice holds (65.6--66.3) and porosity error even falls, but the pore F1 of Experiment~2's area filter falls from 48 to 37--42.
+
+\emph{Deployment.} ONNX Runtime in fp32 alone is 1.4--1.5$\times$ faster than PyTorch, with the same masks. Quantizing every layer to INT8 lowers validation Dice by 24 points and is even slower than fp32 on this CPU, because INT8 depthwise kernels and the conversions around them cost more than they save. The sensitivity rule keeps the encoder's stem, depthwise and expansion convolutions in fp32 and quantizes the squeeze-excitation, projection, decoder and head convolutions; it selected the same groups for every model. On one thread, D in INT8 needs 43~ms per image, 65$\times$ less than FPN-R50 in PyTorch; Experiment~4 shows why the native-resolution model, at 140~ms, is the one to deploy. ONNX Runtime's default multi-threaded execution was slower than one pinned thread on this hybrid processor, so one thread is the deployment setting.
+
+\subsection{Experiment 4: From Pixels to Pore Measurements}\label{sec:exp4}
+These results use the seed-0 checkpoint of each fold, re-run on its validation and test images, so that every image is measured once as a test image (Table~\ref{tab:rq4}).
+
+\begin{table*}[!t]
+\caption{Experiment 4: Pore-Level and Physical Measures on All Test Images (Seed-0 Checkpoints, Confidence Filter Chosen on Validation)}
+\label{tab:rq4}
+\centering
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lrcccccc}
+\toprule
+Model & CPU ms (1 thread) & Pore F1 & Porosity MAE (pp) & Limits of agreement (pp) & Size distribution W1 (decades) & Mesopore recall & Macropore recall \\
+\midrule
+TinyNetD-FPN, native & 248 & 51.2 & 4.96 & $\pm$19.0 & 0.194 & 24\% & 50\% \\
+TinyNetD-FPN, native, INT8 & 140 & 49.0 & 4.84 & $\pm$18.6 & 0.188 & 26\% & 47\% \\
+TinyNetD-FPN @$\frac{1}{2}$ & 63 & 46.8 & 3.69 & $\pm$14.4 & 0.172 & 24\% & 41\% \\
+TinyNetD-FPN @$\frac{1}{4}$ & 24 & 40.9 & 4.27 & $\pm$11.7 & 0.157 & 25\% & 35\% \\
+D (+FiLM+band40) & 67 & 39.3 & 3.88 & $\pm$13.0 & 0.154 & 10\% & 34\% \\
+D, INT8 & 43 & 40.0 & 3.76 & $\pm$12.7 & 0.154 & 8\% & 34\% \\
+FPN-R50 & 2,818 & \textbf{56.8} & 4.71 & $\pm$16.6 & 0.162 & 33\% & 55\% \\
+Random forest & 6,500 (8 threads) & 11.3 & 11.55 & $\pm$33.2 & 0.497 & 20\% & 36\% \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}
+
+\emph{Labels.} The resolvability floor removes 39 specks of 1--3 pixels in 12 masks, and the instance split adds 36 pores in 23 images, so the labels hold 1,754 pores; the annotator mostly drew touching pores separately.
+
+\emph{Speck filter.} The confidence filter, which keeps a component only if one of its pixels has a probability of at least 0.9--0.99, was chosen on validation in every fold for every model, with one fold of one INT8 model as the exception. It raises test pore F1 over the validation-chosen area filter by 11.9 points for FPN-R50 (+8.4 to +15.7) and by 6.0 for the tiny model (+4.5 to +7.8), because it keeps the mid-sized pores that an area threshold deletes: the recall of 100--1,000-pixel pores rises from 21\% to 51\% for FPN-R50. Pores smaller than 100 pixels (diameter below 11 pixels) are found by no model.
+
+\emph{Deployment resolution.} The pre-registered rule chooses native resolution: its validation pore F1 (51.7) is the only one within 2 points of the best ($\frac{1}{2}$: 47.8, D: 44.9, $\frac{1}{4}$: 40.0). On test images, native beats $\frac{1}{2}$ by 4.4 pore-F1 points (+1.5 to +6.8) and D by 11.8 (+6.5 to +16.8). The downscaled models have lower porosity error and size-distribution distance because they produce fewer false small pores; for porosity and size distributions alone, $\frac{1}{2}$ or D would serve at a quarter of the cost, but pore counts need native resolution. In INT8, the native tiny model needs 140~ms per image on one thread (161~ms in ONNX Runtime fp32 and 240~ms in PyTorch in the same session), 1/20 of FPN-R50; its file shrinks from 3.67 to 2.17~MB, and its pore F1 drops by 2.1 points ($-0.0$ to $+4.0$).
+
+\emph{Small versus large model.} TinyNetD-FPN and FPN-R50, 0.7 Dice points apart, agree on porosity: the difference in absolute porosity error is $-0.24$~pp ($-1.16$ to $+0.84$), and the two models agree with each other (limits of agreement $\pm$14.0~pp) more closely than either agrees with the labels ($\pm$16.6 and $\pm$19.0~pp; Fig.~\ref{fig:ba}). FPN-R50's size distributions are closer to the labels by 0.025 decades ($-0.043$ to $-0.010$; Holm $p=0.041$), a 6\% size scale, which is small against the 0.16--0.19 decades that separate either model from the labels (Fig.~\ref{fig:psd}). FPN-R50 detects individual pores better, by 5.7 pore-F1 points (+2.5 to +8.9), and the gap holds across seeds (unfiltered pore F1 34.1--34.6 vs.\ 39.8--40.5 over seeds 0--2). A Dice tie therefore carries over to porosity and size distributions but hides a pore-detection gap.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{phase4_psd.png}
+\caption{Pooled pore-size distributions (local thickness, area-weighted) of the labels and three models on the test images, by magnification band. Shaded: mesopore range (2--50~nm). D INT8 is the cheapest model (43~ms per image).}
+\label{fig:psd}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{phase4_porosity_bland_altman.png}
+\caption{Porosity agreement with the labels (Bland--Altman): predicted minus labelled porosity against their mean, one point per test image, with bias and 95\% limits of agreement.}
+\label{fig:ba}
+\end{figure*}
+
+\emph{What the images can resolve.} Micropores (below 2~nm) are below the resolvability floor in every image. Mesopores need $\times$10{,}000 or more at native resolution, which is where the 87 labelled mesopores are; D's shrinking removes the mesopore floor from 20 of the 48 images at $\times$10{,}000--50{,}000, and its mesopore recall falls to 10\% (native tiny model 24\%, FPN-R50 33\%). SEM-based measurement of these carbons therefore covers macropores and, at high magnification, the larger mesopores; micropores still need gas adsorption \cite{thommes2015}. The random forest finds few pores (pore F1 11.3, with 72 predicted pores per image against 14 labelled), has 2.3$\times$ the porosity error of the tiny model, and is 46$\times$ slower even on 8 threads.
+
+\subsection{Experiment 5: How Many Labelled Images?}\label{sec:exp5}
+No subset comes within 3 Dice points of the full training set (Table~\ref{tab:rq5}, Fig.~\ref{fig:curves}): with 40 images, 30 annotator hours at 45 minutes per image, the tiny model is still 4.4 points short (+2.5 to +6.6). The curve has not levelled off: from 10 images on, each doubling adds 2.4--5.1 Dice points, so more labels would very likely still help. On this dataset, labels limit accuracy more than model size does.
+
+\begin{table}[!t]
+\caption{Experiment 5: Learning Curves (Primary Read-Out: Final Weights, No Validation Labels; 3 Draws per Size and Fold)}
+\label{tab:rq5}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lccccc}
+\toprule
+ & \multicolumn{3}{c}{TinyNetD-FPN} & \multicolumn{2}{c}{FPN-R50} \\
+Images (hours) & Dice & Deficit to all & Pore F1 & Dice & Pore F1 \\
+\midrule
+5 (4~h) & 51.8 & 14.4 \ci{11.5}{17.2} & 35.9 & 50.1 & 41.1 \\
+10 (8~h) & 54.2 & 11.9 \ci{8.8}{15.4} & 43.3 & 54.4 & 48.7 \\
+20 (15~h) & 56.6 & 9.5 \ci{6.2}{13.2} & 45.7 & 57.6 & 51.9 \\
+40 (30~h) & 61.7 & 4.4 \ci{2.5}{6.6} & 49.6 & -- & -- \\
+All, 75--77 (57~h) & 66.1 & -- & 52.4 & 67.3 & 58.1 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{phase5_learning_curves.png}
+\caption{Learning curves: test Dice, pore F1 and porosity error against the number of training images (annotator hours at 45 minutes per image). Solid: final weights without validation labels, with 95\% bands; dashed: best validation checkpoint and validation-chosen filter.}
+\label{fig:curves}
+\end{figure*}
+
+\emph{The small model does not fall behind when labels are scarce.} FPN-R50 and the tiny model tie in Dice at every size (differences $-1.7$ to $+1.2$, every interval including zero), and FPN-R50's lead in pore F1 is a steady 5--6 points (+5.1, +5.3, +6.3 and +5.7 at 5, 10, 20 and all images). Relative to the full set, the Dice gap changes by $-2.9$, $-1.0$ and $-0.2$ points at 5, 10 and 20 images, so our pre-registered label-scarcity caveat does not apply. With 5 images the tiny model's Dice barely varies between draws (51.7--51.8), while FPN-R50's ranges from 48.0 to 53.3. Porosity error falls from 8.0 to 4.6~pp for the tiny model as labels increase, as it does for FPN-R50.
+
+\emph{A validation set is not worth its labels.} Choosing the checkpoint and the filter on 25 validation images adds at most 2.5 Dice points, at 5--10 training images, and nothing from 20 on. It even lowers the tiny model's pore F1 by up to 5.9 points (at 20 images). An exploratory analysis added after the results attributes this to the weights, not the filter: selection by validation Dice picks early checkpoints (median epoch 35 with 5--10 images against 70 with all), which find fewer pores. With 20 images, for example, the tiny model's pore F1 falls from 45.7 with the final weights to 39.2 with the best-validation weights under the same filter, and a validation-chosen filter recovers only 0.6. A small project should therefore train to the end and spend every label on training images.
+
+\subsection{Failure Analysis}\label{sec:failures}
+The two models fail on the same images: their per-image Dice correlates with Spearman $\rho = 0.90$, and 16 of each model's 20 worst images are shared. Per-image Dice tracks the labelled pore fraction ($\rho = 0.58$) more than magnification ($\rho = 0.34$). FPN-R50's per-image lead is concentrated in sparse images (+6.0 points where pores cover less than 4\% of the image) and at low magnification (+8.6 below $\times$2,000 and +4.6 at $\times$2,000--10,000); at $\times$10,000 and above, and in images with at least 4\% pores, the models are equal. For both models, 63\% of the wrong pixels are predicted pores without a label.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{phase6_failures.png}
+\caption{One example of each failure cause found among the 20 test images with the lowest mean Dice of the two models (TinyNetD-FPN shown). Blue: labelled pores the model misses; orange: predicted pores without a label; green: both.}
+\label{fig:failures}
+\end{figure*}
+
+Inspecting the 20 worst images, we found seven causes (Fig.~\ref{fig:failures}): dark gaps between particles or shadowed regions marked as pores (5 images); large pores whose floor shows debris, missed because they are not dark (3); shallow or grey-floored pores missed (3); sparse tiny pores, where a few pixels decide Dice (3); pore-like openings without labels (2); rough texture marked as pores (2); and two blurred images at $\times$600,000 in which neither model marks anything. Both models rely on darkness. Two of the causes concern the labels rather than the models---whether the space between particles counts as pore, and whether all visible pores were labelled---which a written labelling guide and a second annotator would settle. One person defined the categories after inspecting the images, so they describe these images rather than test a hypothesis.
+
+\subsection{Limitations}
+One dataset, one microscope and one annotator limit the conclusions. Label noise was not measured, so we cannot say whether the remaining model errors lie within human disagreement. With 55 independent units, intervals are wide, and ``no significant difference'' is not equivalence: the tiny model's Dice difference to FPN-R50 lies between $-3.1$ and $+1.4$ points. Experiment~4 and the failure analysis use the seed-0 checkpoints, and seed 0 is the tiny model's weakest seed on Dice (64.4 vs.\ 67.7 and 66.2). CPU times come from one hybrid laptop processor, and ratios may differ on other hardware. Full INT8 would need quantization-aware training, which we did not do. The meaning of two file-name series is undocumented, so material-specific effects could not be tested, and the leave-one-series-out runs use one seed. The labelling cost of 45 minutes per image is the figure reported in \cite{pokharel2024}, not our measurement.
+
+\section{Conclusion and Future Work}\label{sec:conclusion}
+We re-evaluated pore segmentation in SEM images of activated carbon under a leak-free, cross-validated protocol and asked how small a useful model can be. Protocol choices---the split, the preprocessing and the training recipe---moved the scores more than the choice among the original heavy architectures, and a random split by image had placed 14 of 25 test images next to views of the same regions in training. Under the corrected protocol, a 0.95-million-parameter network, TinyNet-D with a slim FPN decoder, is not significantly different from a 26-million-parameter FPN-R50 in Dice, porosity and pore-size distribution; it runs in 140~ms per image on one CPU thread after INT8 quantization, 1/20 of the large model, and trains with under half the energy. It detects individual pores 5--6 F1 points less well, a gap that does not grow when labels are scarce. SEM magnification metadata and distillation did not help, and lower input resolution kept Dice and porosity but lost small pores. Accuracy is still rising with all 76 training images, so labels limit accuracy more than model capacity, and a validation set is better spent as training data.
+
+Future work follows from these limits: a written labelling guide and a re-labelled subset to measure annotation noise; more labelled images, which the learning curves suggest would pay off more than larger models; quantization-aware training for a fully INT8 model; tests on other carbons and microscopes; and size-based pore classification in physical units with explicit resolvability limits, which the instance pipeline already provides.
+
+\appendices
+\section{All Configurations}\label{app:sweep}
+Table~\ref{tab:sweep} lists every configuration of Experiment~2, with the heavy references and the classical methods.
+
+\input{tables/sweep}
+
+\section{Reproducibility}\label{app:repro}
+Table~\ref{tab:runs} lists the training runs. Every run was trained alone, on mains power. The splits (five-fold, leave-one-series-out and the original split), the zoom-series groups, the pixel size of every image and the per-run results are released with the code [repository URL].
+
+\begin{table}[!h]
+\caption{Training Runs and GPU Time}
+\label{tab:runs}
+\centering
+\footnotesize
+\begin{tabular}{lrr}
+\toprule
+Experiment & Runs & Hours \\
+\midrule
+1: heavy references, two recipes, splits & 180 & 19.7 \\
+2: lightweight sweep and lower resolution & 345 & 38.6 \\
+3: bands, FiLM, distillation & 120 & 13.9 \\
+5: learning curves & 135 & 21.7 \\
+\midrule
+Total & 780 & 93.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Data Availability}
+[The SEM images and labels are those of \cite{pokharel2024}; state where they can be obtained, as agreed with the dataset owners.]
+
+\section*{Acknowledgment}
+The authors thank the authors of \cite{pokharel2024} for releasing their code and data, which made this re-evaluation possible. [Funding.]
+% IEEE policy: disclose any use of AI-generated content here (see the IEEE Author Center).
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\begin{IEEEbiographynophoto}{[First Author]}
+[Biography.]
+\end{IEEEbiographynophoto}
+
+\begin{IEEEbiographynophoto}{[Corresponding Author]}
+[Biography.]
+\end{IEEEbiographynophoto}
+
+\end{document}

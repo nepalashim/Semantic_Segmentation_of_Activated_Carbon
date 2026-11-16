@@ -18,3 +18,13 @@ __pycache__/
 checkpoints/
 # Predicted masks (regenerable from checkpoints; thousands of small PNGs)
 results/**/pred/
+# LaTeX build output of paper/ and its Overleaf upload bundle
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper_overleaf.zip

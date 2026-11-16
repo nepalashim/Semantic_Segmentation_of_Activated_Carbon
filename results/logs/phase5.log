@@ -1,0 +1,3112 @@
+=== [2026-11-13 22:56:01] 1. TinyNetD-FPN: 5, 10, 20, 40 and all training images, 3 draws, 5 folds
+[2026-11-13 22:56:15] on battery: waiting for AC power
+[2026-11-14 03:56:16] AC power back
+TinyNetD-FPN cv5-f0_n5_d0 (5 images)
+    epoch   5  loss 0.7567  val Dice 67.41
+    epoch  10  loss 0.4642  val Dice 66.35
+    epoch  15  loss 0.3048  val Dice 66.47
+    epoch  20  loss 0.2963  val Dice 66.69
+    epoch  25  loss 0.2315  val Dice 64.01
+    epoch  30  loss 0.1951  val Dice 64.38
+    epoch  35  loss 0.1776  val Dice 66.86
+    epoch  40  loss 0.2021  val Dice 64.64
+    epoch  45  loss 0.1591  val Dice 63.95
+    epoch  50  loss 0.1475  val Dice 64.39
+    epoch  55  loss 0.1450  val Dice 64.87
+    epoch  60  loss 0.1366  val Dice 63.52
+    epoch  65  loss 0.1125  val Dice 65.93
+    epoch  70  loss 0.1165  val Dice 65.16
+    epoch  75  loss 0.1153  val Dice 63.47
+    epoch  80  loss 0.1131  val Dice 64.04
+    epoch  85  loss 0.1131  val Dice 62.50
+    epoch  90  loss 0.1039  val Dice 62.99
+    epoch  95  loss 0.1068  val Dice 63.99
+    epoch 100  loss 0.1041  val Dice 64.09
+  -> best epoch 5  test Dice mean 55.71  | 5.8 min  5.0 Wh
+TinyNetD-FPN cv5-f1_n5_d0 (5 images)
+    epoch   5  loss 0.8039  val Dice 57.91
+    epoch  10  loss 0.6380  val Dice 62.21
+    epoch  15  loss 0.4426  val Dice 64.91
+    epoch  20  loss 0.3195  val Dice 67.88
+    epoch  25  loss 0.2972  val Dice 65.75
+    epoch  30  loss 0.2691  val Dice 66.76
+    epoch  35  loss 0.2170  val Dice 57.02
+    epoch  40  loss 0.1845  val Dice 64.68
+    epoch  45  loss 0.2374  val Dice 59.41
+    epoch  50  loss 0.1803  val Dice 65.05
+    epoch  55  loss 0.1727  val Dice 63.33
+    epoch  60  loss 0.1431  val Dice 66.66
+    epoch  65  loss 0.1441  val Dice 63.73
+    epoch  70  loss 0.1632  val Dice 64.54
+    epoch  75  loss 0.1292  val Dice 59.76
+    epoch  80  loss 0.1571  val Dice 64.30
+    epoch  85  loss 0.1464  val Dice 62.79
+    epoch  90  loss 0.1482  val Dice 63.06
+    epoch  95  loss 0.1215  val Dice 63.66
+    epoch 100  loss 0.1316  val Dice 64.61
+  -> best epoch 20  test Dice mean 68.10  | 7.8 min  5.3 Wh
+TinyNetD-FPN cv5-f2_n5_d0 (5 images)
+    epoch   5  loss 0.7777  val Dice 42.75
+    epoch  10  loss 0.3833  val Dice 40.86
+    epoch  15  loss 0.2836  val Dice 40.63
+    epoch  20  loss 0.2390  val Dice 32.00
+    epoch  25  loss 0.1663  val Dice 36.64
+    epoch  30  loss 0.1401  val Dice 33.82
+    epoch  35  loss 0.1657  val Dice 37.03
+    epoch  40  loss 0.1398  val Dice 37.39
+    epoch  45  loss 0.1346  val Dice 35.52
+    epoch  50  loss 0.1138  val Dice 31.57
+    epoch  55  loss 0.0985  val Dice 39.24
+    epoch  60  loss 0.0987  val Dice 37.14
+    epoch  65  loss 0.0973  val Dice 36.79
+    epoch  70  loss 0.0994  val Dice 36.59
+    epoch  75  loss 0.1013  val Dice 32.95
+    epoch  80  loss 0.0881  val Dice 37.35
+    epoch  85  loss 0.0857  val Dice 36.46
+    epoch  90  loss 0.0864  val Dice 35.34
+    epoch  95  loss 0.0919  val Dice 37.87
+    epoch 100  loss 0.0880  val Dice 37.28
+  -> best epoch 5  test Dice mean 61.22  | 8.1 min  5.4 Wh
+TinyNetD-FPN cv5-f3_n5_d0 (5 images)
+    epoch   5  loss 0.7728  val Dice 50.71
+    epoch  10  loss 0.4505  val Dice 53.69
+    epoch  15  loss 0.2894  val Dice 50.53
+    epoch  20  loss 0.2325  val Dice 51.82
+    epoch  25  loss 0.2094  val Dice 55.40
+    epoch  30  loss 0.1662  val Dice 52.86
+    epoch  35  loss 0.1865  val Dice 56.65
+    epoch  40  loss 0.1730  val Dice 51.95
+    epoch  45  loss 0.1353  val Dice 50.77
+    epoch  50  loss 0.1255  val Dice 50.10
+    epoch  55  loss 0.1382  val Dice 53.43
+    epoch  60  loss 0.1134  val Dice 49.62
+    epoch  65  loss 0.1046  val Dice 48.69
+    epoch  70  loss 0.0966  val Dice 52.21
+    epoch  75  loss 0.1049  val Dice 51.59
+    epoch  80  loss 0.0911  val Dice 53.18
+    epoch  85  loss 0.0801  val Dice 51.58
+    epoch  90  loss 0.0835  val Dice 51.37
+    epoch  95  loss 0.0867  val Dice 52.92
+    epoch 100  loss 0.1049  val Dice 51.86
+  -> best epoch 35  test Dice mean 44.16  | 8.1 min  5.4 Wh
+TinyNetD-FPN cv5-f4_n5_d0 (5 images)
+    epoch   5  loss 0.7319  val Dice 56.50
+    epoch  10  loss 0.3773  val Dice 46.88
+    epoch  15  loss 0.2420  val Dice 39.16
+    epoch  20  loss 0.2058  val Dice 46.69
+    epoch  25  loss 0.1361  val Dice 37.69
+    epoch  30  loss 0.1204  val Dice 37.16
+    epoch  35  loss 0.1236  val Dice 27.60
+    epoch  40  loss 0.1139  val Dice 37.14
+    epoch  45  loss 0.0952  val Dice 33.87
+    epoch  50  loss 0.0761  val Dice 33.76
+    epoch  55  loss 0.0786  val Dice 35.92
+    epoch  60  loss 0.0873  val Dice 33.68
+    epoch  65  loss 0.0818  val Dice 31.00
+    epoch  70  loss 0.0781  val Dice 37.51
+    epoch  75  loss 0.0709  val Dice 33.69
+    epoch  80  loss 0.0744  val Dice 34.65
+    epoch  85  loss 0.0773  val Dice 32.10
+    epoch  90  loss 0.0630  val Dice 32.15
+    epoch  95  loss 0.0652  val Dice 32.37
+    epoch 100  loss 0.0664  val Dice 34.09
+  -> best epoch 5  test Dice mean 46.20  | 8.0 min  5.4 Wh
+TinyNetD-FPN cv5-f0_n10_d0 (10 images)
+    epoch   5  loss 0.8567  val Dice 66.77
+    epoch  10  loss 0.4967  val Dice 67.07
+    epoch  15  loss 0.3868  val Dice 65.13
+    epoch  20  loss 0.3561  val Dice 66.39
+    epoch  25  loss 0.3126  val Dice 66.93
+    epoch  30  loss 0.2710  val Dice 67.21
+    epoch  35  loss 0.2465  val Dice 68.44
+    epoch  40  loss 0.2197  val Dice 66.76
+    epoch  45  loss 0.2366  val Dice 65.17
+    epoch  50  loss 0.1806  val Dice 68.74
+    epoch  55  loss 0.1817  val Dice 65.82
+    epoch  60  loss 0.1839  val Dice 67.66
+    epoch  65  loss 0.1551  val Dice 66.49
+    epoch  70  loss 0.1763  val Dice 63.47
+    epoch  75  loss 0.1483  val Dice 66.40
+    epoch  80  loss 0.1455  val Dice 65.66
+    epoch  85  loss 0.1363  val Dice 65.28
+    epoch  90  loss 0.1384  val Dice 64.99
+    epoch  95  loss 0.1536  val Dice 66.54
+    epoch 100  loss 0.1446  val Dice 65.28
+  -> best epoch 50  test Dice mean 52.83  | 8.2 min  5.3 Wh
+TinyNetD-FPN cv5-f1_n10_d0 (10 images)
+    epoch   5  loss 0.9354  val Dice 54.80
+    epoch  10  loss 0.6523  val Dice 58.00
+    epoch  15  loss 0.4941  val Dice 63.28
+    epoch  20  loss 0.3862  val Dice 55.23
+    epoch  25  loss 0.4109  val Dice 62.09
+    epoch  30  loss 0.3501  val Dice 59.83
+    epoch  35  loss 0.3181  val Dice 51.72
+    epoch  40  loss 0.3381  val Dice 54.41
+    epoch  45  loss 0.2731  val Dice 59.99
+    epoch  50  loss 0.2594  val Dice 55.21
+    epoch  55  loss 0.2516  val Dice 55.96
+    epoch  60  loss 0.2079  val Dice 54.55
+    epoch  65  loss 0.2154  val Dice 55.18
+    epoch  70  loss 0.1967  val Dice 54.15
+    epoch  75  loss 0.1750  val Dice 52.72
+    epoch  80  loss 0.2249  val Dice 53.89
+    epoch  85  loss 0.2125  val Dice 53.68
+    epoch  90  loss 0.2190  val Dice 53.38
+    epoch  95  loss 0.1805  val Dice 53.42
+    epoch 100  loss 0.1686  val Dice 53.77
+  -> best epoch 15  test Dice mean 61.05  | 7.7 min  5.1 Wh
+TinyNetD-FPN cv5-f2_n10_d0 (10 images)
+    epoch   5  loss 0.8504  val Dice 39.18
+    epoch  10  loss 0.5889  val Dice 41.22
+    epoch  15  loss 0.4320  val Dice 46.99
+    epoch  20  loss 0.3189  val Dice 50.33
+    epoch  25  loss 0.2904  val Dice 43.79
+    epoch  30  loss 0.2385  val Dice 46.10
+    epoch  35  loss 0.2122  val Dice 48.32
+    epoch  40  loss 0.2718  val Dice 40.77
+    epoch  45  loss 0.2150  val Dice 42.51
+    epoch  50  loss 0.2043  val Dice 45.76
+    epoch  55  loss 0.1747  val Dice 44.18
+    epoch  60  loss 0.1601  val Dice 45.28
+    epoch  65  loss 0.1476  val Dice 47.06
+    epoch  70  loss 0.1505  val Dice 48.65
+    epoch  75  loss 0.1305  val Dice 45.38
+    epoch  80  loss 0.1235  val Dice 44.92
+    epoch  85  loss 0.1440  val Dice 45.67
+    epoch  90  loss 0.1220  val Dice 45.70
+    epoch  95  loss 0.1218  val Dice 45.67
+    epoch 100  loss 0.1321  val Dice 45.43
+  -> best epoch 20  test Dice mean 61.99  | 8.0 min  5.3 Wh
+TinyNetD-FPN cv5-f3_n10_d0 (10 images)
+    epoch   5  loss 0.8568  val Dice 51.73
+    epoch  10  loss 0.5843  val Dice 58.59
+    epoch  15  loss 0.4075  val Dice 60.22
+    epoch  20  loss 0.3552  val Dice 55.09
+    epoch  25  loss 0.2698  val Dice 59.11
+    epoch  30  loss 0.2865  val Dice 60.26
+    epoch  35  loss 0.2467  val Dice 47.81
+    epoch  40  loss 0.2635  val Dice 56.70
+    epoch  45  loss 0.2677  val Dice 53.77
+    epoch  50  loss 0.1861  val Dice 57.79
+    epoch  55  loss 0.1848  val Dice 63.79
+    epoch  60  loss 0.1679  val Dice 62.87
+    epoch  65  loss 0.1824  val Dice 61.79
+    epoch  70  loss 0.1819  val Dice 64.25
+    epoch  75  loss 0.1443  val Dice 61.48
+    epoch  80  loss 0.1371  val Dice 59.05
+    epoch  85  loss 0.1376  val Dice 59.78
+    epoch  90  loss 0.1238  val Dice 57.89
+    epoch  95  loss 0.1332  val Dice 60.46
+    epoch 100  loss 0.1483  val Dice 59.90
+  -> best epoch 70  test Dice mean 49.49  | 8.1 min  5.4 Wh
+TinyNetD-FPN cv5-f4_n10_d0 (10 images)
+    epoch   5  loss 0.8489  val Dice 56.45
+    epoch  10  loss 0.4735  val Dice 51.70
+    epoch  15  loss 0.3388  val Dice 55.04
+    epoch  20  loss 0.3130  val Dice 40.12
+    epoch  25  loss 0.2481  val Dice 51.87
+    epoch  30  loss 0.1864  val Dice 36.78
+    epoch  35  loss 0.1963  val Dice 37.93
+    epoch  40  loss 0.1686  val Dice 41.44
+    epoch  45  loss 0.1387  val Dice 38.81
+    epoch  50  loss 0.1223  val Dice 37.94
+    epoch  55  loss 0.1429  val Dice 41.14
+    epoch  60  loss 0.1363  val Dice 41.55
+    epoch  65  loss 0.1135  val Dice 38.79
+    epoch  70  loss 0.1305  val Dice 41.40
+    epoch  75  loss 0.1202  val Dice 38.56
+    epoch  80  loss 0.1134  val Dice 39.50
+    epoch  85  loss 0.1087  val Dice 38.28
+    epoch  90  loss 0.1107  val Dice 39.10
+    epoch  95  loss 0.0990  val Dice 38.70
+    epoch 100  loss 0.1002  val Dice 38.76
+  -> best epoch 5  test Dice mean 52.58  | 8.0 min  5.5 Wh
+TinyNetD-FPN cv5-f0_n20_d0 (20 images)
+    epoch   5  loss 0.9917  val Dice 65.04
+    epoch  10  loss 0.6939  val Dice 68.23
+    epoch  15  loss 0.5467  val Dice 69.89
+    epoch  20  loss 0.3968  val Dice 66.43
+    epoch  25  loss 0.5253  val Dice 70.85
+    epoch  30  loss 0.4104  val Dice 65.36
+    epoch  35  loss 0.3398  val Dice 69.65
+    epoch  40  loss 0.3670  val Dice 70.22
+    epoch  45  loss 0.3789  val Dice 68.09
+    epoch  50  loss 0.3652  val Dice 69.20
+    epoch  55  loss 0.3278  val Dice 68.07
+    epoch  60  loss 0.3411  val Dice 69.79
+    epoch  65  loss 0.2769  val Dice 66.59
+    epoch  70  loss 0.2544  val Dice 68.35
+    epoch  75  loss 0.2661  val Dice 67.89
+    epoch  80  loss 0.2882  val Dice 67.87
+    epoch  85  loss 0.2321  val Dice 69.67
+    epoch  90  loss 0.2192  val Dice 70.05
+    epoch  95  loss 0.2412  val Dice 69.55
+    epoch 100  loss 0.2620  val Dice 70.14
+  -> best epoch 25  test Dice mean 51.23  | 8.1 min  5.3 Wh
+TinyNetD-FPN cv5-f1_n20_d0 (20 images)
+    epoch   5  loss 1.0117  val Dice 58.08
+    epoch  10  loss 0.7507  val Dice 60.31
+    epoch  15  loss 0.6556  val Dice 54.02
+    epoch  20  loss 0.5314  val Dice 65.15
+    epoch  25  loss 0.4883  val Dice 61.20
+    epoch  30  loss 0.4151  val Dice 65.52
+    epoch  35  loss 0.4048  val Dice 64.70
+    epoch  40  loss 0.3664  val Dice 67.00
+    epoch  45  loss 0.4386  val Dice 57.66
+    epoch  50  loss 0.3482  val Dice 64.04
+    epoch  55  loss 0.3463  val Dice 60.84
+    epoch  60  loss 0.2878  val Dice 69.34
+    epoch  65  loss 0.2680  val Dice 62.84
+    epoch  70  loss 0.2866  val Dice 63.94
+    epoch  75  loss 0.2516  val Dice 62.79
+    epoch  80  loss 0.2598  val Dice 63.53
+    epoch  85  loss 0.3374  val Dice 66.52
+    epoch  90  loss 0.2626  val Dice 66.33
+    epoch  95  loss 0.2706  val Dice 65.67
+    epoch 100  loss 0.2801  val Dice 67.79
+  -> best epoch 60  test Dice mean 63.25  | 7.9 min  5.2 Wh
+TinyNetD-FPN cv5-f2_n20_d0 (20 images)
+    epoch   5  loss 0.9373  val Dice 42.15
+    epoch  10  loss 0.6097  val Dice 42.13
+    epoch  15  loss 0.5442  val Dice 46.05
+    epoch  20  loss 0.4954  val Dice 48.75
+    epoch  25  loss 0.3603  val Dice 43.36
+    epoch  30  loss 0.3596  val Dice 46.07
+    epoch  35  loss 0.3496  val Dice 47.65
+    epoch  40  loss 0.3292  val Dice 43.37
+    epoch  45  loss 0.3071  val Dice 49.13
+    epoch  50  loss 0.2535  val Dice 46.86
+    epoch  55  loss 0.2833  val Dice 47.31
+    epoch  60  loss 0.2316  val Dice 50.38
+    epoch  65  loss 0.2461  val Dice 47.96
+    epoch  70  loss 0.2227  val Dice 50.27
+    epoch  75  loss 0.2036  val Dice 48.58
+    epoch  80  loss 0.2042  val Dice 48.60
+    epoch  85  loss 0.1998  val Dice 49.38
+    epoch  90  loss 0.1936  val Dice 48.69
+    epoch  95  loss 0.2040  val Dice 47.35
+    epoch 100  loss 0.2122  val Dice 47.53
+  -> best epoch 60  test Dice mean 51.38  | 8.0 min  5.4 Wh
+TinyNetD-FPN cv5-f3_n20_d0 (20 images)
+    epoch   5  loss 0.8659  val Dice 52.73
+    epoch  10  loss 0.5830  val Dice 55.82
+    epoch  15  loss 0.4850  val Dice 53.44
+    epoch  20  loss 0.3716  val Dice 62.02
+    epoch  25  loss 0.3862  val Dice 60.41
+    epoch  30  loss 0.2532  val Dice 60.36
+    epoch  35  loss 0.2883  val Dice 58.39
+    epoch  40  loss 0.2234  val Dice 58.99
+    epoch  45  loss 0.1979  val Dice 61.08
+    epoch  50  loss 0.1788  val Dice 64.71
+    epoch  55  loss 0.1926  val Dice 58.45
+    epoch  60  loss 0.1553  val Dice 61.15
+    epoch  65  loss 0.1566  val Dice 60.48
+    epoch  70  loss 0.1658  val Dice 60.77
+    epoch  75  loss 0.1511  val Dice 60.24
+    epoch  80  loss 0.1546  val Dice 61.58
+    epoch  85  loss 0.1791  val Dice 61.58
+    epoch  90  loss 0.1300  val Dice 61.50
+    epoch  95  loss 0.1424  val Dice 61.65
+    epoch 100  loss 0.1485  val Dice 61.27
+  -> best epoch 50  test Dice mean 57.40  | 7.8 min  5.4 Wh
+TinyNetD-FPN cv5-f4_n20_d0 (20 images)
+    epoch   5  loss 1.0052  val Dice 56.09
+    epoch  10  loss 0.6539  val Dice 58.02
+    epoch  15  loss 0.5322  val Dice 59.48
+    epoch  20  loss 0.4262  val Dice 53.86
+    epoch  25  loss 0.3747  val Dice 52.22
+    epoch  30  loss 0.3770  val Dice 51.28
+    epoch  35  loss 0.3118  val Dice 50.63
+    epoch  40  loss 0.2892  val Dice 48.21
+    epoch  45  loss 0.2753  val Dice 52.25
+    epoch  50  loss 0.2716  val Dice 50.37
+    epoch  55  loss 0.2665  val Dice 51.79
+    epoch  60  loss 0.2373  val Dice 43.30
+    epoch  65  loss 0.2027  val Dice 45.79
+    epoch  70  loss 0.2170  val Dice 47.24
+    epoch  75  loss 0.2048  val Dice 49.54
+    epoch  80  loss 0.2205  val Dice 45.70
+    epoch  85  loss 0.1802  val Dice 46.50
+    epoch  90  loss 0.1619  val Dice 48.13
+    epoch  95  loss 0.1613  val Dice 50.09
+    epoch 100  loss 0.2209  val Dice 50.15
+  -> best epoch 15  test Dice mean 58.39  | 7.9 min  5.5 Wh
+TinyNetD-FPN cv5-f0_n40_d0 (40 images)
+    epoch   5  loss 1.1016  val Dice 65.79
+    epoch  10  loss 0.8168  val Dice 66.68
+    epoch  15  loss 0.5864  val Dice 66.39
+    epoch  20  loss 0.5157  val Dice 66.83
+    epoch  25  loss 0.4991  val Dice 69.84
+    epoch  30  loss 0.4884  val Dice 64.69
+    epoch  35  loss 0.4378  val Dice 66.36
+    epoch  40  loss 0.4084  val Dice 69.37
+    epoch  45  loss 0.3681  val Dice 70.18
+    epoch  50  loss 0.3333  val Dice 67.24
+    epoch  55  loss 0.4046  val Dice 71.24
+    epoch  60  loss 0.3757  val Dice 68.83
+    epoch  65  loss 0.3370  val Dice 67.04
+    epoch  70  loss 0.3440  val Dice 67.33
+    epoch  75  loss 0.3242  val Dice 64.85
+    epoch  80  loss 0.3176  val Dice 66.62
+    epoch  85  loss 0.2785  val Dice 67.16
+    epoch  90  loss 0.2970  val Dice 67.74
+    epoch  95  loss 0.3597  val Dice 67.73
+    epoch 100  loss 0.3014  val Dice 68.44
+  -> best epoch 55  test Dice mean 53.85  | 7.9 min  5.4 Wh
+TinyNetD-FPN cv5-f1_n40_d0 (40 images)
+    epoch   5  loss 1.0562  val Dice 55.39
+    epoch  10  loss 0.7426  val Dice 62.36
+    epoch  15  loss 0.6005  val Dice 65.66
+    epoch  20  loss 0.5763  val Dice 56.41
+    epoch  25  loss 0.5352  val Dice 64.49
+    epoch  30  loss 0.4729  val Dice 69.66
+    epoch  35  loss 0.4559  val Dice 63.33
+    epoch  40  loss 0.4386  val Dice 63.31
+    epoch  45  loss 0.5043  val Dice 61.82
+    epoch  50  loss 0.3843  val Dice 65.87
+    epoch  55  loss 0.4492  val Dice 61.37
+    epoch  60  loss 0.3642  val Dice 73.26
+    epoch  65  loss 0.3218  val Dice 69.98
+    epoch  70  loss 0.3963  val Dice 69.96
+    epoch  75  loss 0.3249  val Dice 68.66
+    epoch  80  loss 0.3175  val Dice 71.32
+    epoch  85  loss 0.3491  val Dice 70.27
+    epoch  90  loss 0.3103  val Dice 70.81
+    epoch  95  loss 0.2981  val Dice 68.29
+    epoch 100  loss 0.3454  val Dice 69.92
+  -> best epoch 60  test Dice mean 74.96  | 7.7 min  5.3 Wh
+TinyNetD-FPN cv5-f2_n40_d0 (40 images)
+    epoch   5  loss 1.0876  val Dice 39.13
+    epoch  10  loss 0.6934  val Dice 44.30
+    epoch  15  loss 0.6716  val Dice 47.76
+    epoch  20  loss 0.5813  val Dice 52.90
+    epoch  25  loss 0.5384  val Dice 53.13
+    epoch  30  loss 0.4588  val Dice 51.07
+    epoch  35  loss 0.4375  val Dice 47.27
+    epoch  40  loss 0.4620  val Dice 47.73
+    epoch  45  loss 0.3836  val Dice 47.97
+    epoch  50  loss 0.3995  val Dice 50.93
+    epoch  55  loss 0.3849  val Dice 55.26
+    epoch  60  loss 0.3529  val Dice 55.61
+    epoch  65  loss 0.3505  val Dice 52.89
+    epoch  70  loss 0.3438  val Dice 52.97
+    epoch  75  loss 0.2998  val Dice 53.32
+    epoch  80  loss 0.2908  val Dice 55.84
+    epoch  85  loss 0.2571  val Dice 54.05
+    epoch  90  loss 0.2899  val Dice 54.54
+    epoch  95  loss 0.2798  val Dice 53.82
+    epoch 100  loss 0.3005  val Dice 54.78
+  -> best epoch 80  test Dice mean 67.51  | 7.9 min  5.5 Wh
+TinyNetD-FPN cv5-f3_n40_d0 (40 images)
+    epoch   5  loss 0.9545  val Dice 53.47
+    epoch  10  loss 0.6231  val Dice 54.10
+    epoch  15  loss 0.5729  val Dice 54.61
+    epoch  20  loss 0.5095  val Dice 51.50
+    epoch  25  loss 0.4467  val Dice 60.16
+    epoch  30  loss 0.3789  val Dice 55.92
+    epoch  35  loss 0.3747  val Dice 58.51
+    epoch  40  loss 0.4031  val Dice 59.44
+    epoch  45  loss 0.3267  val Dice 60.79
+    epoch  50  loss 0.3040  val Dice 62.54
+    epoch  55  loss 0.3238  val Dice 63.22
+    epoch  60  loss 0.2624  val Dice 62.28
+    epoch  65  loss 0.2277  val Dice 62.17
+    epoch  70  loss 0.2514  val Dice 61.74
+    epoch  75  loss 0.2176  val Dice 63.06
+    epoch  80  loss 0.2181  val Dice 64.42
+    epoch  85  loss 0.2363  val Dice 65.33
+    epoch  90  loss 0.1960  val Dice 66.34
+    epoch  95  loss 0.2044  val Dice 66.13
+    epoch 100  loss 0.2360  val Dice 65.67
+  -> best epoch 90  test Dice mean 51.92  | 7.9 min  5.5 Wh
+TinyNetD-FPN cv5-f4_n40_d0 (40 images)
+    epoch   5  loss 1.0348  val Dice 44.61
+    epoch  10  loss 0.6803  val Dice 47.83
+    epoch  15  loss 0.4919  val Dice 50.28
+    epoch  20  loss 0.4627  val Dice 46.96
+    epoch  25  loss 0.4607  val Dice 55.67
+    epoch  30  loss 0.3525  val Dice 54.31
+    epoch  35  loss 0.4218  val Dice 55.75
+    epoch  40  loss 0.3322  val Dice 51.31
+    epoch  45  loss 0.3619  val Dice 58.81
+    epoch  50  loss 0.2705  val Dice 54.98
+    epoch  55  loss 0.2724  val Dice 52.83
+    epoch  60  loss 0.2593  val Dice 54.36
+    epoch  65  loss 0.2464  val Dice 57.72
+    epoch  70  loss 0.2464  val Dice 53.74
+    epoch  75  loss 0.2201  val Dice 51.04
+    epoch  80  loss 0.2092  val Dice 54.48
+    epoch  85  loss 0.2002  val Dice 55.75
+    epoch  90  loss 0.1858  val Dice 53.30
+    epoch  95  loss 0.1786  val Dice 55.68
+    epoch 100  loss 0.2248  val Dice 54.50
+  -> best epoch 45  test Dice mean 60.75  | 8.0 min  5.5 Wh
+TinyNetD-FPN cv5-f0_nall_d0 (76 images)
+    epoch   5  loss 1.1066  val Dice 69.01
+    epoch  10  loss 0.7299  val Dice 66.99
+    epoch  15  loss 0.5815  val Dice 65.01
+    epoch  20  loss 0.6404  val Dice 70.69
+    epoch  25  loss 0.5461  val Dice 72.01
+    epoch  30  loss 0.6172  val Dice 72.96
+    epoch  35  loss 0.4856  val Dice 72.03
+    epoch  40  loss 0.4774  val Dice 71.68
+    epoch  45  loss 0.4104  val Dice 75.22
+    epoch  50  loss 0.4349  val Dice 73.06
+    epoch  55  loss 0.4072  val Dice 75.13
+    epoch  60  loss 0.3661  val Dice 74.69
+    epoch  65  loss 0.3878  val Dice 74.71
+    epoch  70  loss 0.3223  val Dice 73.57
+    epoch  75  loss 0.3468  val Dice 74.45
+    epoch  80  loss 0.3241  val Dice 73.75
+    epoch  85  loss 0.3222  val Dice 72.92
+    epoch  90  loss 0.2800  val Dice 73.89
+    epoch  95  loss 0.3168  val Dice 73.36
+    epoch 100  loss 0.3066  val Dice 73.25
+  -> best epoch 45  test Dice mean 59.31  | 7.9 min  5.4 Wh
+TinyNetD-FPN cv5-f1_nall_d0 (75 images)
+    epoch   5  loss 1.1046  val Dice 62.45
+    epoch  10  loss 0.8510  val Dice 63.57
+    epoch  15  loss 0.6994  val Dice 63.13
+    epoch  20  loss 0.7091  val Dice 62.70
+    epoch  25  loss 0.5876  val Dice 64.68
+    epoch  30  loss 0.5833  val Dice 68.26
+    epoch  35  loss 0.5854  val Dice 61.16
+    epoch  40  loss 0.5845  val Dice 57.26
+    epoch  45  loss 0.5164  val Dice 65.70
+    epoch  50  loss 0.5024  val Dice 66.32
+    epoch  55  loss 0.4931  val Dice 65.49
+    epoch  60  loss 0.4064  val Dice 65.81
+    epoch  65  loss 0.4376  val Dice 70.75
+    epoch  70  loss 0.4772  val Dice 65.28
+    epoch  75  loss 0.4474  val Dice 70.87
+    epoch  80  loss 0.4129  val Dice 69.09
+    epoch  85  loss 0.4321  val Dice 69.84
+    epoch  90  loss 0.4321  val Dice 70.10
+    epoch  95  loss 0.3687  val Dice 70.10
+    epoch 100  loss 0.3955  val Dice 69.94
+  -> best epoch 75  test Dice mean 75.49  | 7.9 min  5.3 Wh
+TinyNetD-FPN cv5-f2_nall_d0 (76 images)
+    epoch   5  loss 1.0394  val Dice 43.39
+    epoch  10  loss 0.8036  val Dice 51.09
+    epoch  15  loss 0.6568  val Dice 46.94
+    epoch  20  loss 0.5861  val Dice 51.04
+    epoch  25  loss 0.5730  val Dice 58.52
+    epoch  30  loss 0.5169  val Dice 57.32
+    epoch  35  loss 0.4901  val Dice 59.27
+    epoch  40  loss 0.4766  val Dice 61.19
+    epoch  45  loss 0.4496  val Dice 57.60
+    epoch  50  loss 0.3920  val Dice 61.30
+    epoch  55  loss 0.4669  val Dice 60.25
+    epoch  60  loss 0.4280  val Dice 61.89
+    epoch  65  loss 0.3777  val Dice 61.28
+    epoch  70  loss 0.3435  val Dice 59.68
+    epoch  75  loss 0.3567  val Dice 60.66
+    epoch  80  loss 0.3248  val Dice 61.49
+    epoch  85  loss 0.3610  val Dice 61.63
+    epoch  90  loss 0.3229  val Dice 60.75
+    epoch  95  loss 0.3491  val Dice 61.46
+    epoch 100  loss 0.3720  val Dice 61.27
+  -> best epoch 60  test Dice mean 73.18  | 8.1 min  5.3 Wh
+TinyNetD-FPN cv5-f3_nall_d0 (77 images)
+    epoch   5  loss 0.9927  val Dice 51.60
+    epoch  10  loss 0.7507  val Dice 56.68
+    epoch  15  loss 0.6741  val Dice 57.09
+    epoch  20  loss 0.5353  val Dice 60.11
+    epoch  25  loss 0.5632  val Dice 59.40
+    epoch  30  loss 0.5128  val Dice 59.97
+    epoch  35  loss 0.4876  val Dice 63.08
+    epoch  40  loss 0.5100  val Dice 69.04
+    epoch  45  loss 0.4220  val Dice 66.06
+    epoch  50  loss 0.4734  val Dice 64.98
+    epoch  55  loss 0.4183  val Dice 64.76
+    epoch  60  loss 0.3750  val Dice 68.96
+    epoch  65  loss 0.3555  val Dice 65.12
+    epoch  70  loss 0.3650  val Dice 66.74
+    epoch  75  loss 0.3455  val Dice 68.26
+    epoch  80  loss 0.3461  val Dice 67.95
+    epoch  85  loss 0.3232  val Dice 68.36
+    epoch  90  loss 0.3128  val Dice 66.83
+    epoch  95  loss 0.3360  val Dice 67.11
+    epoch 100  loss 0.3281  val Dice 67.11
+  -> best epoch 40  test Dice mean 55.29  | 8.2 min  5.3 Wh
+TinyNetD-FPN cv5-f4_nall_d0 (77 images)
+    epoch   5  loss 1.0918  val Dice 51.94
+    epoch  10  loss 0.7219  val Dice 53.57
+    epoch  15  loss 0.6497  val Dice 49.37
+    epoch  20  loss 0.5272  val Dice 54.72
+    epoch  25  loss 0.5121  val Dice 55.73
+    epoch  30  loss 0.5275  val Dice 58.86
+    epoch  35  loss 0.4752  val Dice 54.85
+    epoch  40  loss 0.4382  val Dice 53.36
+    epoch  45  loss 0.3692  val Dice 59.27
+    epoch  50  loss 0.4243  val Dice 58.65
+    epoch  55  loss 0.3589  val Dice 56.92
+    epoch  60  loss 0.3905  val Dice 58.28
+    epoch  65  loss 0.3111  val Dice 56.77
+    epoch  70  loss 0.2951  val Dice 57.69
+    epoch  75  loss 0.3180  val Dice 60.59
+    epoch  80  loss 0.2829  val Dice 60.36
+    epoch  85  loss 0.2784  val Dice 60.32
+    epoch  90  loss 0.2342  val Dice 60.13
+    epoch  95  loss 0.3136  val Dice 60.55
+    epoch 100  loss 0.2889  val Dice 60.86
+  -> best epoch 100  test Dice mean 66.04  | 7.8 min  5.5 Wh
+TinyNetD-FPN cv5-f0_n5_d1 (5 images)
+    epoch   5  loss 0.6258  val Dice 52.07
+    epoch  10  loss 0.3219  val Dice 60.14
+    epoch  15  loss 0.2183  val Dice 52.32
+    epoch  20  loss 0.1622  val Dice 59.77
+    epoch  25  loss 0.1310  val Dice 54.46
+    epoch  30  loss 0.1464  val Dice 60.90
+    epoch  35  loss 0.0972  val Dice 58.60
+    epoch  40  loss 0.1359  val Dice 61.39
+    epoch  45  loss 0.1191  val Dice 50.38
+    epoch  50  loss 0.0843  val Dice 56.31
+    epoch  55  loss 0.0971  val Dice 53.69
+    epoch  60  loss 0.0699  val Dice 55.55
+    epoch  65  loss 0.0715  val Dice 54.09
+    epoch  70  loss 0.0680  val Dice 58.57
+    epoch  75  loss 0.0679  val Dice 56.34
+    epoch  80  loss 0.0617  val Dice 55.91
+    epoch  85  loss 0.0821  val Dice 55.06
+    epoch  90  loss 0.0598  val Dice 57.24
+    epoch  95  loss 0.0682  val Dice 56.60
+    epoch 100  loss 0.0654  val Dice 56.77
+  -> best epoch 40  test Dice mean 47.10  | 8.0 min  5.5 Wh
+TinyNetD-FPN cv5-f1_n5_d1 (5 images)
+    epoch   5  loss 0.8039  val Dice 37.50
+    epoch  10  loss 0.4528  val Dice 52.02
+    epoch  15  loss 0.3191  val Dice 52.88
+    epoch  20  loss 0.2775  val Dice 53.66
+    epoch  25  loss 0.2118  val Dice 52.28
+    epoch  30  loss 0.1949  val Dice 55.48
+    epoch  35  loss 0.1425  val Dice 58.72
+    epoch  40  loss 0.1934  val Dice 55.01
+    epoch  45  loss 0.1747  val Dice 51.95
+    epoch  50  loss 0.1341  val Dice 53.48
+    epoch  55  loss 0.1232  val Dice 53.26
+    epoch  60  loss 0.1106  val Dice 53.49
+    epoch  65  loss 0.1153  val Dice 56.13
+    epoch  70  loss 0.1086  val Dice 57.02
+    epoch  75  loss 0.0816  val Dice 57.04
+    epoch  80  loss 0.0910  val Dice 55.34
+    epoch  85  loss 0.0793  val Dice 55.60
+    epoch  90  loss 0.0883  val Dice 54.95
+    epoch  95  loss 0.0953  val Dice 55.15
+    epoch 100  loss 0.0968  val Dice 54.86
+  -> best epoch 35  test Dice mean 61.93  | 7.7 min  5.3 Wh
+TinyNetD-FPN cv5-f2_n5_d1 (5 images)
+    epoch   5  loss 0.7753  val Dice 44.53
+    epoch  10  loss 0.4968  val Dice 38.63
+    epoch  15  loss 0.3528  val Dice 42.39
+    epoch  20  loss 0.3135  val Dice 43.88
+    epoch  25  loss 0.2905  val Dice 46.99
+    epoch  30  loss 0.2299  val Dice 47.73
+    epoch  35  loss 0.2040  val Dice 44.43
+    epoch  40  loss 0.1832  val Dice 48.46
+    epoch  45  loss 0.2150  val Dice 49.26
+    epoch  50  loss 0.1574  val Dice 49.03
+    epoch  55  loss 0.1974  val Dice 48.01
+    epoch  60  loss 0.1457  val Dice 51.28
+    epoch  65  loss 0.1355  val Dice 50.69
+    epoch  70  loss 0.1376  val Dice 49.40
+    epoch  75  loss 0.1400  val Dice 50.34
+    epoch  80  loss 0.1354  val Dice 49.01
+    epoch  85  loss 0.1221  val Dice 48.77
+    epoch  90  loss 0.1270  val Dice 49.47
+    epoch  95  loss 0.1274  val Dice 50.66
+    epoch 100  loss 0.1330  val Dice 50.07
+  -> best epoch 60  test Dice mean 47.29  | 7.9 min  5.5 Wh
+TinyNetD-FPN cv5-f3_n5_d1 (5 images)
+    epoch   5  loss 0.6338  val Dice 50.14
+    epoch  10  loss 0.4168  val Dice 52.76
+    epoch  15  loss 0.3078  val Dice 53.49
+    epoch  20  loss 0.2463  val Dice 58.98
+    epoch  25  loss 0.2131  val Dice 56.86
+    epoch  30  loss 0.1901  val Dice 57.88
+    epoch  35  loss 0.1655  val Dice 59.87
+    epoch  40  loss 0.1260  val Dice 58.86
+    epoch  45  loss 0.1171  val Dice 60.68
+    epoch  50  loss 0.1255  val Dice 59.52
+    epoch  55  loss 0.1247  val Dice 60.00
+    epoch  60  loss 0.1003  val Dice 55.70
+    epoch  65  loss 0.1073  val Dice 58.12
+    epoch  70  loss 0.1037  val Dice 59.08
+    epoch  75  loss 0.0929  val Dice 57.84
+    epoch  80  loss 0.0929  val Dice 58.09
+    epoch  85  loss 0.0895  val Dice 58.78
+    epoch  90  loss 0.0928  val Dice 57.81
+    epoch  95  loss 0.0807  val Dice 58.28
+    epoch 100  loss 0.0972  val Dice 58.21
+  -> best epoch 45  test Dice mean 47.63  | 8.0 min  5.3 Wh
+TinyNetD-FPN cv5-f4_n5_d1 (5 images)
+    epoch   5  loss 0.6859  val Dice 47.24
+    epoch  10  loss 0.3297  val Dice 47.91
+    epoch  15  loss 0.2385  val Dice 45.40
+    epoch  20  loss 0.1868  val Dice 37.84
+    epoch  25  loss 0.1617  val Dice 43.40
+    epoch  30  loss 0.1610  val Dice 48.97
+    epoch  35  loss 0.1316  val Dice 48.84
+    epoch  40  loss 0.1255  val Dice 38.93
+    epoch  45  loss 0.1138  val Dice 34.55
+    epoch  50  loss 0.1105  val Dice 43.31
+    epoch  55  loss 0.1146  val Dice 46.49
+    epoch  60  loss 0.1009  val Dice 46.33
+    epoch  65  loss 0.0870  val Dice 43.18
+    epoch  70  loss 0.0940  val Dice 40.87
+    epoch  75  loss 0.0872  val Dice 34.02
+    epoch  80  loss 0.0959  val Dice 35.70
+    epoch  85  loss 0.0911  val Dice 38.84
+    epoch  90  loss 0.0894  val Dice 38.41
+    epoch  95  loss 0.0869  val Dice 35.76
+    epoch 100  loss 0.0894  val Dice 39.59
+  -> best epoch 30  test Dice mean 55.55  | 8.3 min  5.1 Wh
+TinyNetD-FPN cv5-f0_n10_d1 (10 images)
+    epoch   5  loss 0.6801  val Dice 61.04
+    epoch  10  loss 0.3437  val Dice 56.71
+    epoch  15  loss 0.2467  val Dice 54.55
+    epoch  20  loss 0.1939  val Dice 70.41
+    epoch  25  loss 0.1836  val Dice 61.97
+    epoch  30  loss 0.1497  val Dice 49.88
+    epoch  35  loss 0.1343  val Dice 65.03
+    epoch  40  loss 0.1420  val Dice 65.59
+    epoch  45  loss 0.1200  val Dice 49.94
+    epoch  50  loss 0.0925  val Dice 50.98
+    epoch  55  loss 0.1210  val Dice 51.33
+    epoch  60  loss 0.0943  val Dice 47.97
+    epoch  65  loss 0.0826  val Dice 53.18
+    epoch  70  loss 0.0876  val Dice 50.87
+    epoch  75  loss 0.0876  val Dice 54.44
+    epoch  80  loss 0.0783  val Dice 55.30
+    epoch  85  loss 0.0904  val Dice 56.92
+    epoch  90  loss 0.0893  val Dice 53.91
+    epoch  95  loss 0.0841  val Dice 55.58
+    epoch 100  loss 0.0877  val Dice 55.72
+  -> best epoch 20  test Dice mean 46.21  | 8.1 min  5.3 Wh
+TinyNetD-FPN cv5-f1_n10_d1 (10 images)
+    epoch   5  loss 0.8503  val Dice 50.70
+    epoch  10  loss 0.5245  val Dice 56.96
+    epoch  15  loss 0.4737  val Dice 51.76
+    epoch  20  loss 0.3972  val Dice 58.71
+    epoch  25  loss 0.3165  val Dice 56.03
+    epoch  30  loss 0.2936  val Dice 63.25
+    epoch  35  loss 0.2184  val Dice 59.61
+    epoch  40  loss 0.2661  val Dice 56.53
+    epoch  45  loss 0.2385  val Dice 58.54
+    epoch  50  loss 0.1967  val Dice 61.33
+    epoch  55  loss 0.1841  val Dice 61.95
+    epoch  60  loss 0.1892  val Dice 61.19
+    epoch  65  loss 0.1869  val Dice 60.63
+    epoch  70  loss 0.1790  val Dice 60.87
+    epoch  75  loss 0.1488  val Dice 61.08
+    epoch  80  loss 0.1595  val Dice 59.78
+    epoch  85  loss 0.1436  val Dice 59.79
+    epoch  90  loss 0.1520  val Dice 59.23
+    epoch  95  loss 0.1574  val Dice 58.95
+    epoch 100  loss 0.1489  val Dice 59.23
+  -> best epoch 30  test Dice mean 65.37  | 7.8 min  5.3 Wh
+TinyNetD-FPN cv5-f2_n10_d1 (10 images)
+    epoch   5  loss 0.8381  val Dice 44.98
+    epoch  10  loss 0.5418  val Dice 45.93
+    epoch  15  loss 0.4637  val Dice 50.43
+    epoch  20  loss 0.3651  val Dice 51.00
+    epoch  25  loss 0.4098  val Dice 52.88
+    epoch  30  loss 0.2900  val Dice 51.31
+    epoch  35  loss 0.2972  val Dice 52.89
+    epoch  40  loss 0.2568  val Dice 54.91
+    epoch  45  loss 0.2183  val Dice 50.25
+    epoch  50  loss 0.1967  val Dice 54.52
+    epoch  55  loss 0.2403  val Dice 56.09
+    epoch  60  loss 0.1950  val Dice 55.84
+    epoch  65  loss 0.1791  val Dice 54.34
+    epoch  70  loss 0.1869  val Dice 54.56
+    epoch  75  loss 0.1751  val Dice 54.29
+    epoch  80  loss 0.1601  val Dice 53.71
+    epoch  85  loss 0.1763  val Dice 54.48
+    epoch  90  loss 0.1868  val Dice 53.82
+    epoch  95  loss 0.1542  val Dice 54.06
+    epoch 100  loss 0.1642  val Dice 54.22
+  -> best epoch 55  test Dice mean 64.05  | 8.1 min  5.3 Wh
+TinyNetD-FPN cv5-f3_n10_d1 (10 images)
+    epoch   5  loss 0.6924  val Dice 52.39
+    epoch  10  loss 0.5601  val Dice 54.56
+    epoch  15  loss 0.3806  val Dice 55.68
+    epoch  20  loss 0.3634  val Dice 54.72
+    epoch  25  loss 0.2740  val Dice 57.80
+    epoch  30  loss 0.2528  val Dice 57.30
+    epoch  35  loss 0.2509  val Dice 55.05
+    epoch  40  loss 0.1884  val Dice 59.36
+    epoch  45  loss 0.1934  val Dice 58.88
+    epoch  50  loss 0.1875  val Dice 58.90
+    epoch  55  loss 0.1811  val Dice 57.17
+    epoch  60  loss 0.1867  val Dice 60.21
+    epoch  65  loss 0.1546  val Dice 61.36
+    epoch  70  loss 0.1548  val Dice 59.33
+    epoch  75  loss 0.1388  val Dice 60.99
+    epoch  80  loss 0.1490  val Dice 60.02
+    epoch  85  loss 0.1189  val Dice 60.50
+    epoch  90  loss 0.1311  val Dice 59.41
+    epoch  95  loss 0.1273  val Dice 60.35
+    epoch 100  loss 0.1370  val Dice 60.11
+  -> best epoch 65  test Dice mean 49.11  | 8.3 min  5.1 Wh
+TinyNetD-FPN cv5-f4_n10_d1 (10 images)
+    epoch   5  loss 0.7479  val Dice 48.01
+    epoch  10  loss 0.3129  val Dice 51.40
+    epoch  15  loss 0.2895  val Dice 31.29
+    epoch  20  loss 0.2115  val Dice 50.07
+    epoch  25  loss 0.1725  val Dice 37.81
+    epoch  30  loss 0.1445  val Dice 44.16
+    epoch  35  loss 0.1354  val Dice 39.12
+    epoch  40  loss 0.1368  val Dice 38.40
+    epoch  45  loss 0.1054  val Dice 37.74
+    epoch  50  loss 0.1056  val Dice 38.74
+    epoch  55  loss 0.1207  val Dice 46.92
+    epoch  60  loss 0.1041  val Dice 33.29
+    epoch  65  loss 0.0984  val Dice 37.01
+    epoch  70  loss 0.0965  val Dice 38.03
+    epoch  75  loss 0.1004  val Dice 36.98
+    epoch  80  loss 0.1001  val Dice 36.50
+    epoch  85  loss 0.1003  val Dice 37.49
+    epoch  90  loss 0.0876  val Dice 36.61
+    epoch  95  loss 0.0828  val Dice 37.48
+    epoch 100  loss 0.0927  val Dice 38.86
+  -> best epoch 10  test Dice mean 55.22  | 8.0 min  5.4 Wh
+TinyNetD-FPN cv5-f0_n20_d1 (20 images)
+    epoch   5  loss 0.8733  val Dice 55.65
+    epoch  10  loss 0.5372  val Dice 69.76
+    epoch  15  loss 0.3948  val Dice 70.03
+    epoch  20  loss 0.4116  val Dice 69.36
+    epoch  25  loss 0.3268  val Dice 64.08
+    epoch  30  loss 0.2605  val Dice 70.15
+    epoch  35  loss 0.2000  val Dice 66.48
+    epoch  40  loss 0.2631  val Dice 44.94
+    epoch  45  loss 0.2097  val Dice 69.42
+    epoch  50  loss 0.1935  val Dice 67.71
+    epoch  55  loss 0.1838  val Dice 68.81
+    epoch  60  loss 0.1897  val Dice 64.47
+    epoch  65  loss 0.2186  val Dice 69.27
+    epoch  70  loss 0.1821  val Dice 68.02
+    epoch  75  loss 0.1634  val Dice 68.95
+    epoch  80  loss 0.1359  val Dice 65.30
+    epoch  85  loss 0.1199  val Dice 67.36
+    epoch  90  loss 0.1614  val Dice 69.03
+    epoch  95  loss 0.1277  val Dice 68.73
+    epoch 100  loss 0.1313  val Dice 68.96
+  -> best epoch 30  test Dice mean 43.16  | 8.2 min  5.1 Wh
+TinyNetD-FPN cv5-f1_n20_d1 (20 images)
+    epoch   5  loss 0.9212  val Dice 45.21
+    epoch  10  loss 0.6287  val Dice 56.46
+    epoch  15  loss 0.5431  val Dice 61.32
+    epoch  20  loss 0.4384  val Dice 60.85
+    epoch  25  loss 0.4456  val Dice 59.98
+    epoch  30  loss 0.4132  val Dice 58.10
+    epoch  35  loss 0.3568  val Dice 59.63
+    epoch  40  loss 0.3481  val Dice 59.58
+    epoch  45  loss 0.3299  val Dice 55.44
+    epoch  50  loss 0.2934  val Dice 60.14
+    epoch  55  loss 0.2722  val Dice 57.74
+    epoch  60  loss 0.2701  val Dice 58.41
+    epoch  65  loss 0.3036  val Dice 52.98
+    epoch  70  loss 0.2500  val Dice 60.29
+    epoch  75  loss 0.2511  val Dice 59.93
+    epoch  80  loss 0.2523  val Dice 59.50
+    epoch  85  loss 0.2059  val Dice 58.88
+    epoch  90  loss 0.2865  val Dice 58.79
+    epoch  95  loss 0.2668  val Dice 59.23
+    epoch 100  loss 0.2312  val Dice 59.33
+  -> best epoch 15  test Dice mean 69.40  | 7.7 min  5.3 Wh
+TinyNetD-FPN cv5-f2_n20_d1 (20 images)
+    epoch   5  loss 0.8803  val Dice 45.93
+    epoch  10  loss 0.6054  val Dice 51.96
+    epoch  15  loss 0.5086  val Dice 50.08
+    epoch  20  loss 0.4753  val Dice 53.96
+    epoch  25  loss 0.5033  val Dice 52.35
+    epoch  30  loss 0.4142  val Dice 52.72
+    epoch  35  loss 0.3471  val Dice 54.80
+    epoch  40  loss 0.3548  val Dice 47.84
+    epoch  45  loss 0.3288  val Dice 49.51
+    epoch  50  loss 0.3118  val Dice 48.62
+    epoch  55  loss 0.3312  val Dice 52.48
+    epoch  60  loss 0.2772  val Dice 50.16
+    epoch  65  loss 0.2591  val Dice 51.11
+    epoch  70  loss 0.2646  val Dice 54.66
+    epoch  75  loss 0.2483  val Dice 52.24
+    epoch  80  loss 0.2399  val Dice 52.86
+    epoch  85  loss 0.2569  val Dice 52.41
+    epoch  90  loss 0.2438  val Dice 51.81
+    epoch  95  loss 0.2494  val Dice 51.72
+    epoch 100  loss 0.2365  val Dice 52.25
+  -> best epoch 35  test Dice mean 56.02  | 8.0 min  5.4 Wh
+TinyNetD-FPN cv5-f3_n20_d1 (20 images)
+    epoch   5  loss 0.8286  val Dice 51.51
+    epoch  10  loss 0.6017  val Dice 56.38
+    epoch  15  loss 0.4673  val Dice 58.36
+    epoch  20  loss 0.4758  val Dice 58.26
+    epoch  25  loss 0.4100  val Dice 60.11
+    epoch  30  loss 0.3542  val Dice 59.87
+    epoch  35  loss 0.3042  val Dice 62.47
+    epoch  40  loss 0.2832  val Dice 62.54
+    epoch  45  loss 0.3358  val Dice 60.02
+    epoch  50  loss 0.2459  val Dice 61.78
+    epoch  55  loss 0.2716  val Dice 64.58
+    epoch  60  loss 0.2493  val Dice 61.34
+    epoch  65  loss 0.2503  val Dice 59.87
+    epoch  70  loss 0.2225  val Dice 62.22
+    epoch  75  loss 0.2229  val Dice 62.07
+    epoch  80  loss 0.2304  val Dice 62.06
+    epoch  85  loss 0.1923  val Dice 62.26
+    epoch  90  loss 0.2069  val Dice 61.84
+    epoch  95  loss 0.1895  val Dice 62.15
+    epoch 100  loss 0.2074  val Dice 62.22
+  -> best epoch 55  test Dice mean 52.51  | 8.1 min  5.3 Wh
+TinyNetD-FPN cv5-f4_n20_d1 (20 images)
+    epoch   5  loss 0.8149  val Dice 52.43
+    epoch  10  loss 0.4898  val Dice 53.47
+    epoch  15  loss 0.3871  val Dice 45.01
+    epoch  20  loss 0.3291  val Dice 46.50
+    epoch  25  loss 0.3273  val Dice 38.51
+    epoch  30  loss 0.2733  val Dice 39.85
+    epoch  35  loss 0.2446  val Dice 44.12
+    epoch  40  loss 0.2110  val Dice 47.65
+    epoch  45  loss 0.1810  val Dice 45.30
+    epoch  50  loss 0.1732  val Dice 40.57
+    epoch  55  loss 0.1514  val Dice 40.48
+    epoch  60  loss 0.1578  val Dice 47.38
+    epoch  65  loss 0.1501  val Dice 44.24
+    epoch  70  loss 0.1439  val Dice 42.66
+    epoch  75  loss 0.1355  val Dice 45.00
+    epoch  80  loss 0.1363  val Dice 42.23
+    epoch  85  loss 0.1415  val Dice 46.78
+    epoch  90  loss 0.1446  val Dice 45.29
+    epoch  95  loss 0.1530  val Dice 47.49
+    epoch 100  loss 0.1426  val Dice 46.94
+  -> best epoch 10  test Dice mean 59.75  | 8.2 min  5.2 Wh
+TinyNetD-FPN cv5-f0_n40_d1 (40 images)
+    epoch   5  loss 0.8913  val Dice 68.81
+    epoch  10  loss 0.5939  val Dice 74.25
+    epoch  15  loss 0.4652  val Dice 72.56
+    epoch  20  loss 0.4667  val Dice 74.95
+    epoch  25  loss 0.4405  val Dice 71.87
+    epoch  30  loss 0.3448  val Dice 71.33
+    epoch  35  loss 0.3461  val Dice 71.56
+    epoch  40  loss 0.3374  val Dice 74.75
+    epoch  45  loss 0.3381  val Dice 73.35
+    epoch  50  loss 0.2653  val Dice 73.72
+    epoch  55  loss 0.2819  val Dice 69.35
+    epoch  60  loss 0.2855  val Dice 73.46
+    epoch  65  loss 0.2299  val Dice 73.46
+    epoch  70  loss 0.2735  val Dice 74.92
+    epoch  75  loss 0.2115  val Dice 74.77
+    epoch  80  loss 0.2070  val Dice 75.35
+    epoch  85  loss 0.2010  val Dice 76.00
+    epoch  90  loss 0.2340  val Dice 75.44
+    epoch  95  loss 0.2012  val Dice 75.35
+    epoch 100  loss 0.1969  val Dice 75.68
+  -> best epoch 85  test Dice mean 53.84  | 7.9 min  5.5 Wh
+TinyNetD-FPN cv5-f1_n40_d1 (40 images)
+    epoch   5  loss 0.9531  val Dice 50.90
+    epoch  10  loss 0.6864  val Dice 58.97
+    epoch  15  loss 0.6070  val Dice 61.69
+    epoch  20  loss 0.5261  val Dice 59.90
+    epoch  25  loss 0.5674  val Dice 63.24
+    epoch  30  loss 0.4266  val Dice 58.11
+    epoch  35  loss 0.4613  val Dice 58.07
+    epoch  40  loss 0.4270  val Dice 53.79
+    epoch  45  loss 0.3663  val Dice 61.25
+    epoch  50  loss 0.3769  val Dice 58.59
+    epoch  55  loss 0.3600  val Dice 64.88
+    epoch  60  loss 0.3460  val Dice 60.19
+    epoch  65  loss 0.3576  val Dice 60.67
+    epoch  70  loss 0.2952  val Dice 62.51
+    epoch  75  loss 0.3224  val Dice 63.05
+    epoch  80  loss 0.3173  val Dice 61.83
+    epoch  85  loss 0.2720  val Dice 61.44
+    epoch  90  loss 0.2834  val Dice 59.70
+    epoch  95  loss 0.3399  val Dice 58.39
+    epoch 100  loss 0.3032  val Dice 60.50
+  -> best epoch 55  test Dice mean 70.06  | 7.9 min  5.2 Wh
+TinyNetD-FPN cv5-f2_n40_d1 (40 images)
+    epoch   5  loss 0.9016  val Dice 43.83
+    epoch  10  loss 0.7082  val Dice 47.06
+    epoch  15  loss 0.5181  val Dice 54.17
+    epoch  20  loss 0.4845  val Dice 56.01
+    epoch  25  loss 0.4973  val Dice 53.72
+    epoch  30  loss 0.4612  val Dice 55.70
+    epoch  35  loss 0.4359  val Dice 53.04
+    epoch  40  loss 0.4251  val Dice 52.23
+    epoch  45  loss 0.3672  val Dice 57.86
+    epoch  50  loss 0.3186  val Dice 53.02
+    epoch  55  loss 0.3554  val Dice 58.00
+    epoch  60  loss 0.3422  val Dice 58.25
+    epoch  65  loss 0.2835  val Dice 54.19
+    epoch  70  loss 0.3446  val Dice 62.37
+    epoch  75  loss 0.3240  val Dice 58.17
+    epoch  80  loss 0.2834  val Dice 59.29
+    epoch  85  loss 0.2905  val Dice 60.95
+    epoch  90  loss 0.2761  val Dice 60.03
+    epoch  95  loss 0.3028  val Dice 60.24
+    epoch 100  loss 0.2742  val Dice 60.43
+  -> best epoch 70  test Dice mean 66.83  | 7.9 min  5.4 Wh
+TinyNetD-FPN cv5-f3_n40_d1 (40 images)
+    epoch   5  loss 0.9051  val Dice 54.29
+    epoch  10  loss 0.6139  val Dice 59.50
+    epoch  15  loss 0.4928  val Dice 60.60
+    epoch  20  loss 0.5535  val Dice 63.14
+    epoch  25  loss 0.4566  val Dice 66.78
+    epoch  30  loss 0.4041  val Dice 66.28
+    epoch  35  loss 0.3631  val Dice 66.66
+    epoch  40  loss 0.3189  val Dice 66.31
+    epoch  45  loss 0.3835  val Dice 65.25
+    epoch  50  loss 0.3511  val Dice 67.48
+    epoch  55  loss 0.3372  val Dice 67.21
+    epoch  60  loss 0.3018  val Dice 67.22
+    epoch  65  loss 0.2859  val Dice 66.53
+    epoch  70  loss 0.2687  val Dice 66.75
+    epoch  75  loss 0.2885  val Dice 66.98
+    epoch  80  loss 0.2756  val Dice 66.85
+    epoch  85  loss 0.2559  val Dice 66.21
+    epoch  90  loss 0.2613  val Dice 66.03
+    epoch  95  loss 0.2323  val Dice 66.55
+    epoch 100  loss 0.2508  val Dice 66.72
+  -> best epoch 50  test Dice mean 52.85  | 7.9 min  5.5 Wh
+TinyNetD-FPN cv5-f4_n40_d1 (40 images)
+    epoch   5  loss 0.8441  val Dice 50.22
+    epoch  10  loss 0.5403  val Dice 54.01
+    epoch  15  loss 0.4471  val Dice 49.08
+    epoch  20  loss 0.4062  val Dice 54.57
+    epoch  25  loss 0.3577  val Dice 54.40
+    epoch  30  loss 0.3082  val Dice 48.67
+    epoch  35  loss 0.3076  val Dice 53.67
+    epoch  40  loss 0.2533  val Dice 51.56
+    epoch  45  loss 0.2543  val Dice 55.61
+    epoch  50  loss 0.2089  val Dice 52.34
+    epoch  55  loss 0.2247  val Dice 56.25
+    epoch  60  loss 0.1814  val Dice 57.14
+    epoch  65  loss 0.1990  val Dice 53.77
+    epoch  70  loss 0.2057  val Dice 51.57
+    epoch  75  loss 0.1710  val Dice 56.27
+    epoch  80  loss 0.2100  val Dice 51.91
+    epoch  85  loss 0.1712  val Dice 55.20
+    epoch  90  loss 0.2324  val Dice 55.33
+    epoch  95  loss 0.1768  val Dice 54.58
+    epoch 100  loss 0.1502  val Dice 54.83
+  -> best epoch 60  test Dice mean 60.24  | 8.0 min  5.5 Wh
+TinyNetD-FPN cv5-f0_nall_d1 (76 images)
+    epoch   5  loss 0.9646  val Dice 67.38
+    epoch  10  loss 0.6901  val Dice 69.64
+    epoch  15  loss 0.5945  val Dice 68.99
+    epoch  20  loss 0.5150  val Dice 68.16
+    epoch  25  loss 0.4627  val Dice 71.20
+    epoch  30  loss 0.5481  val Dice 66.27
+    epoch  35  loss 0.4477  val Dice 73.17
+    epoch  40  loss 0.4765  val Dice 68.72
+    epoch  45  loss 0.4382  val Dice 72.32
+    epoch  50  loss 0.3809  val Dice 73.91
+    epoch  55  loss 0.3865  val Dice 71.58
+    epoch  60  loss 0.4075  val Dice 74.53
+    epoch  65  loss 0.3397  val Dice 74.41
+    epoch  70  loss 0.3135  val Dice 76.50
+    epoch  75  loss 0.3638  val Dice 75.02
+    epoch  80  loss 0.3025  val Dice 73.89
+    epoch  85  loss 0.3296  val Dice 75.93
+    epoch  90  loss 0.2738  val Dice 75.86
+    epoch  95  loss 0.2878  val Dice 77.13
+    epoch 100  loss 0.3318  val Dice 75.68
+  -> best epoch 95  test Dice mean 60.23  | 8.2 min  5.3 Wh
+TinyNetD-FPN cv5-f1_nall_d1 (75 images)
+    epoch   5  loss 0.9870  val Dice 52.31
+    epoch  10  loss 0.7032  val Dice 60.01
+    epoch  15  loss 0.7200  val Dice 64.60
+    epoch  20  loss 0.6618  val Dice 68.61
+    epoch  25  loss 0.5681  val Dice 67.16
+    epoch  30  loss 0.5686  val Dice 69.06
+    epoch  35  loss 0.4893  val Dice 66.86
+    epoch  40  loss 0.5184  val Dice 68.80
+    epoch  45  loss 0.5079  val Dice 65.25
+    epoch  50  loss 0.4735  val Dice 69.18
+    epoch  55  loss 0.4364  val Dice 68.20
+    epoch  60  loss 0.3594  val Dice 68.36
+    epoch  65  loss 0.4225  val Dice 69.22
+    epoch  70  loss 0.3512  val Dice 71.41
+    epoch  75  loss 0.4423  val Dice 70.07
+    epoch  80  loss 0.3781  val Dice 69.11
+    epoch  85  loss 0.3255  val Dice 68.36
+    epoch  90  loss 0.3372  val Dice 67.99
+    epoch  95  loss 0.3924  val Dice 69.00
+    epoch 100  loss 0.3489  val Dice 70.15
+  -> best epoch 70  test Dice mean 76.81  | 7.8 min  5.3 Wh
+TinyNetD-FPN cv5-f2_nall_d1 (76 images)
+    epoch   5  loss 0.9182  val Dice 43.82
+    epoch  10  loss 0.6759  val Dice 49.62
+    epoch  15  loss 0.6076  val Dice 51.49
+    epoch  20  loss 0.6221  val Dice 54.90
+    epoch  25  loss 0.5229  val Dice 49.37
+    epoch  30  loss 0.4949  val Dice 54.78
+    epoch  35  loss 0.4440  val Dice 58.26
+    epoch  40  loss 0.4545  val Dice 56.94
+    epoch  45  loss 0.4165  val Dice 56.52
+    epoch  50  loss 0.4061  val Dice 60.46
+    epoch  55  loss 0.3505  val Dice 58.66
+    epoch  60  loss 0.4019  val Dice 61.28
+    epoch  65  loss 0.3625  val Dice 59.04
+    epoch  70  loss 0.3610  val Dice 60.03
+    epoch  75  loss 0.3854  val Dice 61.52
+    epoch  80  loss 0.3274  val Dice 61.98
+    epoch  85  loss 0.3102  val Dice 62.47
+    epoch  90  loss 0.3485  val Dice 63.49
+    epoch  95  loss 0.3220  val Dice 63.47
+    epoch 100  loss 0.3209  val Dice 61.81
+  -> best epoch 90  test Dice mean 74.56  | 8.0 min  5.5 Wh
+TinyNetD-FPN cv5-f3_nall_d1 (77 images)
+    epoch   5  loss 0.9164  val Dice 55.87
+    epoch  10  loss 0.8089  val Dice 56.33
+    epoch  15  loss 0.6055  val Dice 59.86
+    epoch  20  loss 0.5741  val Dice 59.53
+    epoch  25  loss 0.5004  val Dice 60.36
+    epoch  30  loss 0.4793  val Dice 56.49
+    epoch  35  loss 0.4547  val Dice 65.15
+    epoch  40  loss 0.4247  val Dice 61.45
+    epoch  45  loss 0.4002  val Dice 64.00
+    epoch  50  loss 0.4137  val Dice 64.30
+    epoch  55  loss 0.3509  val Dice 67.28
+    epoch  60  loss 0.3605  val Dice 65.68
+    epoch  65  loss 0.3245  val Dice 66.91
+    epoch  70  loss 0.2857  val Dice 66.07
+    epoch  75  loss 0.3719  val Dice 66.25
+    epoch  80  loss 0.3005  val Dice 66.27
+    epoch  85  loss 0.3347  val Dice 67.08
+    epoch  90  loss 0.3143  val Dice 66.18
+    epoch  95  loss 0.3171  val Dice 66.18
+    epoch 100  loss 0.2981  val Dice 66.24
+  -> best epoch 55  test Dice mean 59.56  | 7.9 min  5.4 Wh
+TinyNetD-FPN cv5-f4_nall_d1 (77 images)
+    epoch   5  loss 0.9202  val Dice 50.99
+    epoch  10  loss 0.6704  val Dice 53.37
+    epoch  15  loss 0.5227  val Dice 53.83
+    epoch  20  loss 0.5071  val Dice 58.19
+    epoch  25  loss 0.4546  val Dice 53.64
+    epoch  30  loss 0.4632  val Dice 48.11
+    epoch  35  loss 0.3745  val Dice 51.45
+    epoch  40  loss 0.3958  val Dice 55.91
+    epoch  45  loss 0.3314  val Dice 56.24
+    epoch  50  loss 0.3559  val Dice 57.61
+    epoch  55  loss 0.2941  val Dice 57.75
+    epoch  60  loss 0.2617  val Dice 55.85
+    epoch  65  loss 0.3540  val Dice 61.84
+    epoch  70  loss 0.3513  val Dice 57.70
+    epoch  75  loss 0.2800  val Dice 56.71
+    epoch  80  loss 0.2853  val Dice 58.58
+    epoch  85  loss 0.2784  val Dice 58.83
+    epoch  90  loss 0.2584  val Dice 58.38
+    epoch  95  loss 0.2636  val Dice 59.56
+    epoch 100  loss 0.2633  val Dice 58.83
+  -> best epoch 65  test Dice mean 62.55  | 7.8 min  5.4 Wh
+TinyNetD-FPN cv5-f0_n5_d2 (5 images)
+    epoch   5  loss 0.7480  val Dice 55.56
+    epoch  10  loss 0.3348  val Dice 55.99
+    epoch  15  loss 0.3193  val Dice 53.76
+    epoch  20  loss 0.2461  val Dice 46.46
+    epoch  25  loss 0.1798  val Dice 48.92
+    epoch  30  loss 0.1563  val Dice 47.67
+    epoch  35  loss 0.1593  val Dice 61.53
+    epoch  40  loss 0.1823  val Dice 61.96
+    epoch  45  loss 0.1220  val Dice 60.34
+    epoch  50  loss 0.1278  val Dice 56.36
+    epoch  55  loss 0.1200  val Dice 54.82
+    epoch  60  loss 0.1037  val Dice 57.11
+    epoch  65  loss 0.0943  val Dice 54.28
+    epoch  70  loss 0.0971  val Dice 57.43
+    epoch  75  loss 0.0863  val Dice 55.76
+    epoch  80  loss 0.0809  val Dice 56.41
+    epoch  85  loss 0.1005  val Dice 57.72
+    epoch  90  loss 0.0853  val Dice 58.68
+    epoch  95  loss 0.1040  val Dice 56.55
+    epoch 100  loss 0.0912  val Dice 55.89
+  -> best epoch 40  test Dice mean 49.98  | 8.2 min  5.2 Wh
+TinyNetD-FPN cv5-f1_n5_d2 (5 images)
+    epoch   5  loss 0.6937  val Dice 50.61
+    epoch  10  loss 0.4455  val Dice 54.13
+    epoch  15  loss 0.3986  val Dice 55.23
+    epoch  20  loss 0.2960  val Dice 54.98
+    epoch  25  loss 0.2536  val Dice 58.85
+    epoch  30  loss 0.2292  val Dice 54.86
+    epoch  35  loss 0.2249  val Dice 54.40
+    epoch  40  loss 0.1650  val Dice 52.03
+    epoch  45  loss 0.1705  val Dice 57.54
+    epoch  50  loss 0.1514  val Dice 56.23
+    epoch  55  loss 0.1347  val Dice 56.38
+    epoch  60  loss 0.1639  val Dice 55.18
+    epoch  65  loss 0.1273  val Dice 56.60
+    epoch  70  loss 0.1048  val Dice 55.67
+    epoch  75  loss 0.1095  val Dice 56.96
+    epoch  80  loss 0.1324  val Dice 54.68
+    epoch  85  loss 0.1124  val Dice 57.14
+    epoch  90  loss 0.0941  val Dice 57.13
+    epoch  95  loss 0.1066  val Dice 56.77
+    epoch 100  loss 0.1214  val Dice 56.90
+  -> best epoch 25  test Dice mean 59.77  | 7.9 min  5.1 Wh
+TinyNetD-FPN cv5-f2_n5_d2 (5 images)
+    epoch   5  loss 0.4980  val Dice 35.81
+    epoch  10  loss 0.3714  val Dice 35.75
+    epoch  15  loss 0.3044  val Dice 37.84
+    epoch  20  loss 0.2272  val Dice 40.48
+    epoch  25  loss 0.1827  val Dice 37.58
+    epoch  30  loss 0.1671  val Dice 40.34
+    epoch  35  loss 0.1733  val Dice 44.31
+    epoch  40  loss 0.1572  val Dice 39.73
+    epoch  45  loss 0.1266  val Dice 40.99
+    epoch  50  loss 0.1438  val Dice 45.62
+    epoch  55  loss 0.1171  val Dice 43.02
+    epoch  60  loss 0.1106  val Dice 42.73
+    epoch  65  loss 0.1350  val Dice 41.30
+    epoch  70  loss 0.1260  val Dice 40.90
+    epoch  75  loss 0.1130  val Dice 41.27
+    epoch  80  loss 0.1097  val Dice 39.53
+    epoch  85  loss 0.1034  val Dice 40.17
+    epoch  90  loss 0.1117  val Dice 40.23
+    epoch  95  loss 0.1069  val Dice 38.94
+    epoch 100  loss 0.1047  val Dice 40.09
+  -> best epoch 50  test Dice mean 58.76  | 8.0 min  5.4 Wh
+TinyNetD-FPN cv5-f3_n5_d2 (5 images)
+    epoch   5  loss 0.6751  val Dice 47.80
+    epoch  10  loss 0.3857  val Dice 54.79
+    epoch  15  loss 0.3382  val Dice 52.60
+    epoch  20  loss 0.2645  val Dice 59.00
+    epoch  25  loss 0.2176  val Dice 56.97
+    epoch  30  loss 0.1955  val Dice 54.14
+    epoch  35  loss 0.2222  val Dice 58.63
+    epoch  40  loss 0.1724  val Dice 56.90
+    epoch  45  loss 0.1511  val Dice 56.79
+    epoch  50  loss 0.1462  val Dice 56.36
+    epoch  55  loss 0.1222  val Dice 56.06
+    epoch  60  loss 0.1152  val Dice 55.21
+    epoch  65  loss 0.1127  val Dice 55.96
+    epoch  70  loss 0.1202  val Dice 52.83
+    epoch  75  loss 0.1186  val Dice 54.47
+    epoch  80  loss 0.1230  val Dice 53.12
+    epoch  85  loss 0.1132  val Dice 53.84
+    epoch  90  loss 0.1114  val Dice 55.81
+    epoch  95  loss 0.1024  val Dice 55.49
+    epoch 100  loss 0.1096  val Dice 54.98
+  -> best epoch 20  test Dice mean 46.19  | 8.0 min  5.5 Wh
+TinyNetD-FPN cv5-f4_n5_d2 (5 images)
+    epoch   5  loss 0.6632  val Dice 45.72
+    epoch  10  loss 0.3980  val Dice 45.99
+    epoch  15  loss 0.2686  val Dice 44.67
+    epoch  20  loss 0.2113  val Dice 45.98
+    epoch  25  loss 0.2188  val Dice 46.76
+    epoch  30  loss 0.1508  val Dice 45.24
+    epoch  35  loss 0.1403  val Dice 48.34
+    epoch  40  loss 0.1426  val Dice 47.83
+    epoch  45  loss 0.1226  val Dice 47.03
+    epoch  50  loss 0.1033  val Dice 49.21
+    epoch  55  loss 0.1076  val Dice 50.69
+    epoch  60  loss 0.1161  val Dice 52.74
+    epoch  65  loss 0.0811  val Dice 50.60
+    epoch  70  loss 0.0813  val Dice 48.83
+    epoch  75  loss 0.0907  val Dice 52.64
+    epoch  80  loss 0.0770  val Dice 50.05
+    epoch  85  loss 0.0804  val Dice 52.72
+    epoch  90  loss 0.0803  val Dice 53.14
+    epoch  95  loss 0.0720  val Dice 51.70
+    epoch 100  loss 0.0814  val Dice 53.59
+  -> best epoch 100  test Dice mean 46.08  | 7.8 min  5.5 Wh
+TinyNetD-FPN cv5-f0_n10_d2 (10 images)
+    epoch   5  loss 0.8630  val Dice 55.00
+    epoch  10  loss 0.4165  val Dice 56.00
+    epoch  15  loss 0.4348  val Dice 48.22
+    epoch  20  loss 0.3192  val Dice 49.59
+    epoch  25  loss 0.2493  val Dice 39.65
+    epoch  30  loss 0.2136  val Dice 51.74
+    epoch  35  loss 0.2105  val Dice 58.71
+    epoch  40  loss 0.2201  val Dice 47.97
+    epoch  45  loss 0.2356  val Dice 45.87
+    epoch  50  loss 0.1802  val Dice 52.43
+    epoch  55  loss 0.1609  val Dice 54.60
+    epoch  60  loss 0.1430  val Dice 57.63
+    epoch  65  loss 0.1400  val Dice 55.38
+    epoch  70  loss 0.1560  val Dice 51.52
+    epoch  75  loss 0.1556  val Dice 55.63
+    epoch  80  loss 0.1238  val Dice 53.68
+    epoch  85  loss 0.1283  val Dice 56.19
+    epoch  90  loss 0.1152  val Dice 55.89
+    epoch  95  loss 0.1181  val Dice 56.33
+    epoch 100  loss 0.1281  val Dice 55.27
+  -> best epoch 35  test Dice mean 47.61  | 7.5 min  5.7 Wh
+TinyNetD-FPN cv5-f1_n10_d2 (10 images)
+    epoch   5  loss 0.8762  val Dice 57.14
+    epoch  10  loss 0.6044  val Dice 54.34
+    epoch  15  loss 0.5080  val Dice 48.99
+    epoch  20  loss 0.4485  val Dice 51.30
+    epoch  25  loss 0.4083  val Dice 57.03
+    epoch  30  loss 0.3083  val Dice 42.22
+    epoch  35  loss 0.2953  val Dice 53.23
+    epoch  40  loss 0.2900  val Dice 54.04
+    epoch  45  loss 0.2434  val Dice 58.70
+    epoch  50  loss 0.2548  val Dice 57.09
+    epoch  55  loss 0.2288  val Dice 54.70
+    epoch  60  loss 0.2391  val Dice 54.33
+    epoch  65  loss 0.1963  val Dice 59.80
+    epoch  70  loss 0.1847  val Dice 58.99
+    epoch  75  loss 0.1939  val Dice 57.98
+    epoch  80  loss 0.1779  val Dice 55.72
+    epoch  85  loss 0.1757  val Dice 56.51
+    epoch  90  loss 0.1436  val Dice 56.82
+    epoch  95  loss 0.1542  val Dice 57.09
+    epoch 100  loss 0.1931  val Dice 55.84
+  -> best epoch 65  test Dice mean 64.07  | 7.2 min  5.4 Wh
+TinyNetD-FPN cv5-f2_n10_d2 (10 images)
+    epoch   5  loss 0.6708  val Dice 45.66
+    epoch  10  loss 0.4443  val Dice 50.53
+    epoch  15  loss 0.3212  val Dice 55.30
+    epoch  20  loss 0.3174  val Dice 54.52
+    epoch  25  loss 0.2948  val Dice 53.69
+    epoch  30  loss 0.2274  val Dice 52.84
+    epoch  35  loss 0.2327  val Dice 57.23
+    epoch  40  loss 0.2369  val Dice 53.87
+    epoch  45  loss 0.2069  val Dice 52.33
+    epoch  50  loss 0.2094  val Dice 51.80
+    epoch  55  loss 0.1470  val Dice 56.87
+    epoch  60  loss 0.1608  val Dice 54.10
+    epoch  65  loss 0.1586  val Dice 54.22
+    epoch  70  loss 0.1807  val Dice 53.71
+    epoch  75  loss 0.1597  val Dice 54.61
+    epoch  80  loss 0.1370  val Dice 54.86
+    epoch  85  loss 0.1483  val Dice 53.73
+    epoch  90  loss 0.1659  val Dice 55.31
+    epoch  95  loss 0.1261  val Dice 53.37
+    epoch 100  loss 0.1315  val Dice 53.87
+  -> best epoch 35  test Dice mean 66.74  | 7.5 min  5.7 Wh
+TinyNetD-FPN cv5-f3_n10_d2 (10 images)
+    epoch   5  loss 0.8275  val Dice 47.66
+    epoch  10  loss 0.4800  val Dice 56.02
+    epoch  15  loss 0.4476  val Dice 55.58
+    epoch  20  loss 0.3123  val Dice 59.78
+    epoch  25  loss 0.3461  val Dice 56.68
+    epoch  30  loss 0.3003  val Dice 55.69
+    epoch  35  loss 0.2917  val Dice 58.66
+    epoch  40  loss 0.2322  val Dice 57.91
+    epoch  45  loss 0.2127  val Dice 58.27
+    epoch  50  loss 0.2043  val Dice 55.71
+    epoch  55  loss 0.2062  val Dice 58.68
+    epoch  60  loss 0.1728  val Dice 59.80
+    epoch  65  loss 0.1520  val Dice 55.74
+    epoch  70  loss 0.1699  val Dice 56.66
+    epoch  75  loss 0.1646  val Dice 59.11
+    epoch  80  loss 0.1538  val Dice 57.19
+    epoch  85  loss 0.1367  val Dice 54.88
+    epoch  90  loss 0.1443  val Dice 56.17
+    epoch  95  loss 0.1447  val Dice 55.99
+    epoch 100  loss 0.1428  val Dice 56.15
+  -> best epoch 60  test Dice mean 50.61  | 8.1 min  5.3 Wh
+TinyNetD-FPN cv5-f4_n10_d2 (10 images)
+    epoch   5  loss 0.7217  val Dice 48.85
+    epoch  10  loss 0.4448  val Dice 44.22
+    epoch  15  loss 0.3797  val Dice 47.13
+    epoch  20  loss 0.3004  val Dice 48.97
+    epoch  25  loss 0.2642  val Dice 52.86
+    epoch  30  loss 0.2034  val Dice 49.56
+    epoch  35  loss 0.1973  val Dice 49.47
+    epoch  40  loss 0.1662  val Dice 51.88
+    epoch  45  loss 0.1430  val Dice 54.17
+    epoch  50  loss 0.1738  val Dice 49.33
+    epoch  55  loss 0.1396  val Dice 54.95
+    epoch  60  loss 0.1277  val Dice 53.00
+    epoch  65  loss 0.1227  val Dice 53.07
+    epoch  70  loss 0.1155  val Dice 54.78
+    epoch  75  loss 0.1161  val Dice 54.69
+    epoch  80  loss 0.1348  val Dice 54.04
+    epoch  85  loss 0.1078  val Dice 52.62
+    epoch  90  loss 0.1043  val Dice 53.37
+    epoch  95  loss 0.1012  val Dice 54.77
+    epoch 100  loss 0.1067  val Dice 53.89
+  -> best epoch 55  test Dice mean 62.68  | 7.9 min  5.4 Wh
+TinyNetD-FPN cv5-f0_n20_d2 (20 images)
+    epoch   5  loss 0.8556  val Dice 65.60
+    epoch  10  loss 0.4994  val Dice 56.12
+    epoch  15  loss 0.4282  val Dice 67.53
+    epoch  20  loss 0.3936  val Dice 62.90
+    epoch  25  loss 0.3458  val Dice 64.64
+    epoch  30  loss 0.2848  val Dice 68.72
+    epoch  35  loss 0.2547  val Dice 63.95
+    epoch  40  loss 0.2687  val Dice 68.94
+    epoch  45  loss 0.2395  val Dice 61.13
+    epoch  50  loss 0.2237  val Dice 70.79
+    epoch  55  loss 0.1825  val Dice 64.00
+    epoch  60  loss 0.1877  val Dice 68.80
+    epoch  65  loss 0.1703  val Dice 69.61
+    epoch  70  loss 0.2010  val Dice 69.69
+    epoch  75  loss 0.2270  val Dice 69.09
+    epoch  80  loss 0.1692  val Dice 66.48
+    epoch  85  loss 0.1823  val Dice 68.20
+    epoch  90  loss 0.1476  val Dice 68.52
+    epoch  95  loss 0.1602  val Dice 67.53
+    epoch 100  loss 0.1530  val Dice 68.37
+  -> best epoch 50  test Dice mean 57.38  | 8.1 min  5.4 Wh
+TinyNetD-FPN cv5-f1_n20_d2 (20 images)
+    epoch   5  loss 0.9416  val Dice 55.32
+    epoch  10  loss 0.6874  val Dice 61.86
+    epoch  15  loss 0.6575  val Dice 57.58
+    epoch  20  loss 0.5087  val Dice 54.73
+    epoch  25  loss 0.5146  val Dice 57.26
+    epoch  30  loss 0.4664  val Dice 52.75
+    epoch  35  loss 0.4130  val Dice 55.81
+    epoch  40  loss 0.3771  val Dice 61.88
+    epoch  45  loss 0.4104  val Dice 60.89
+    epoch  50  loss 0.3472  val Dice 54.22
+    epoch  55  loss 0.3399  val Dice 59.71
+    epoch  60  loss 0.3204  val Dice 60.35
+    epoch  65  loss 0.3194  val Dice 58.17
+    epoch  70  loss 0.2884  val Dice 52.06
+    epoch  75  loss 0.2830  val Dice 52.59
+    epoch  80  loss 0.2487  val Dice 55.27
+    epoch  85  loss 0.2786  val Dice 50.28
+    epoch  90  loss 0.2444  val Dice 52.49
+    epoch  95  loss 0.2802  val Dice 54.44
+    epoch 100  loss 0.2582  val Dice 54.80
+  -> best epoch 40  test Dice mean 61.76  | 7.7 min  5.4 Wh
+TinyNetD-FPN cv5-f2_n20_d2 (20 images)
+    epoch   5  loss 0.8004  val Dice 43.22
+    epoch  10  loss 0.5802  val Dice 49.20
+    epoch  15  loss 0.4529  val Dice 42.69
+    epoch  20  loss 0.3998  val Dice 43.44
+    epoch  25  loss 0.4053  val Dice 43.42
+    epoch  30  loss 0.3659  val Dice 43.36
+    epoch  35  loss 0.3357  val Dice 51.40
+    epoch  40  loss 0.3169  val Dice 44.30
+    epoch  45  loss 0.3076  val Dice 49.35
+    epoch  50  loss 0.2804  val Dice 45.32
+    epoch  55  loss 0.2100  val Dice 52.66
+    epoch  60  loss 0.2321  val Dice 53.03
+    epoch  65  loss 0.2203  val Dice 52.25
+    epoch  70  loss 0.2378  val Dice 51.78
+    epoch  75  loss 0.2261  val Dice 49.26
+    epoch  80  loss 0.1983  val Dice 53.30
+    epoch  85  loss 0.2012  val Dice 54.04
+    epoch  90  loss 0.2363  val Dice 52.71
+    epoch  95  loss 0.2069  val Dice 54.47
+    epoch 100  loss 0.1805  val Dice 52.27
+  -> best epoch 95  test Dice mean 67.97  | 7.7 min  5.6 Wh
+TinyNetD-FPN cv5-f3_n20_d2 (20 images)
+    epoch   5  loss 0.9052  val Dice 50.99
+    epoch  10  loss 0.5562  val Dice 52.05
+    epoch  15  loss 0.4712  val Dice 55.23
+    epoch  20  loss 0.4266  val Dice 58.37
+    epoch  25  loss 0.4170  val Dice 53.48
+    epoch  30  loss 0.3099  val Dice 61.94
+    epoch  35  loss 0.3270  val Dice 59.13
+    epoch  40  loss 0.2997  val Dice 60.04
+    epoch  45  loss 0.2804  val Dice 61.23
+    epoch  50  loss 0.2331  val Dice 62.12
+    epoch  55  loss 0.2190  val Dice 63.67
+    epoch  60  loss 0.2024  val Dice 63.42
+    epoch  65  loss 0.1842  val Dice 59.06
+    epoch  70  loss 0.1987  val Dice 61.40
+    epoch  75  loss 0.2141  val Dice 61.08
+    epoch  80  loss 0.1682  val Dice 62.22
+    epoch  85  loss 0.1745  val Dice 61.34
+    epoch  90  loss 0.1865  val Dice 61.74
+    epoch  95  loss 0.1812  val Dice 60.88
+    epoch 100  loss 0.1733  val Dice 61.50
+  -> best epoch 55  test Dice mean 47.82  | 8.2 min  5.3 Wh
+TinyNetD-FPN cv5-f4_n20_d2 (20 images)
+    epoch   5  loss 0.7902  val Dice 50.06
+    epoch  10  loss 0.4624  val Dice 53.32
+    epoch  15  loss 0.3981  val Dice 49.72
+    epoch  20  loss 0.2756  val Dice 42.03
+    epoch  25  loss 0.3000  val Dice 43.90
+    epoch  30  loss 0.2499  val Dice 45.28
+    epoch  35  loss 0.2480  val Dice 51.17
+    epoch  40  loss 0.2054  val Dice 46.25
+    epoch  45  loss 0.1608  val Dice 50.81
+    epoch  50  loss 0.2265  val Dice 41.64
+    epoch  55  loss 0.1576  val Dice 43.33
+    epoch  60  loss 0.1436  val Dice 46.86
+    epoch  65  loss 0.1481  val Dice 49.52
+    epoch  70  loss 0.1733  val Dice 47.83
+    epoch  75  loss 0.1490  val Dice 47.56
+    epoch  80  loss 0.1396  val Dice 49.19
+    epoch  85  loss 0.1305  val Dice 51.51
+    epoch  90  loss 0.1564  val Dice 50.37
+    epoch  95  loss 0.1463  val Dice 51.64
+    epoch 100  loss 0.1244  val Dice 50.47
+  -> best epoch 10  test Dice mean 55.81  | 7.9 min  5.4 Wh
+TinyNetD-FPN cv5-f0_n40_d2 (40 images)
+    epoch   5  loss 0.8902  val Dice 66.31
+    epoch  10  loss 0.5298  val Dice 61.85
+    epoch  15  loss 0.5316  val Dice 68.98
+    epoch  20  loss 0.4540  val Dice 70.90
+    epoch  25  loss 0.4589  val Dice 70.31
+    epoch  30  loss 0.3682  val Dice 73.35
+    epoch  35  loss 0.3585  val Dice 72.51
+    epoch  40  loss 0.3454  val Dice 70.92
+    epoch  45  loss 0.3109  val Dice 70.96
+    epoch  50  loss 0.3443  val Dice 71.56
+    epoch  55  loss 0.2941  val Dice 70.11
+    epoch  60  loss 0.2816  val Dice 70.81
+    epoch  65  loss 0.2376  val Dice 70.83
+    epoch  70  loss 0.2522  val Dice 73.38
+    epoch  75  loss 0.2979  val Dice 73.19
+    epoch  80  loss 0.2531  val Dice 73.11
+    epoch  85  loss 0.2683  val Dice 72.40
+    epoch  90  loss 0.2733  val Dice 71.47
+    epoch  95  loss 0.2419  val Dice 70.90
+    epoch 100  loss 0.2258  val Dice 71.83
+  -> best epoch 70  test Dice mean 57.92  | 7.9 min  5.4 Wh
+TinyNetD-FPN cv5-f1_n40_d2 (40 images)
+    epoch   5  loss 0.9594  val Dice 58.80
+    epoch  10  loss 0.7224  val Dice 60.59
+    epoch  15  loss 0.7178  val Dice 61.74
+    epoch  20  loss 0.5502  val Dice 58.82
+    epoch  25  loss 0.5588  val Dice 54.29
+    epoch  30  loss 0.5502  val Dice 52.62
+    epoch  35  loss 0.4828  val Dice 58.27
+    epoch  40  loss 0.4531  val Dice 50.61
+    epoch  45  loss 0.4608  val Dice 53.55
+    epoch  50  loss 0.4256  val Dice 55.89
+    epoch  55  loss 0.4192  val Dice 53.95
+    epoch  60  loss 0.3837  val Dice 53.85
+    epoch  65  loss 0.3847  val Dice 57.43
+    epoch  70  loss 0.3430  val Dice 55.69
+    epoch  75  loss 0.3251  val Dice 57.21
+    epoch  80  loss 0.3194  val Dice 56.02
+    epoch  85  loss 0.3720  val Dice 53.17
+    epoch  90  loss 0.3103  val Dice 54.55
+    epoch  95  loss 0.3357  val Dice 53.80
+    epoch 100  loss 0.3365  val Dice 55.60
+  -> best epoch 15  test Dice mean 68.85  | 7.7 min  5.3 Wh
+TinyNetD-FPN cv5-f2_n40_d2 (40 images)
+    epoch   5  loss 0.8803  val Dice 44.10
+    epoch  10  loss 0.6387  val Dice 47.31
+    epoch  15  loss 0.5332  val Dice 46.24
+    epoch  20  loss 0.4424  val Dice 49.55
+    epoch  25  loss 0.4002  val Dice 50.48
+    epoch  30  loss 0.3626  val Dice 54.17
+    epoch  35  loss 0.4619  val Dice 56.65
+    epoch  40  loss 0.3521  val Dice 51.58
+    epoch  45  loss 0.3544  val Dice 55.40
+    epoch  50  loss 0.3674  val Dice 53.61
+    epoch  55  loss 0.2878  val Dice 52.98
+    epoch  60  loss 0.2913  val Dice 57.20
+    epoch  65  loss 0.2858  val Dice 56.29
+    epoch  70  loss 0.2381  val Dice 56.13
+    epoch  75  loss 0.2947  val Dice 56.01
+    epoch  80  loss 0.2488  val Dice 58.00
+    epoch  85  loss 0.2551  val Dice 58.00
+    epoch  90  loss 0.2495  val Dice 56.65
+    epoch  95  loss 0.2610  val Dice 57.45
+    epoch 100  loss 0.2427  val Dice 56.91
+  -> best epoch 85  test Dice mean 67.86  | 8.1 min  5.5 Wh
+TinyNetD-FPN cv5-f3_n40_d2 (40 images)
+    epoch   5  loss 0.9345  val Dice 52.48
+    epoch  10  loss 0.6806  val Dice 59.23
+    epoch  15  loss 0.6183  val Dice 57.41
+    epoch  20  loss 0.5165  val Dice 62.51
+    epoch  25  loss 0.5567  val Dice 61.71
+    epoch  30  loss 0.3627  val Dice 61.42
+    epoch  35  loss 0.3804  val Dice 60.40
+    epoch  40  loss 0.3399  val Dice 64.78
+    epoch  45  loss 0.3499  val Dice 61.67
+    epoch  50  loss 0.3269  val Dice 60.77
+    epoch  55  loss 0.3089  val Dice 60.70
+    epoch  60  loss 0.2874  val Dice 64.28
+    epoch  65  loss 0.2757  val Dice 62.11
+    epoch  70  loss 0.2562  val Dice 63.17
+    epoch  75  loss 0.3102  val Dice 60.55
+    epoch  80  loss 0.2361  val Dice 62.66
+    epoch  85  loss 0.2152  val Dice 59.46
+    epoch  90  loss 0.2563  val Dice 60.43
+    epoch  95  loss 0.2386  val Dice 59.93
+    epoch 100  loss 0.2253  val Dice 59.53
+  -> best epoch 40  test Dice mean 51.68  | 7.8 min  5.6 Wh
+TinyNetD-FPN cv5-f4_n40_d2 (40 images)
+    epoch   5  loss 0.9175  val Dice 46.06
+    epoch  10  loss 0.6155  val Dice 51.01
+    epoch  15  loss 0.6245  val Dice 48.54
+    epoch  20  loss 0.4400  val Dice 45.51
+    epoch  25  loss 0.4609  val Dice 51.23
+    epoch  30  loss 0.4075  val Dice 53.47
+    epoch  35  loss 0.3626  val Dice 46.51
+    epoch  40  loss 0.3550  val Dice 50.03
+    epoch  45  loss 0.3155  val Dice 49.57
+    epoch  50  loss 0.3167  val Dice 48.59
+    epoch  55  loss 0.2439  val Dice 51.37
+    epoch  60  loss 0.3171  val Dice 50.68
+    epoch  65  loss 0.3164  val Dice 51.84
+    epoch  70  loss 0.3419  val Dice 53.07
+    epoch  75  loss 0.2439  val Dice 51.24
+    epoch  80  loss 0.2266  val Dice 49.94
+    epoch  85  loss 0.2406  val Dice 51.71
+    epoch  90  loss 0.2026  val Dice 51.74
+    epoch  95  loss 0.2779  val Dice 52.92
+    epoch 100  loss 0.2243  val Dice 52.14
+  -> best epoch 30  test Dice mean 63.31  | 8.1 min  5.3 Wh
+TinyNetD-FPN cv5-f0_nall_d2 (76 images)
+    epoch   5  loss 0.9730  val Dice 66.70
+    epoch  10  loss 0.7144  val Dice 71.43
+    epoch  15  loss 0.6444  val Dice 72.32
+    epoch  20  loss 0.5840  val Dice 71.87
+    epoch  25  loss 0.4862  val Dice 73.26
+    epoch  30  loss 0.5404  val Dice 72.49
+    epoch  35  loss 0.5246  val Dice 73.65
+    epoch  40  loss 0.5018  val Dice 73.19
+    epoch  45  loss 0.4442  val Dice 74.08
+    epoch  50  loss 0.3663  val Dice 75.20
+    epoch  55  loss 0.4150  val Dice 74.86
+    epoch  60  loss 0.3793  val Dice 76.14
+    epoch  65  loss 0.3602  val Dice 75.91
+    epoch  70  loss 0.3522  val Dice 75.25
+    epoch  75  loss 0.3211  val Dice 76.29
+    epoch  80  loss 0.3192  val Dice 76.68
+    epoch  85  loss 0.3596  val Dice 76.66
+    epoch  90  loss 0.3277  val Dice 76.14
+    epoch  95  loss 0.3197  val Dice 76.03
+    epoch 100  loss 0.2799  val Dice 76.30
+  -> best epoch 80  test Dice mean 58.23  | 7.9 min  5.5 Wh
+TinyNetD-FPN cv5-f1_nall_d2 (75 images)
+    epoch   5  loss 0.9932  val Dice 52.29
+    epoch  10  loss 0.7730  val Dice 64.35
+    epoch  15  loss 0.7401  val Dice 61.01
+    epoch  20  loss 0.6333  val Dice 57.61
+    epoch  25  loss 0.6476  val Dice 57.77
+    epoch  30  loss 0.5377  val Dice 69.27
+    epoch  35  loss 0.4910  val Dice 61.40
+    epoch  40  loss 0.5268  val Dice 69.01
+    epoch  45  loss 0.4791  val Dice 68.57
+    epoch  50  loss 0.4904  val Dice 67.85
+    epoch  55  loss 0.4175  val Dice 69.72
+    epoch  60  loss 0.3931  val Dice 64.89
+    epoch  65  loss 0.3899  val Dice 65.36
+    epoch  70  loss 0.3961  val Dice 68.44
+    epoch  75  loss 0.4220  val Dice 67.69
+    epoch  80  loss 0.3686  val Dice 67.52
+    epoch  85  loss 0.4039  val Dice 69.53
+    epoch  90  loss 0.3650  val Dice 68.25
+    epoch  95  loss 0.3739  val Dice 69.23
+    epoch 100  loss 0.3487  val Dice 68.88
+  -> best epoch 55  test Dice mean 76.85  | 7.5 min  5.3 Wh
+TinyNetD-FPN cv5-f2_nall_d2 (76 images)
+    epoch   5  loss 0.9734  val Dice 44.76
+    epoch  10  loss 0.7609  val Dice 50.05
+    epoch  15  loss 0.6959  val Dice 50.68
+    epoch  20  loss 0.6016  val Dice 51.32
+    epoch  25  loss 0.5325  val Dice 55.81
+    epoch  30  loss 0.5635  val Dice 52.89
+    epoch  35  loss 0.5351  val Dice 59.96
+    epoch  40  loss 0.5009  val Dice 51.99
+    epoch  45  loss 0.4505  val Dice 56.08
+    epoch  50  loss 0.3924  val Dice 60.37
+    epoch  55  loss 0.4354  val Dice 54.36
+    epoch  60  loss 0.3857  val Dice 58.33
+    epoch  65  loss 0.3621  val Dice 62.88
+    epoch  70  loss 0.3783  val Dice 59.94
+    epoch  75  loss 0.3859  val Dice 61.17
+    epoch  80  loss 0.3515  val Dice 62.12
+    epoch  85  loss 0.3474  val Dice 61.68
+    epoch  90  loss 0.3419  val Dice 61.47
+    epoch  95  loss 0.3191  val Dice 60.82
+    epoch 100  loss 0.3358  val Dice 61.13
+  -> best epoch 65  test Dice mean 74.49  | 8.1 min  5.4 Wh
+TinyNetD-FPN cv5-f3_nall_d2 (77 images)
+    epoch   5  loss 0.9178  val Dice 53.20
+    epoch  10  loss 0.7454  val Dice 59.44
+    epoch  15  loss 0.6522  val Dice 58.18
+    epoch  20  loss 0.5876  val Dice 60.09
+    epoch  25  loss 0.5521  val Dice 60.82
+    epoch  30  loss 0.5173  val Dice 61.12
+    epoch  35  loss 0.5731  val Dice 62.71
+    epoch  40  loss 0.5252  val Dice 62.03
+    epoch  45  loss 0.4192  val Dice 62.48
+    epoch  50  loss 0.4449  val Dice 62.18
+    epoch  55  loss 0.3671  val Dice 68.04
+    epoch  60  loss 0.3536  val Dice 65.48
+    epoch  65  loss 0.3620  val Dice 67.01
+    epoch  70  loss 0.3285  val Dice 67.61
+    epoch  75  loss 0.3056  val Dice 67.61
+    epoch  80  loss 0.3719  val Dice 68.81
+    epoch  85  loss 0.3552  val Dice 68.73
+    epoch  90  loss 0.3233  val Dice 68.64
+    epoch  95  loss 0.3153  val Dice 69.14
+    epoch 100  loss 0.2706  val Dice 68.61
+  -> best epoch 95  test Dice mean 56.92  | 8.3 min  5.2 Wh
+TinyNetD-FPN cv5-f4_nall_d2 (77 images)
+    epoch   5  loss 0.9445  val Dice 57.12
+    epoch  10  loss 0.6433  val Dice 54.92
+    epoch  15  loss 0.5401  val Dice 49.08
+    epoch  20  loss 0.5427  val Dice 51.44
+    epoch  25  loss 0.4780  val Dice 58.21
+    epoch  30  loss 0.4188  val Dice 59.08
+    epoch  35  loss 0.4207  val Dice 60.64
+    epoch  40  loss 0.4188  val Dice 53.68
+    epoch  45  loss 0.3882  val Dice 58.44
+    epoch  50  loss 0.3704  val Dice 57.90
+    epoch  55  loss 0.3093  val Dice 60.18
+    epoch  60  loss 0.3778  val Dice 58.74
+    epoch  65  loss 0.3073  val Dice 59.43
+    epoch  70  loss 0.3453  val Dice 62.94
+    epoch  75  loss 0.2899  val Dice 57.75
+    epoch  80  loss 0.2671  val Dice 60.14
+    epoch  85  loss 0.2898  val Dice 58.14
+    epoch  90  loss 0.2467  val Dice 58.68
+    epoch  95  loss 0.2959  val Dice 60.06
+    epoch 100  loss 0.2703  val Dice 60.35
+  -> best epoch 70  test Dice mean 59.19  | 8.1 min  5.4 Wh
+=== [2026-11-14 14:16:10] 2. FPN-R50: 5, 10, 20 and all training images, the same subsets
+FPN-R50 cv5-f0_n5_d0 (5 images)
+    epoch   5  loss 0.4103  val Dice 52.54
+    epoch  10  loss 0.4371  val Dice 50.12
+    epoch  15  loss 0.2783  val Dice 65.55
+    epoch  20  loss 0.2591  val Dice 60.25
+    epoch  25  loss 0.1770  val Dice 60.15
+    epoch  30  loss 0.2018  val Dice 59.47
+    epoch  35  loss 0.1825  val Dice 56.14
+    epoch  40  loss 0.1532  val Dice 51.07
+    epoch  45  loss 0.1590  val Dice 53.85
+    epoch  50  loss 0.1353  val Dice 50.20
+    epoch  55  loss 0.1192  val Dice 51.65
+    epoch  60  loss 0.1262  val Dice 46.14
+    epoch  65  loss 0.0898  val Dice 56.43
+    epoch  70  loss 0.0886  val Dice 55.57
+    epoch  75  loss 0.0838  val Dice 53.99
+    epoch  80  loss 0.0780  val Dice 48.74
+    epoch  85  loss 0.0736  val Dice 49.80
+    epoch  90  loss 0.0669  val Dice 50.70
+    epoch  95  loss 0.0702  val Dice 50.71
+    epoch 100  loss 0.0680  val Dice 49.37
+  -> best epoch 15  test Dice mean 54.80  | 12.3 min  16.2 Wh
+FPN-R50 cv5-f1_n5_d0 (5 images)
+    epoch   5  loss 0.5323  val Dice 53.27
+    epoch  10  loss 0.4748  val Dice 42.17
+    epoch  15  loss 0.3449  val Dice 60.11
+    epoch  20  loss 0.3390  val Dice 55.15
+    epoch  25  loss 0.3597  val Dice 40.43
+    epoch  30  loss 0.3648  val Dice 56.36
+    epoch  35  loss 0.2116  val Dice 59.94
+    epoch  40  loss 0.1866  val Dice 61.69
+    epoch  45  loss 0.2422  val Dice 57.89
+    epoch  50  loss 0.1764  val Dice 56.43
+    epoch  55  loss 0.1583  val Dice 53.04
+    epoch  60  loss 0.1297  val Dice 55.65
+    epoch  65  loss 0.1117  val Dice 58.42
+    epoch  70  loss 0.0926  val Dice 56.82
+    epoch  75  loss 0.0925  val Dice 54.79
+    epoch  80  loss 0.1055  val Dice 56.69
+    epoch  85  loss 0.1008  val Dice 51.58
+    epoch  90  loss 0.0849  val Dice 51.58
+    epoch  95  loss 0.0929  val Dice 52.57
+    epoch 100  loss 0.0778  val Dice 52.56
+  -> best epoch 40  test Dice mean 69.45  | 10.7 min  14.8 Wh
+FPN-R50 cv5-f2_n5_d0 (5 images)
+    epoch   5  loss 0.3198  val Dice 36.67
+    epoch  10  loss 0.2054  val Dice 45.90
+    epoch  15  loss 0.2091  val Dice 32.58
+    epoch  20  loss 0.1814  val Dice 40.06
+    epoch  25  loss 0.1761  val Dice 40.76
+    epoch  30  loss 0.1370  val Dice 36.57
+    epoch  35  loss 0.1361  val Dice 34.84
+    epoch  40  loss 0.1074  val Dice 39.47
+    epoch  45  loss 0.0965  val Dice 43.10
+    epoch  50  loss 0.1285  val Dice 39.62
+    epoch  55  loss 0.0892  val Dice 38.78
+    epoch  60  loss 0.0744  val Dice 39.43
+    epoch  65  loss 0.0665  val Dice 38.43
+    epoch  70  loss 0.0635  val Dice 40.72
+    epoch  75  loss 0.0616  val Dice 38.04
+    epoch  80  loss 0.0578  val Dice 39.28
+    epoch  85  loss 0.0600  val Dice 37.37
+    epoch  90  loss 0.0551  val Dice 39.02
+    epoch  95  loss 0.0536  val Dice 38.48
+    epoch 100  loss 0.0690  val Dice 37.80
+  -> best epoch 10  test Dice mean 59.27  | 10.9 min  15.4 Wh
+FPN-R50 cv5-f3_n5_d0 (5 images)
+    epoch   5  loss 0.3764  val Dice 47.44
+    epoch  10  loss 0.3328  val Dice 47.34
+    epoch  15  loss 0.2647  val Dice 52.43
+    epoch  20  loss 0.2670  val Dice 47.73
+    epoch  25  loss 0.2198  val Dice 49.77
+    epoch  30  loss 0.2151  val Dice 52.93
+    epoch  35  loss 0.2166  val Dice 52.69
+    epoch  40  loss 0.1581  val Dice 48.86
+    epoch  45  loss 0.1204  val Dice 49.71
+    epoch  50  loss 0.1090  val Dice 50.12
+    epoch  55  loss 0.0843  val Dice 52.09
+    epoch  60  loss 0.0965  val Dice 50.03
+    epoch  65  loss 0.0743  val Dice 53.38
+    epoch  70  loss 0.0701  val Dice 53.90
+    epoch  75  loss 0.0619  val Dice 49.10
+    epoch  80  loss 0.0624  val Dice 53.11
+    epoch  85  loss 0.0534  val Dice 53.53
+    epoch  90  loss 0.0560  val Dice 53.62
+    epoch  95  loss 0.0530  val Dice 54.42
+    epoch 100  loss 0.0479  val Dice 54.09
+  -> best epoch 95  test Dice mean 44.54  | 10.9 min  15.6 Wh
+FPN-R50 cv5-f4_n5_d0 (5 images)
+    epoch   5  loss 0.3771  val Dice 13.58
+    epoch  10  loss 0.2129  val Dice 28.91
+    epoch  15  loss 0.1732  val Dice 43.57
+    epoch  20  loss 0.2138  val Dice 30.66
+    epoch  25  loss 0.1753  val Dice 30.43
+    epoch  30  loss 0.1238  val Dice 33.88
+    epoch  35  loss 0.1440  val Dice 49.46
+    epoch  40  loss 0.1226  val Dice 45.65
+    epoch  45  loss 0.1089  val Dice 30.87
+    epoch  50  loss 0.0870  val Dice 51.12
+    epoch  55  loss 0.0756  val Dice 36.00
+    epoch  60  loss 0.0676  val Dice 34.29
+    epoch  65  loss 0.0507  val Dice 30.25
+    epoch  70  loss 0.0604  val Dice 33.02
+    epoch  75  loss 0.0580  val Dice 28.45
+    epoch  80  loss 0.0500  val Dice 30.81
+    epoch  85  loss 0.0423  val Dice 26.87
+    epoch  90  loss 0.0489  val Dice 27.12
+    epoch  95  loss 0.0404  val Dice 28.47
+    epoch 100  loss 0.0423  val Dice 27.34
+  -> best epoch 50  test Dice mean 54.42  | 11.0 min  15.1 Wh
+FPN-R50 cv5-f0_n10_d0 (10 images)
+    epoch   5  loss 0.5362  val Dice 54.30
+    epoch  10  loss 0.3865  val Dice 57.09
+    epoch  15  loss 0.4602  val Dice 57.71
+    epoch  20  loss 0.3064  val Dice 63.98
+    epoch  25  loss 0.2973  val Dice 60.82
+    epoch  30  loss 0.2478  val Dice 51.12
+    epoch  35  loss 0.2467  val Dice 59.61
+    epoch  40  loss 0.2307  val Dice 58.22
+    epoch  45  loss 0.2271  val Dice 56.95
+    epoch  50  loss 0.2009  val Dice 63.01
+    epoch  55  loss 0.1799  val Dice 59.77
+    epoch  60  loss 0.1741  val Dice 56.09
+    epoch  65  loss 0.1964  val Dice 63.23
+    epoch  70  loss 0.1533  val Dice 59.31
+    epoch  75  loss 0.1409  val Dice 63.99
+    epoch  80  loss 0.1237  val Dice 63.80
+    epoch  85  loss 0.1098  val Dice 62.80
+    epoch  90  loss 0.1112  val Dice 64.11
+    epoch  95  loss 0.0967  val Dice 63.03
+    epoch 100  loss 0.0931  val Dice 62.59
+  -> best epoch 90  test Dice mean 52.69  | 11.0 min  15.5 Wh
+FPN-R50 cv5-f1_n10_d0 (10 images)
+    epoch   5  loss 0.6778  val Dice 58.67
+    epoch  10  loss 0.5172  val Dice 47.30
+    epoch  15  loss 0.4802  val Dice 53.28
+    epoch  20  loss 0.4627  val Dice 56.94
+    epoch  25  loss 0.4318  val Dice 51.21
+    epoch  30  loss 0.4888  val Dice 51.83
+    epoch  35  loss 0.3827  val Dice 55.04
+    epoch  40  loss 0.3042  val Dice 57.38
+    epoch  45  loss 0.3389  val Dice 60.68
+    epoch  50  loss 0.3104  val Dice 59.36
+    epoch  55  loss 0.2453  val Dice 62.22
+    epoch  60  loss 0.2422  val Dice 58.66
+    epoch  65  loss 0.2277  val Dice 59.80
+    epoch  70  loss 0.2014  val Dice 58.24
+    epoch  75  loss 0.1831  val Dice 56.42
+    epoch  80  loss 0.1758  val Dice 58.38
+    epoch  85  loss 0.1342  val Dice 56.79
+    epoch  90  loss 0.1524  val Dice 57.66
+    epoch  95  loss 0.1453  val Dice 58.50
+    epoch 100  loss 0.1291  val Dice 57.95
+  -> best epoch 55  test Dice mean 68.98  | 10.7 min  14.8 Wh
+FPN-R50 cv5-f2_n10_d0 (10 images)
+    epoch   5  loss 0.5579  val Dice 31.34
+    epoch  10  loss 0.4140  val Dice 39.20
+    epoch  15  loss 0.4143  val Dice 44.68
+    epoch  20  loss 0.3768  val Dice 42.08
+    epoch  25  loss 0.2758  val Dice 40.00
+    epoch  30  loss 0.3252  val Dice 41.84
+    epoch  35  loss 0.2668  val Dice 46.68
+    epoch  40  loss 0.2356  val Dice 38.34
+    epoch  45  loss 0.1892  val Dice 42.93
+    epoch  50  loss 0.1583  val Dice 34.76
+    epoch  55  loss 0.2248  val Dice 40.22
+    epoch  60  loss 0.1768  val Dice 35.78
+    epoch  65  loss 0.1356  val Dice 43.69
+    epoch  70  loss 0.1512  val Dice 46.47
+    epoch  75  loss 0.1308  val Dice 46.09
+    epoch  80  loss 0.1091  val Dice 48.36
+    epoch  85  loss 0.1057  val Dice 48.82
+    epoch  90  loss 0.0978  val Dice 50.63
+    epoch  95  loss 0.0866  val Dice 49.78
+    epoch 100  loss 0.1049  val Dice 50.19
+  -> best epoch 90  test Dice mean 59.31  | 11.0 min  15.1 Wh
+FPN-R50 cv5-f3_n10_d0 (10 images)
+    epoch   5  loss 0.5611  val Dice 54.71
+    epoch  10  loss 0.3920  val Dice 54.94
+    epoch  15  loss 0.5202  val Dice 53.33
+    epoch  20  loss 0.4252  val Dice 57.75
+    epoch  25  loss 0.3559  val Dice 55.88
+    epoch  30  loss 0.3193  val Dice 57.72
+    epoch  35  loss 0.2755  val Dice 54.97
+    epoch  40  loss 0.2307  val Dice 57.97
+    epoch  45  loss 0.3122  val Dice 56.88
+    epoch  50  loss 0.1699  val Dice 61.84
+    epoch  55  loss 0.2233  val Dice 55.53
+    epoch  60  loss 0.1921  val Dice 57.97
+    epoch  65  loss 0.1399  val Dice 60.30
+    epoch  70  loss 0.1228  val Dice 58.62
+    epoch  75  loss 0.1192  val Dice 60.68
+    epoch  80  loss 0.1181  val Dice 57.94
+    epoch  85  loss 0.1139  val Dice 60.19
+    epoch  90  loss 0.1140  val Dice 59.74
+    epoch  95  loss 0.1004  val Dice 59.29
+    epoch 100  loss 0.0972  val Dice 60.02
+  -> best epoch 50  test Dice mean 52.93  | 11.0 min  14.8 Wh
+FPN-R50 cv5-f4_n10_d0 (10 images)
+    epoch   5  loss 0.4458  val Dice 36.16
+    epoch  10  loss 0.2935  val Dice 51.49
+    epoch  15  loss 0.3093  val Dice 53.00
+    epoch  20  loss 0.3349  val Dice 48.85
+    epoch  25  loss 0.2470  val Dice 24.86
+    epoch  30  loss 0.1810  val Dice 35.96
+    epoch  35  loss 0.1688  val Dice 43.72
+    epoch  40  loss 0.1794  val Dice 35.92
+    epoch  45  loss 0.1502  val Dice 35.67
+    epoch  50  loss 0.1305  val Dice 38.06
+    epoch  55  loss 0.1436  val Dice 54.16
+    epoch  60  loss 0.1303  val Dice 46.03
+    epoch  65  loss 0.1045  val Dice 44.72
+    epoch  70  loss 0.0900  val Dice 43.28
+    epoch  75  loss 0.1017  val Dice 33.30
+    epoch  80  loss 0.1011  val Dice 39.97
+    epoch  85  loss 0.0841  val Dice 35.61
+    epoch  90  loss 0.0865  val Dice 34.28
+    epoch  95  loss 0.0766  val Dice 35.58
+    epoch 100  loss 0.0740  val Dice 36.40
+  -> best epoch 55  test Dice mean 52.39  | 11.0 min  15.0 Wh
+FPN-R50 cv5-f0_n20_d0 (20 images)
+    epoch   5  loss 0.6851  val Dice 55.15
+    epoch  10  loss 0.6043  val Dice 51.46
+    epoch  15  loss 0.5776  val Dice 56.78
+    epoch  20  loss 0.5736  val Dice 67.89
+    epoch  25  loss 0.5206  val Dice 63.55
+    epoch  30  loss 0.4185  val Dice 64.33
+    epoch  35  loss 0.4288  val Dice 69.07
+    epoch  40  loss 0.4006  val Dice 68.65
+    epoch  45  loss 0.4042  val Dice 64.55
+    epoch  50  loss 0.4451  val Dice 65.78
+    epoch  55  loss 0.3074  val Dice 67.95
+    epoch  60  loss 0.3079  val Dice 66.87
+    epoch  65  loss 0.3328  val Dice 65.69
+    epoch  70  loss 0.2814  val Dice 67.45
+    epoch  75  loss 0.3307  val Dice 68.26
+    epoch  80  loss 0.2554  val Dice 67.41
+    epoch  85  loss 0.2131  val Dice 68.13
+    epoch  90  loss 0.2218  val Dice 69.44
+    epoch  95  loss 0.2147  val Dice 69.89
+    epoch 100  loss 0.1952  val Dice 69.87
+  -> best epoch 95  test Dice mean 54.69  | 11.1 min  14.4 Wh
+FPN-R50 cv5-f1_n20_d0 (20 images)
+    epoch   5  loss 0.7783  val Dice 46.67
+    epoch  10  loss 0.6173  val Dice 52.08
+    epoch  15  loss 0.6214  val Dice 55.77
+    epoch  20  loss 0.6994  val Dice 54.33
+    epoch  25  loss 0.5144  val Dice 54.80
+    epoch  30  loss 0.5440  val Dice 56.47
+    epoch  35  loss 0.4746  val Dice 57.61
+    epoch  40  loss 0.4886  val Dice 59.04
+    epoch  45  loss 0.4497  val Dice 63.61
+    epoch  50  loss 0.4554  val Dice 58.52
+    epoch  55  loss 0.4037  val Dice 65.71
+    epoch  60  loss 0.3681  val Dice 62.80
+    epoch  65  loss 0.3360  val Dice 65.71
+    epoch  70  loss 0.2679  val Dice 63.28
+    epoch  75  loss 0.2743  val Dice 62.82
+    epoch  80  loss 0.2453  val Dice 63.93
+    epoch  85  loss 0.2176  val Dice 63.98
+    epoch  90  loss 0.2307  val Dice 61.73
+    epoch  95  loss 0.2399  val Dice 64.11
+    epoch 100  loss 0.2237  val Dice 64.03
+  -> best epoch 65  test Dice mean 65.40  | 10.7 min  14.7 Wh
+FPN-R50 cv5-f2_n20_d0 (20 images)
+    epoch   5  loss 0.5513  val Dice 37.43
+    epoch  10  loss 0.4875  val Dice 37.54
+    epoch  15  loss 0.5208  val Dice 42.65
+    epoch  20  loss 0.4483  val Dice 43.75
+    epoch  25  loss 0.3800  val Dice 39.91
+    epoch  30  loss 0.3462  val Dice 40.78
+    epoch  35  loss 0.4118  val Dice 44.20
+    epoch  40  loss 0.3957  val Dice 42.94
+    epoch  45  loss 0.3221  val Dice 42.75
+    epoch  50  loss 0.2955  val Dice 38.00
+    epoch  55  loss 0.3282  val Dice 40.13
+    epoch  60  loss 0.2986  val Dice 40.12
+    epoch  65  loss 0.2542  val Dice 43.71
+    epoch  70  loss 0.2120  val Dice 48.50
+    epoch  75  loss 0.2021  val Dice 46.34
+    epoch  80  loss 0.1880  val Dice 47.91
+    epoch  85  loss 0.1722  val Dice 46.05
+    epoch  90  loss 0.1904  val Dice 47.15
+    epoch  95  loss 0.1570  val Dice 46.21
+    epoch 100  loss 0.2085  val Dice 47.89
+  -> best epoch 70  test Dice mean 56.42  | 11.0 min  14.9 Wh
+FPN-R50 cv5-f3_n20_d0 (20 images)
+    epoch   5  loss 0.6243  val Dice 43.72
+    epoch  10  loss 0.5412  val Dice 50.06
+    epoch  15  loss 0.4576  val Dice 59.20
+    epoch  20  loss 0.4518  val Dice 56.75
+    epoch  25  loss 0.3207  val Dice 57.72
+    epoch  30  loss 0.3334  val Dice 58.28
+    epoch  35  loss 0.2979  val Dice 57.96
+    epoch  40  loss 0.2592  val Dice 57.82
+    epoch  45  loss 0.3149  val Dice 65.46
+    epoch  50  loss 0.2226  val Dice 62.34
+    epoch  55  loss 0.2416  val Dice 60.12
+    epoch  60  loss 0.2778  val Dice 62.70
+    epoch  65  loss 0.1475  val Dice 63.58
+    epoch  70  loss 0.1581  val Dice 60.36
+    epoch  75  loss 0.1350  val Dice 63.23
+    epoch  80  loss 0.1568  val Dice 60.94
+    epoch  85  loss 0.1215  val Dice 62.27
+    epoch  90  loss 0.1517  val Dice 62.19
+    epoch  95  loss 0.1204  val Dice 62.83
+    epoch 100  loss 0.1086  val Dice 62.85
+  -> best epoch 45  test Dice mean 54.68  | 11.0 min  14.4 Wh
+FPN-R50 cv5-f4_n20_d0 (20 images)
+    epoch   5  loss 0.8298  val Dice 51.56
+    epoch  10  loss 0.6067  val Dice 28.32
+    epoch  15  loss 0.5534  val Dice 38.63
+    epoch  20  loss 0.5127  val Dice 46.78
+    epoch  25  loss 0.4780  val Dice 53.84
+    epoch  30  loss 0.4110  val Dice 56.27
+    epoch  35  loss 0.4038  val Dice 58.64
+    epoch  40  loss 0.3471  val Dice 57.61
+    epoch  45  loss 0.5046  val Dice 62.14
+    epoch  50  loss 0.3056  val Dice 60.43
+    epoch  55  loss 0.2520  val Dice 56.52
+    epoch  60  loss 0.3061  val Dice 56.88
+    epoch  65  loss 0.2655  val Dice 52.96
+    epoch  70  loss 0.2591  val Dice 51.61
+    epoch  75  loss 0.1747  val Dice 48.42
+    epoch  80  loss 0.1975  val Dice 53.81
+    epoch  85  loss 0.1741  val Dice 52.79
+    epoch  90  loss 0.1681  val Dice 54.45
+    epoch  95  loss 0.1616  val Dice 52.43
+    epoch 100  loss 0.1969  val Dice 53.80
+  -> best epoch 45  test Dice mean 54.70  | 11.0 min  15.0 Wh
+FPN-R50 cv5-f0_nall_d0 (76 images)
+    epoch   5  loss 0.7990  val Dice 62.05
+    epoch  10  loss 0.6180  val Dice 68.18
+    epoch  15  loss 0.7096  val Dice 65.79
+    epoch  20  loss 0.6559  val Dice 70.71
+    epoch  25  loss 0.5339  val Dice 71.43
+    epoch  30  loss 0.5085  val Dice 66.22
+    epoch  35  loss 0.6268  val Dice 61.92
+    epoch  40  loss 0.5718  val Dice 68.14
+    epoch  45  loss 0.4916  val Dice 71.40
+    epoch  50  loss 0.5020  val Dice 73.97
+    epoch  55  loss 0.6345  val Dice 69.35
+    epoch  60  loss 0.4908  val Dice 71.92
+    epoch  65  loss 0.4289  val Dice 72.01
+    epoch  70  loss 0.3895  val Dice 75.22
+    epoch  75  loss 0.3604  val Dice 76.58
+    epoch  80  loss 0.3875  val Dice 74.61
+    epoch  85  loss 0.3244  val Dice 74.83
+    epoch  90  loss 0.3179  val Dice 75.88
+    epoch  95  loss 0.3023  val Dice 76.41
+    epoch 100  loss 0.3078  val Dice 76.29
+  -> best epoch 75  test Dice mean 63.03  | 11.1 min  14.4 Wh
+FPN-R50 cv5-f1_nall_d0 (75 images)
+    epoch   5  loss 0.8370  val Dice 48.77
+    epoch  10  loss 0.6747  val Dice 57.94
+    epoch  15  loss 0.7746  val Dice 55.33
+    epoch  20  loss 0.7625  val Dice 61.77
+    epoch  25  loss 0.6925  val Dice 52.90
+    epoch  30  loss 0.6443  val Dice 61.20
+    epoch  35  loss 0.6107  val Dice 60.66
+    epoch  40  loss 0.5669  val Dice 65.09
+    epoch  45  loss 0.5607  val Dice 66.42
+    epoch  50  loss 0.5234  val Dice 63.64
+    epoch  55  loss 0.5097  val Dice 64.56
+    epoch  60  loss 0.5087  val Dice 62.68
+    epoch  65  loss 0.4677  val Dice 67.50
+    epoch  70  loss 0.4623  val Dice 72.44
+    epoch  75  loss 0.4686  val Dice 65.64
+    epoch  80  loss 0.4413  val Dice 66.98
+    epoch  85  loss 0.4147  val Dice 65.09
+    epoch  90  loss 0.3762  val Dice 66.50
+    epoch  95  loss 0.3985  val Dice 68.91
+    epoch 100  loss 0.3801  val Dice 68.35
+  -> best epoch 70  test Dice mean 75.95  | 10.7 min  14.8 Wh
+FPN-R50 cv5-f2_nall_d0 (76 images)
+    epoch   5  loss 0.7442  val Dice 41.82
+    epoch  10  loss 0.6190  val Dice 48.20
+    epoch  15  loss 0.5971  val Dice 48.89
+    epoch  20  loss 0.6094  val Dice 48.51
+    epoch  25  loss 0.5572  val Dice 45.30
+    epoch  30  loss 0.5095  val Dice 53.16
+    epoch  35  loss 0.4858  val Dice 50.24
+    epoch  40  loss 0.5087  val Dice 52.66
+    epoch  45  loss 0.4896  val Dice 46.40
+    epoch  50  loss 0.4311  val Dice 46.35
+    epoch  55  loss 0.4516  val Dice 45.92
+    epoch  60  loss 0.4866  val Dice 54.57
+    epoch  65  loss 0.3845  val Dice 52.80
+    epoch  70  loss 0.3830  val Dice 53.76
+    epoch  75  loss 0.3676  val Dice 60.00
+    epoch  80  loss 0.3368  val Dice 61.37
+    epoch  85  loss 0.3410  val Dice 65.72
+    epoch  90  loss 0.2995  val Dice 64.15
+    epoch  95  loss 0.3156  val Dice 63.07
+    epoch 100  loss 0.2772  val Dice 63.35
+  -> best epoch 85  test Dice mean 73.94  | 11.0 min  14.9 Wh
+FPN-R50 cv5-f3_nall_d0 (77 images)
+    epoch   5  loss 0.7443  val Dice 54.68
+    epoch  10  loss 0.6500  val Dice 55.07
+    epoch  15  loss 0.6165  val Dice 48.21
+    epoch  20  loss 0.6395  val Dice 52.36
+    epoch  25  loss 0.5519  val Dice 58.71
+    epoch  30  loss 0.6107  val Dice 59.93
+    epoch  35  loss 0.5330  val Dice 55.97
+    epoch  40  loss 0.5649  val Dice 54.26
+    epoch  45  loss 0.5191  val Dice 62.99
+    epoch  50  loss 0.4445  val Dice 63.73
+    epoch  55  loss 0.4298  val Dice 62.93
+    epoch  60  loss 0.4815  val Dice 60.70
+    epoch  65  loss 0.3987  val Dice 63.12
+    epoch  70  loss 0.3602  val Dice 63.81
+    epoch  75  loss 0.3130  val Dice 62.13
+    epoch  80  loss 0.3605  val Dice 63.47
+    epoch  85  loss 0.3309  val Dice 63.61
+    epoch  90  loss 0.3214  val Dice 64.42
+    epoch  95  loss 0.3317  val Dice 64.11
+    epoch 100  loss 0.3098  val Dice 64.12
+  -> best epoch 90  test Dice mean 59.62  | 11.0 min  15.1 Wh
+FPN-R50 cv5-f4_nall_d0 (77 images)
+    epoch   5  loss 0.7054  val Dice 42.53
+    epoch  10  loss 0.6256  val Dice 52.95
+    epoch  15  loss 0.6943  val Dice 53.14
+    epoch  20  loss 0.5708  val Dice 54.00
+    epoch  25  loss 0.5419  val Dice 53.75
+    epoch  30  loss 0.5053  val Dice 51.86
+    epoch  35  loss 0.4851  val Dice 59.78
+    epoch  40  loss 0.4264  val Dice 59.17
+    epoch  45  loss 0.4402  val Dice 56.83
+    epoch  50  loss 0.3648  val Dice 57.82
+    epoch  55  loss 0.4704  val Dice 56.45
+    epoch  60  loss 0.3680  val Dice 55.26
+    epoch  65  loss 0.3460  val Dice 60.91
+    epoch  70  loss 0.4209  val Dice 58.54
+    epoch  75  loss 0.3240  val Dice 60.64
+    epoch  80  loss 0.3099  val Dice 60.30
+    epoch  85  loss 0.2864  val Dice 63.64
+    epoch  90  loss 0.2438  val Dice 64.56
+    epoch  95  loss 0.2680  val Dice 64.79
+    epoch 100  loss 0.2621  val Dice 65.01
+  -> best epoch 100  test Dice mean 65.48  | 11.0 min  15.0 Wh
+FPN-R50 cv5-f0_n5_d1 (5 images)
+    epoch   5  loss 0.3772  val Dice 45.31
+    epoch  10  loss 0.3081  val Dice 52.60
+    epoch  15  loss 0.1973  val Dice 43.87
+    epoch  20  loss 0.2374  val Dice 32.99
+    epoch  25  loss 0.2913  val Dice 52.25
+    epoch  30  loss 0.1923  val Dice 52.82
+    epoch  35  loss 0.1609  val Dice 52.32
+    epoch  40  loss 0.1219  val Dice 47.22
+    epoch  45  loss 0.1454  val Dice 53.11
+    epoch  50  loss 0.1430  val Dice 53.16
+    epoch  55  loss 0.1085  val Dice 55.94
+    epoch  60  loss 0.0888  val Dice 57.26
+    epoch  65  loss 0.1008  val Dice 57.52
+    epoch  70  loss 0.0715  val Dice 56.16
+    epoch  75  loss 0.0715  val Dice 57.21
+    epoch  80  loss 0.0651  val Dice 59.53
+    epoch  85  loss 0.0641  val Dice 55.81
+    epoch  90  loss 0.0602  val Dice 55.94
+    epoch  95  loss 0.0612  val Dice 56.10
+    epoch 100  loss 0.0752  val Dice 55.76
+  -> best epoch 80  test Dice mean 41.13  | 11.0 min  15.0 Wh
+FPN-R50 cv5-f1_n5_d1 (5 images)
+    epoch   5  loss 0.5222  val Dice 36.19
+    epoch  10  loss 0.4231  val Dice 49.10
+    epoch  15  loss 0.4204  val Dice 42.63
+    epoch  20  loss 0.2678  val Dice 32.61
+    epoch  25  loss 0.2822  val Dice 48.98
+    epoch  30  loss 0.2534  val Dice 47.21
+    epoch  35  loss 0.1958  val Dice 38.44
+    epoch  40  loss 0.1661  val Dice 46.25
+    epoch  45  loss 0.1726  val Dice 47.86
+    epoch  50  loss 0.1672  val Dice 45.64
+    epoch  55  loss 0.1743  val Dice 44.46
+    epoch  60  loss 0.0915  val Dice 47.83
+    epoch  65  loss 0.0736  val Dice 45.88
+    epoch  70  loss 0.0620  val Dice 46.35
+    epoch  75  loss 0.0894  val Dice 50.42
+    epoch  80  loss 0.0696  val Dice 50.26
+    epoch  85  loss 0.0658  val Dice 48.36
+    epoch  90  loss 0.0577  val Dice 47.81
+    epoch  95  loss 0.0555  val Dice 47.60
+    epoch 100  loss 0.0531  val Dice 47.75
+  -> best epoch 75  test Dice mean 59.51  | 10.7 min  14.7 Wh
+FPN-R50 cv5-f2_n5_d1 (5 images)
+    epoch   5  loss 0.4714  val Dice 43.47
+    epoch  10  loss 0.4073  val Dice 43.80
+    epoch  15  loss 0.3396  val Dice 38.38
+    epoch  20  loss 0.2557  val Dice 36.36
+    epoch  25  loss 0.2762  val Dice 42.23
+    epoch  30  loss 0.2582  val Dice 40.59
+    epoch  35  loss 0.2390  val Dice 45.47
+    epoch  40  loss 0.2080  val Dice 49.23
+    epoch  45  loss 0.1798  val Dice 47.40
+    epoch  50  loss 0.1631  val Dice 44.43
+    epoch  55  loss 0.1525  val Dice 48.43
+    epoch  60  loss 0.1201  val Dice 43.57
+    epoch  65  loss 0.0988  val Dice 52.61
+    epoch  70  loss 0.1236  val Dice 50.30
+    epoch  75  loss 0.1198  val Dice 49.82
+    epoch  80  loss 0.0888  val Dice 48.65
+    epoch  85  loss 0.0849  val Dice 48.36
+    epoch  90  loss 0.0798  val Dice 48.43
+    epoch  95  loss 0.0823  val Dice 49.52
+    epoch 100  loss 0.0783  val Dice 48.81
+  -> best epoch 65  test Dice mean 50.29  | 11.0 min  15.0 Wh
+FPN-R50 cv5-f3_n5_d1 (5 images)
+    epoch   5  loss 0.4759  val Dice 46.82
+    epoch  10  loss 0.2195  val Dice 54.62
+    epoch  15  loss 0.2319  val Dice 50.82
+    epoch  20  loss 0.2206  val Dice 56.37
+    epoch  25  loss 0.2045  val Dice 50.25
+    epoch  30  loss 0.1762  val Dice 54.47
+    epoch  35  loss 0.1942  val Dice 54.51
+    epoch  40  loss 0.1019  val Dice 56.02
+    epoch  45  loss 0.0996  val Dice 53.65
+    epoch  50  loss 0.1214  val Dice 57.35
+    epoch  55  loss 0.1040  val Dice 53.34
+    epoch  60  loss 0.0906  val Dice 55.03
+    epoch  65  loss 0.0620  val Dice 56.57
+    epoch  70  loss 0.0666  val Dice 54.93
+    epoch  75  loss 0.0514  val Dice 56.05
+    epoch  80  loss 0.0455  val Dice 55.68
+    epoch  85  loss 0.0445  val Dice 56.41
+    epoch  90  loss 0.0438  val Dice 56.19
+    epoch  95  loss 0.0471  val Dice 55.18
+    epoch 100  loss 0.0470  val Dice 55.88
+  -> best epoch 50  test Dice mean 46.33  | 11.1 min  14.4 Wh
+FPN-R50 cv5-f4_n5_d1 (5 images)
+    epoch   5  loss 0.3640  val Dice 44.62
+    epoch  10  loss 0.2338  val Dice 35.89
+    epoch  15  loss 0.2205  val Dice 27.17
+    epoch  20  loss 0.1548  val Dice 29.50
+    epoch  25  loss 0.1223  val Dice 27.81
+    epoch  30  loss 0.1219  val Dice 28.47
+    epoch  35  loss 0.0968  val Dice 32.24
+    epoch  40  loss 0.1050  val Dice 37.97
+    epoch  45  loss 0.0777  val Dice 27.58
+    epoch  50  loss 0.0861  val Dice 30.28
+    epoch  55  loss 0.0805  val Dice 37.00
+    epoch  60  loss 0.0655  val Dice 23.93
+    epoch  65  loss 0.0689  val Dice 32.39
+    epoch  70  loss 0.0662  val Dice 34.11
+    epoch  75  loss 0.0563  val Dice 26.84
+    epoch  80  loss 0.0533  val Dice 30.79
+    epoch  85  loss 0.0515  val Dice 31.02
+    epoch  90  loss 0.0524  val Dice 31.18
+    epoch  95  loss 0.0501  val Dice 29.82
+    epoch 100  loss 0.0559  val Dice 33.84
+  -> best epoch 5  test Dice mean 42.83  | 11.0 min  15.2 Wh
+FPN-R50 cv5-f0_n10_d1 (10 images)
+    epoch   5  loss 0.3464  val Dice 38.87
+    epoch  10  loss 0.3216  val Dice 55.40
+    epoch  15  loss 0.2270  val Dice 52.13
+    epoch  20  loss 0.2233  val Dice 52.83
+    epoch  25  loss 0.1979  val Dice 55.74
+    epoch  30  loss 0.2141  val Dice 52.56
+    epoch  35  loss 0.2034  val Dice 45.39
+    epoch  40  loss 0.1310  val Dice 54.97
+    epoch  45  loss 0.1709  val Dice 39.45
+    epoch  50  loss 0.1393  val Dice 53.49
+    epoch  55  loss 0.1101  val Dice 48.90
+    epoch  60  loss 0.1175  val Dice 51.32
+    epoch  65  loss 0.0912  val Dice 50.52
+    epoch  70  loss 0.0870  val Dice 46.74
+    epoch  75  loss 0.0832  val Dice 43.62
+    epoch  80  loss 0.0820  val Dice 48.42
+    epoch  85  loss 0.0797  val Dice 50.34
+    epoch  90  loss 0.0743  val Dice 48.34
+    epoch  95  loss 0.0671  val Dice 49.33
+    epoch 100  loss 0.0799  val Dice 49.52
+  -> best epoch 25  test Dice mean 28.52  | 11.0 min  15.2 Wh
+FPN-R50 cv5-f1_n10_d1 (10 images)
+    epoch   5  loss 0.6358  val Dice 54.49
+    epoch  10  loss 0.5478  val Dice 49.78
+    epoch  15  loss 0.5530  val Dice 46.44
+    epoch  20  loss 0.4116  val Dice 48.43
+    epoch  25  loss 0.4288  val Dice 50.45
+    epoch  30  loss 0.3558  val Dice 48.48
+    epoch  35  loss 0.3169  val Dice 47.93
+    epoch  40  loss 0.2992  val Dice 52.77
+    epoch  45  loss 0.3448  val Dice 44.35
+    epoch  50  loss 0.2411  val Dice 48.60
+    epoch  55  loss 0.3155  val Dice 54.10
+    epoch  60  loss 0.1928  val Dice 53.70
+    epoch  65  loss 0.1528  val Dice 54.20
+    epoch  70  loss 0.1640  val Dice 52.62
+    epoch  75  loss 0.1652  val Dice 57.58
+    epoch  80  loss 0.1886  val Dice 54.21
+    epoch  85  loss 0.1278  val Dice 53.16
+    epoch  90  loss 0.1290  val Dice 52.51
+    epoch  95  loss 0.1266  val Dice 54.02
+    epoch 100  loss 0.1281  val Dice 53.54
+  -> best epoch 75  test Dice mean 65.19  | 10.8 min  14.0 Wh
+FPN-R50 cv5-f2_n10_d1 (10 images)
+    epoch   5  loss 0.5464  val Dice 49.22
+    epoch  10  loss 0.4517  val Dice 47.70
+    epoch  15  loss 0.4377  val Dice 49.51
+    epoch  20  loss 0.3677  val Dice 49.90
+    epoch  25  loss 0.3725  val Dice 46.26
+    epoch  30  loss 0.3975  val Dice 48.37
+    epoch  35  loss 0.2598  val Dice 49.87
+    epoch  40  loss 0.2893  val Dice 50.88
+    epoch  45  loss 0.2757  val Dice 46.54
+    epoch  50  loss 0.2226  val Dice 55.50
+    epoch  55  loss 0.2417  val Dice 51.54
+    epoch  60  loss 0.1769  val Dice 49.77
+    epoch  65  loss 0.1596  val Dice 53.97
+    epoch  70  loss 0.1636  val Dice 54.82
+    epoch  75  loss 0.1738  val Dice 52.57
+    epoch  80  loss 0.1322  val Dice 54.45
+    epoch  85  loss 0.1222  val Dice 52.12
+    epoch  90  loss 0.1166  val Dice 54.47
+    epoch  95  loss 0.1341  val Dice 54.07
+    epoch 100  loss 0.1111  val Dice 53.72
+  -> best epoch 50  test Dice mean 56.08  | 10.9 min  15.2 Wh
+FPN-R50 cv5-f3_n10_d1 (10 images)
+    epoch   5  loss 0.6401  val Dice 46.50
+    epoch  10  loss 0.3658  val Dice 46.27
+    epoch  15  loss 0.3839  val Dice 53.00
+    epoch  20  loss 0.2878  val Dice 53.11
+    epoch  25  loss 0.4547  val Dice 50.46
+    epoch  30  loss 0.3383  val Dice 57.40
+    epoch  35  loss 0.2551  val Dice 49.77
+    epoch  40  loss 0.2053  val Dice 57.32
+    epoch  45  loss 0.1955  val Dice 56.08
+    epoch  50  loss 0.1985  val Dice 58.11
+    epoch  55  loss 0.2035  val Dice 58.33
+    epoch  60  loss 0.1850  val Dice 56.03
+    epoch  65  loss 0.1614  val Dice 56.52
+    epoch  70  loss 0.1208  val Dice 53.65
+    epoch  75  loss 0.1211  val Dice 55.08
+    epoch  80  loss 0.0962  val Dice 58.13
+    epoch  85  loss 0.0849  val Dice 57.63
+    epoch  90  loss 0.0911  val Dice 57.91
+    epoch  95  loss 0.0954  val Dice 58.33
+    epoch 100  loss 0.0961  val Dice 57.98
+  -> best epoch 95  test Dice mean 49.80  | 11.0 min  15.2 Wh
+FPN-R50 cv5-f4_n10_d1 (10 images)
+    epoch   5  loss 0.4253  val Dice 50.53
+    epoch  10  loss 0.2448  val Dice 42.22
+    epoch  15  loss 0.2099  val Dice 46.65
+    epoch  20  loss 0.2076  val Dice 31.11
+    epoch  25  loss 0.2104  val Dice 47.28
+    epoch  30  loss 0.1978  val Dice 40.65
+    epoch  35  loss 0.1486  val Dice 38.61
+    epoch  40  loss 0.1618  val Dice 51.44
+    epoch  45  loss 0.1210  val Dice 33.95
+    epoch  50  loss 0.0955  val Dice 33.51
+    epoch  55  loss 0.0917  val Dice 35.29
+    epoch  60  loss 0.1033  val Dice 32.38
+    epoch  65  loss 0.0746  val Dice 34.06
+    epoch  70  loss 0.0741  val Dice 31.14
+    epoch  75  loss 0.0675  val Dice 37.01
+    epoch  80  loss 0.0600  val Dice 37.16
+    epoch  85  loss 0.0608  val Dice 32.96
+    epoch  90  loss 0.0602  val Dice 38.66
+    epoch  95  loss 0.0580  val Dice 35.60
+    epoch 100  loss 0.0597  val Dice 41.01
+  -> best epoch 40  test Dice mean 56.49  | 10.9 min  15.2 Wh
+FPN-R50 cv5-f0_n20_d1 (20 images)
+    epoch   5  loss 0.7059  val Dice 43.08
+    epoch  10  loss 0.4507  val Dice 68.83
+    epoch  15  loss 0.4733  val Dice 64.45
+    epoch  20  loss 0.4300  val Dice 62.23
+    epoch  25  loss 0.3788  val Dice 69.19
+    epoch  30  loss 0.3162  val Dice 58.03
+    epoch  35  loss 0.3414  val Dice 61.74
+    epoch  40  loss 0.3313  val Dice 66.80
+    epoch  45  loss 0.3083  val Dice 56.71
+    epoch  50  loss 0.2534  val Dice 67.45
+    epoch  55  loss 0.2132  val Dice 68.31
+    epoch  60  loss 0.2419  val Dice 66.77
+    epoch  65  loss 0.1753  val Dice 69.13
+    epoch  70  loss 0.2303  val Dice 63.17
+    epoch  75  loss 0.1894  val Dice 63.54
+    epoch  80  loss 0.1588  val Dice 66.47
+    epoch  85  loss 0.1278  val Dice 65.82
+    epoch  90  loss 0.1188  val Dice 64.29
+    epoch  95  loss 0.1416  val Dice 65.53
+    epoch 100  loss 0.2055  val Dice 66.88
+  -> best epoch 25  test Dice mean 53.25  | 11.0 min  15.3 Wh
+FPN-R50 cv5-f1_n20_d1 (20 images)
+    epoch   5  loss 0.6555  val Dice 51.49
+    epoch  10  loss 0.6049  val Dice 57.82
+    epoch  15  loss 0.5849  val Dice 44.78
+    epoch  20  loss 0.5193  val Dice 44.13
+    epoch  25  loss 0.4372  val Dice 54.09
+    epoch  30  loss 0.4915  val Dice 43.22
+    epoch  35  loss 0.4552  val Dice 56.29
+    epoch  40  loss 0.3785  val Dice 47.36
+    epoch  45  loss 0.4214  val Dice 51.39
+    epoch  50  loss 0.3761  val Dice 45.32
+    epoch  55  loss 0.3992  val Dice 59.14
+    epoch  60  loss 0.3207  val Dice 49.15
+    epoch  65  loss 0.2718  val Dice 44.04
+    epoch  70  loss 0.2658  val Dice 57.78
+    epoch  75  loss 0.2782  val Dice 53.62
+    epoch  80  loss 0.2312  val Dice 51.29
+    epoch  85  loss 0.2304  val Dice 51.26
+    epoch  90  loss 0.2261  val Dice 51.47
+    epoch  95  loss 0.2072  val Dice 52.11
+    epoch 100  loss 0.2042  val Dice 50.63
+  -> best epoch 55  test Dice mean 65.23  | 10.7 min  14.9 Wh
+FPN-R50 cv5-f2_n20_d1 (20 images)
+    epoch   5  loss 0.6452  val Dice 44.39
+    epoch  10  loss 0.5663  val Dice 49.39
+    epoch  15  loss 0.5460  val Dice 48.96
+    epoch  20  loss 0.5306  val Dice 47.58
+    epoch  25  loss 0.5124  val Dice 47.34
+    epoch  30  loss 0.4660  val Dice 53.41
+    epoch  35  loss 0.3906  val Dice 49.33
+    epoch  40  loss 0.4178  val Dice 50.92
+    epoch  45  loss 0.3778  val Dice 40.05
+    epoch  50  loss 0.3352  val Dice 50.62
+    epoch  55  loss 0.3611  val Dice 52.46
+    epoch  60  loss 0.2750  val Dice 51.38
+    epoch  65  loss 0.3054  val Dice 51.37
+    epoch  70  loss 0.2605  val Dice 51.30
+    epoch  75  loss 0.2746  val Dice 52.19
+    epoch  80  loss 0.2038  val Dice 47.51
+    epoch  85  loss 0.2014  val Dice 50.21
+    epoch  90  loss 0.2193  val Dice 52.82
+    epoch  95  loss 0.2012  val Dice 51.59
+    epoch 100  loss 0.2036  val Dice 51.06
+  -> best epoch 30  test Dice mean 52.03  | 10.9 min  15.2 Wh
+FPN-R50 cv5-f3_n20_d1 (20 images)
+    epoch   5  loss 0.6461  val Dice 43.70
+    epoch  10  loss 0.4650  val Dice 55.02
+    epoch  15  loss 0.4995  val Dice 55.03
+    epoch  20  loss 0.4810  val Dice 55.95
+    epoch  25  loss 0.4243  val Dice 55.77
+    epoch  30  loss 0.4877  val Dice 59.60
+    epoch  35  loss 0.3961  val Dice 55.36
+    epoch  40  loss 0.3389  val Dice 60.46
+    epoch  45  loss 0.3224  val Dice 62.00
+    epoch  50  loss 0.3563  val Dice 60.28
+    epoch  55  loss 0.3356  val Dice 63.71
+    epoch  60  loss 0.3174  val Dice 63.64
+    epoch  65  loss 0.2343  val Dice 62.23
+    epoch  70  loss 0.2407  val Dice 60.42
+    epoch  75  loss 0.2127  val Dice 61.74
+    epoch  80  loss 0.1902  val Dice 63.52
+    epoch  85  loss 0.1740  val Dice 63.41
+    epoch  90  loss 0.1686  val Dice 62.65
+    epoch  95  loss 0.1744  val Dice 62.66
+    epoch 100  loss 0.1906  val Dice 62.22
+  -> best epoch 55  test Dice mean 53.21  | 11.0 min  15.2 Wh
+FPN-R50 cv5-f4_n20_d1 (20 images)
+    epoch   5  loss 0.5589  val Dice 56.80
+    epoch  10  loss 0.5454  val Dice 47.07
+    epoch  15  loss 0.4744  val Dice 48.32
+    epoch  20  loss 0.3419  val Dice 52.26
+    epoch  25  loss 0.2687  val Dice 53.30
+    epoch  30  loss 0.3223  val Dice 53.50
+    epoch  35  loss 0.2916  val Dice 48.96
+    epoch  40  loss 0.2327  val Dice 44.00
+    epoch  45  loss 0.2198  val Dice 50.21
+    epoch  50  loss 0.2408  val Dice 44.00
+    epoch  55  loss 0.1941  val Dice 48.49
+    epoch  60  loss 0.2151  val Dice 46.01
+    epoch  65  loss 0.1611  val Dice 48.18
+    epoch  70  loss 0.1426  val Dice 48.89
+    epoch  75  loss 0.1430  val Dice 49.30
+    epoch  80  loss 0.1524  val Dice 50.12
+    epoch  85  loss 0.1168  val Dice 49.62
+    epoch  90  loss 0.1200  val Dice 51.66
+    epoch  95  loss 0.1227  val Dice 48.44
+    epoch 100  loss 0.1399  val Dice 51.23
+  -> best epoch 5  test Dice mean 56.76  | 10.9 min  15.2 Wh
+FPN-R50 cv5-f0_nall_d1 (76 images)
+    epoch   5  loss 0.8627  val Dice 61.09
+    epoch  10  loss 0.7319  val Dice 60.01
+    epoch  15  loss 0.7356  val Dice 69.61
+    epoch  20  loss 0.6085  val Dice 63.56
+    epoch  25  loss 0.6117  val Dice 70.28
+    epoch  30  loss 0.5832  val Dice 63.14
+    epoch  35  loss 0.5642  val Dice 72.35
+    epoch  40  loss 0.5607  val Dice 57.66
+    epoch  45  loss 0.5237  val Dice 74.03
+    epoch  50  loss 0.4811  val Dice 71.64
+    epoch  55  loss 0.5120  val Dice 72.89
+    epoch  60  loss 0.4664  val Dice 73.61
+    epoch  65  loss 0.5019  val Dice 74.07
+    epoch  70  loss 0.3670  val Dice 73.88
+    epoch  75  loss 0.4089  val Dice 70.99
+    epoch  80  loss 0.3790  val Dice 75.01
+    epoch  85  loss 0.3610  val Dice 74.85
+    epoch  90  loss 0.3557  val Dice 75.24
+    epoch  95  loss 0.3319  val Dice 75.94
+    epoch 100  loss 0.3484  val Dice 75.76
+  -> best epoch 95  test Dice mean 63.52  | 11.0 min  15.1 Wh
+FPN-R50 cv5-f1_nall_d1 (75 images)
+    epoch   5  loss 0.8677  val Dice 55.30
+    epoch  10  loss 0.8290  val Dice 58.44
+    epoch  15  loss 0.7065  val Dice 58.72
+    epoch  20  loss 0.6551  val Dice 59.54
+    epoch  25  loss 0.7645  val Dice 49.64
+    epoch  30  loss 0.6459  val Dice 60.02
+    epoch  35  loss 0.6476  val Dice 54.47
+    epoch  40  loss 0.6136  val Dice 67.84
+    epoch  45  loss 0.6047  val Dice 60.21
+    epoch  50  loss 0.5538  val Dice 64.55
+    epoch  55  loss 0.5982  val Dice 62.08
+    epoch  60  loss 0.5278  val Dice 69.23
+    epoch  65  loss 0.4952  val Dice 68.66
+    epoch  70  loss 0.4949  val Dice 67.73
+    epoch  75  loss 0.4756  val Dice 66.98
+    epoch  80  loss 0.4490  val Dice 68.52
+    epoch  85  loss 0.3873  val Dice 66.53
+    epoch  90  loss 0.3836  val Dice 65.30
+    epoch  95  loss 0.4159  val Dice 66.43
+    epoch 100  loss 0.3781  val Dice 66.94
+  -> best epoch 60  test Dice mean 75.01  | 10.7 min  14.9 Wh
+FPN-R50 cv5-f2_nall_d1 (76 images)
+    epoch   5  loss 0.8242  val Dice 42.37
+    epoch  10  loss 0.6749  val Dice 45.66
+    epoch  15  loss 0.7022  val Dice 46.72
+    epoch  20  loss 0.5633  val Dice 42.47
+    epoch  25  loss 0.5842  val Dice 49.03
+    epoch  30  loss 0.5458  val Dice 47.40
+    epoch  35  loss 0.5089  val Dice 47.24
+    epoch  40  loss 0.5211  val Dice 44.16
+    epoch  45  loss 0.5498  val Dice 49.06
+    epoch  50  loss 0.5403  val Dice 50.96
+    epoch  55  loss 0.4641  val Dice 56.38
+    epoch  60  loss 0.4367  val Dice 52.90
+    epoch  65  loss 0.4238  val Dice 56.20
+    epoch  70  loss 0.3766  val Dice 59.02
+    epoch  75  loss 0.3487  val Dice 56.90
+    epoch  80  loss 0.3561  val Dice 61.83
+    epoch  85  loss 0.3124  val Dice 61.56
+    epoch  90  loss 0.3089  val Dice 60.88
+    epoch  95  loss 0.3353  val Dice 61.50
+    epoch 100  loss 0.3343  val Dice 61.67
+  -> best epoch 80  test Dice mean 69.97  | 10.9 min  15.3 Wh
+FPN-R50 cv5-f3_nall_d1 (77 images)
+    epoch   5  loss 0.9894  val Dice 49.07
+    epoch  10  loss 0.6777  val Dice 53.53
+    epoch  15  loss 0.6845  val Dice 58.94
+    epoch  20  loss 0.6493  val Dice 60.31
+    epoch  25  loss 0.6804  val Dice 61.91
+    epoch  30  loss 0.5764  val Dice 58.96
+    epoch  35  loss 0.5481  val Dice 61.11
+    epoch  40  loss 0.5619  val Dice 59.48
+    epoch  45  loss 0.4564  val Dice 62.46
+    epoch  50  loss 0.4771  val Dice 57.74
+    epoch  55  loss 0.4621  val Dice 64.22
+    epoch  60  loss 0.4598  val Dice 62.92
+    epoch  65  loss 0.3950  val Dice 65.60
+    epoch  70  loss 0.4081  val Dice 65.04
+    epoch  75  loss 0.3368  val Dice 64.98
+    epoch  80  loss 0.3258  val Dice 64.59
+    epoch  85  loss 0.3074  val Dice 66.28
+    epoch  90  loss 0.3250  val Dice 65.30
+    epoch  95  loss 0.3037  val Dice 65.77
+    epoch 100  loss 0.2865  val Dice 65.94
+  -> best epoch 85  test Dice mean 59.54  | 11.0 min  15.0 Wh
+FPN-R50 cv5-f4_nall_d1 (77 images)
+    epoch   5  loss 0.8558  val Dice 42.66
+    epoch  10  loss 0.6787  val Dice 44.04
+    epoch  15  loss 0.6718  val Dice 48.64
+    epoch  20  loss 0.5774  val Dice 53.37
+    epoch  25  loss 0.5813  val Dice 46.50
+    epoch  30  loss 0.5942  val Dice 53.41
+    epoch  35  loss 0.5275  val Dice 57.48
+    epoch  40  loss 0.4431  val Dice 53.82
+    epoch  45  loss 0.4164  val Dice 51.78
+    epoch  50  loss 0.4360  val Dice 58.59
+    epoch  55  loss 0.3819  val Dice 60.13
+    epoch  60  loss 0.3981  val Dice 56.84
+    epoch  65  loss 0.3450  val Dice 61.17
+    epoch  70  loss 0.3874  val Dice 61.46
+    epoch  75  loss 0.3147  val Dice 59.78
+    epoch  80  loss 0.2914  val Dice 62.24
+    epoch  85  loss 0.2975  val Dice 64.43
+    epoch  90  loss 0.2779  val Dice 64.76
+    epoch  95  loss 0.2762  val Dice 64.52
+    epoch 100  loss 0.2854  val Dice 65.21
+  -> best epoch 100  test Dice mean 65.20  | 10.9 min  15.2 Wh
+FPN-R50 cv5-f0_n5_d2 (5 images)
+    epoch   5  loss 0.5695  val Dice 59.06
+    epoch  10  loss 0.3046  val Dice 57.75
+    epoch  15  loss 0.2405  val Dice 47.35
+    epoch  20  loss 0.3084  val Dice 63.38
+    epoch  25  loss 0.1846  val Dice 64.82
+    epoch  30  loss 0.1793  val Dice 58.10
+    epoch  35  loss 0.1727  val Dice 63.07
+    epoch  40  loss 0.1401  val Dice 63.21
+    epoch  45  loss 0.1163  val Dice 59.91
+    epoch  50  loss 0.1417  val Dice 59.14
+    epoch  55  loss 0.0879  val Dice 60.76
+    epoch  60  loss 0.1009  val Dice 62.31
+    epoch  65  loss 0.0809  val Dice 60.24
+    epoch  70  loss 0.0791  val Dice 60.80
+    epoch  75  loss 0.0652  val Dice 60.41
+    epoch  80  loss 0.0668  val Dice 61.72
+    epoch  85  loss 0.0585  val Dice 60.70
+    epoch  90  loss 0.0618  val Dice 59.10
+    epoch  95  loss 0.0577  val Dice 60.21
+    epoch 100  loss 0.0646  val Dice 60.37
+  -> best epoch 25  test Dice mean 52.39  | 11.0 min  15.1 Wh
+FPN-R50 cv5-f1_n5_d2 (5 images)
+    epoch   5  loss 0.4938  val Dice 44.76
+    epoch  10  loss 0.4837  val Dice 49.43
+    epoch  15  loss 0.3284  val Dice 51.39
+    epoch  20  loss 0.3228  val Dice 48.93
+    epoch  25  loss 0.3269  val Dice 49.73
+    epoch  30  loss 0.1981  val Dice 47.39
+    epoch  35  loss 0.2000  val Dice 55.79
+    epoch  40  loss 0.2166  val Dice 46.30
+    epoch  45  loss 0.1736  val Dice 50.22
+    epoch  50  loss 0.1410  val Dice 41.94
+    epoch  55  loss 0.1158  val Dice 54.93
+    epoch  60  loss 0.1254  val Dice 50.51
+    epoch  65  loss 0.1273  val Dice 48.79
+    epoch  70  loss 0.0780  val Dice 54.02
+    epoch  75  loss 0.0728  val Dice 53.94
+    epoch  80  loss 0.0593  val Dice 50.70
+    epoch  85  loss 0.0721  val Dice 51.67
+    epoch  90  loss 0.0740  val Dice 53.89
+    epoch  95  loss 0.0657  val Dice 53.46
+    epoch 100  loss 0.0582  val Dice 52.99
+  -> best epoch 35  test Dice mean 65.15  | 10.7 min  15.0 Wh
+FPN-R50 cv5-f2_n5_d2 (5 images)
+    epoch   5  loss 0.3720  val Dice 29.50
+    epoch  10  loss 0.3090  val Dice 35.16
+    epoch  15  loss 0.2542  val Dice 41.33
+    epoch  20  loss 0.2244  val Dice 36.17
+    epoch  25  loss 0.2268  val Dice 39.98
+    epoch  30  loss 0.2561  val Dice 40.63
+    epoch  35  loss 0.1732  val Dice 38.61
+    epoch  40  loss 0.1805  val Dice 34.60
+    epoch  45  loss 0.1485  val Dice 37.60
+    epoch  50  loss 0.1294  val Dice 36.39
+    epoch  55  loss 0.1162  val Dice 38.11
+    epoch  60  loss 0.1011  val Dice 41.07
+    epoch  65  loss 0.0855  val Dice 39.82
+    epoch  70  loss 0.0964  val Dice 43.12
+    epoch  75  loss 0.0805  val Dice 41.32
+    epoch  80  loss 0.0873  val Dice 39.80
+    epoch  85  loss 0.0724  val Dice 41.29
+    epoch  90  loss 0.0735  val Dice 40.95
+    epoch  95  loss 0.0715  val Dice 42.39
+    epoch 100  loss 0.0877  val Dice 41.39
+  -> best epoch 70  test Dice mean 52.91  | 10.9 min  15.2 Wh
+FPN-R50 cv5-f3_n5_d2 (5 images)
+    epoch   5  loss 0.4687  val Dice 50.21
+    epoch  10  loss 0.4299  val Dice 42.75
+    epoch  15  loss 0.3162  val Dice 48.54
+    epoch  20  loss 0.2258  val Dice 52.30
+    epoch  25  loss 0.3925  val Dice 42.78
+    epoch  30  loss 0.1857  val Dice 51.97
+    epoch  35  loss 0.1420  val Dice 49.81
+    epoch  40  loss 0.1459  val Dice 53.76
+    epoch  45  loss 0.2725  val Dice 49.43
+    epoch  50  loss 0.1132  val Dice 51.22
+    epoch  55  loss 0.1338  val Dice 54.76
+    epoch  60  loss 0.0877  val Dice 52.35
+    epoch  65  loss 0.0889  val Dice 53.06
+    epoch  70  loss 0.0939  val Dice 55.77
+    epoch  75  loss 0.0833  val Dice 55.48
+    epoch  80  loss 0.0762  val Dice 57.37
+    epoch  85  loss 0.0687  val Dice 56.31
+    epoch  90  loss 0.0680  val Dice 57.20
+    epoch  95  loss 0.0626  val Dice 58.10
+    epoch 100  loss 0.0625  val Dice 57.91
+  -> best epoch 95  test Dice mean 45.91  | 10.9 min  15.2 Wh
+FPN-R50 cv5-f4_n5_d2 (5 images)
+    epoch   5  loss 0.4486  val Dice 40.43
+    epoch  10  loss 0.4160  val Dice 38.35
+    epoch  15  loss 0.2945  val Dice 43.21
+    epoch  20  loss 0.2271  val Dice 52.39
+    epoch  25  loss 0.2430  val Dice 50.56
+    epoch  30  loss 0.1973  val Dice 46.30
+    epoch  35  loss 0.1415  val Dice 55.60
+    epoch  40  loss 0.2383  val Dice 50.17
+    epoch  45  loss 0.1388  val Dice 45.24
+    epoch  50  loss 0.1425  val Dice 47.10
+    epoch  55  loss 0.1041  val Dice 52.28
+    epoch  60  loss 0.1328  val Dice 48.85
+    epoch  65  loss 0.0920  val Dice 58.45
+    epoch  70  loss 0.0740  val Dice 55.83
+    epoch  75  loss 0.0885  val Dice 55.35
+    epoch  80  loss 0.0773  val Dice 59.33
+    epoch  85  loss 0.0582  val Dice 58.19
+    epoch  90  loss 0.0644  val Dice 57.27
+    epoch  95  loss 0.0555  val Dice 57.99
+    epoch 100  loss 0.0600  val Dice 59.27
+  -> best epoch 80  test Dice mean 50.69  | 10.9 min  15.2 Wh
+FPN-R50 cv5-f0_n10_d2 (10 images)
+    epoch   5  loss 0.6079  val Dice 56.10
+    epoch  10  loss 0.4681  val Dice 46.72
+    epoch  15  loss 0.3423  val Dice 50.93
+    epoch  20  loss 0.3026  val Dice 57.17
+    epoch  25  loss 0.3033  val Dice 56.87
+    epoch  30  loss 0.3199  val Dice 54.86
+    epoch  35  loss 0.2733  val Dice 50.20
+    epoch  40  loss 0.2057  val Dice 51.99
+    epoch  45  loss 0.2107  val Dice 55.49
+    epoch  50  loss 0.2193  val Dice 53.73
+    epoch  55  loss 0.1785  val Dice 51.52
+    epoch  60  loss 0.1880  val Dice 57.14
+    epoch  65  loss 0.1428  val Dice 58.03
+    epoch  70  loss 0.1728  val Dice 50.82
+    epoch  75  loss 0.1302  val Dice 56.34
+    epoch  80  loss 0.1241  val Dice 55.85
+    epoch  85  loss 0.1221  val Dice 55.85
+    epoch  90  loss 0.1139  val Dice 52.47
+    epoch  95  loss 0.1005  val Dice 52.39
+    epoch 100  loss 0.1082  val Dice 53.14
+  -> best epoch 65  test Dice mean 46.14  | 11.0 min  15.3 Wh
+FPN-R50 cv5-f1_n10_d2 (10 images)
+    epoch   5  loss 0.6191  val Dice 32.72
+    epoch  10  loss 0.6873  val Dice 52.66
+    epoch  15  loss 0.5879  val Dice 44.11
+    epoch  20  loss 0.5777  val Dice 47.57
+    epoch  25  loss 0.4403  val Dice 37.85
+    epoch  30  loss 0.4282  val Dice 47.03
+    epoch  35  loss 0.4540  val Dice 45.04
+    epoch  40  loss 0.3677  val Dice 42.98
+    epoch  45  loss 0.2720  val Dice 46.39
+    epoch  50  loss 0.3297  val Dice 48.01
+    epoch  55  loss 0.2589  val Dice 48.05
+    epoch  60  loss 0.2138  val Dice 45.13
+    epoch  65  loss 0.2634  val Dice 43.25
+    epoch  70  loss 0.1925  val Dice 42.08
+    epoch  75  loss 0.1954  val Dice 44.43
+    epoch  80  loss 0.1494  val Dice 47.95
+    epoch  85  loss 0.1615  val Dice 47.23
+    epoch  90  loss 0.1442  val Dice 47.19
+    epoch  95  loss 0.1534  val Dice 46.42
+    epoch 100  loss 0.1192  val Dice 47.16
+  -> best epoch 10  test Dice mean 59.42  | 10.7 min  14.8 Wh
+FPN-R50 cv5-f2_n10_d2 (10 images)
+    epoch   5  loss 0.5060  val Dice 40.90
+    epoch  10  loss 0.4151  val Dice 49.13
+    epoch  15  loss 0.3815  val Dice 36.43
+    epoch  20  loss 0.3446  val Dice 44.04
+    epoch  25  loss 0.2975  val Dice 51.66
+    epoch  30  loss 0.2831  val Dice 44.20
+    epoch  35  loss 0.2701  val Dice 42.64
+    epoch  40  loss 0.2588  val Dice 51.61
+    epoch  45  loss 0.2382  val Dice 49.32
+    epoch  50  loss 0.1868  val Dice 42.60
+    epoch  55  loss 0.1777  val Dice 49.10
+    epoch  60  loss 0.1919  val Dice 45.93
+    epoch  65  loss 0.1447  val Dice 50.35
+    epoch  70  loss 0.1253  val Dice 53.43
+    epoch  75  loss 0.1210  val Dice 51.22
+    epoch  80  loss 0.1090  val Dice 51.72
+    epoch  85  loss 0.0997  val Dice 51.10
+    epoch  90  loss 0.1015  val Dice 50.98
+    epoch  95  loss 0.0961  val Dice 50.70
+    epoch 100  loss 0.0991  val Dice 51.14
+  -> best epoch 70  test Dice mean 60.78  | 11.0 min  15.2 Wh
+FPN-R50 cv5-f3_n10_d2 (10 images)
+    epoch   5  loss 0.6515  val Dice 50.77
+    epoch  10  loss 0.4957  val Dice 54.28
+    epoch  15  loss 0.5105  val Dice 55.66
+    epoch  20  loss 0.3930  val Dice 59.94
+    epoch  25  loss 0.3156  val Dice 57.56
+    epoch  30  loss 0.2976  val Dice 56.29
+    epoch  35  loss 0.2982  val Dice 57.23
+    epoch  40  loss 0.3091  val Dice 58.89
+    epoch  45  loss 0.2875  val Dice 60.87
+    epoch  50  loss 0.1503  val Dice 60.67
+    epoch  55  loss 0.2219  val Dice 56.03
+    epoch  60  loss 0.1600  val Dice 56.69
+    epoch  65  loss 0.1511  val Dice 56.80
+    epoch  70  loss 0.1871  val Dice 60.22
+    epoch  75  loss 0.1372  val Dice 58.09
+    epoch  80  loss 0.1235  val Dice 60.72
+    epoch  85  loss 0.1102  val Dice 61.47
+    epoch  90  loss 0.1009  val Dice 61.47
+    epoch  95  loss 0.1017  val Dice 60.80
+    epoch 100  loss 0.1001  val Dice 61.23
+  -> best epoch 85  test Dice mean 54.10  | 11.0 min  15.3 Wh
+FPN-R50 cv5-f4_n10_d2 (10 images)
+    epoch   5  loss 0.3756  val Dice 45.67
+    epoch  10  loss 0.3961  val Dice 45.30
+    epoch  15  loss 0.3888  val Dice 48.85
+    epoch  20  loss 0.3045  val Dice 47.92
+    epoch  25  loss 0.2180  val Dice 56.22
+    epoch  30  loss 0.1977  val Dice 43.82
+    epoch  35  loss 0.2190  val Dice 50.60
+    epoch  40  loss 0.1977  val Dice 46.67
+    epoch  45  loss 0.1794  val Dice 59.75
+    epoch  50  loss 0.1694  val Dice 51.31
+    epoch  55  loss 0.1978  val Dice 48.93
+    epoch  60  loss 0.1119  val Dice 57.65
+    epoch  65  loss 0.1233  val Dice 57.67
+    epoch  70  loss 0.0980  val Dice 54.68
+    epoch  75  loss 0.0960  val Dice 58.68
+    epoch  80  loss 0.0991  val Dice 60.23
+    epoch  85  loss 0.0831  val Dice 60.57
+    epoch  90  loss 0.0793  val Dice 59.28
+    epoch  95  loss 0.0815  val Dice 59.94
+    epoch 100  loss 0.0790  val Dice 60.65
+  -> best epoch 100  test Dice mean 63.40  | 11.0 min  15.1 Wh
+FPN-R50 cv5-f0_n20_d2 (20 images)
+    epoch   5  loss 0.6497  val Dice 47.61
+    epoch  10  loss 0.5307  val Dice 56.05
+    epoch  15  loss 0.4142  val Dice 70.31
+    epoch  20  loss 0.3796  val Dice 68.95
+    epoch  25  loss 0.3539  val Dice 71.67
+    epoch  30  loss 0.3859  val Dice 67.74
+    epoch  35  loss 0.3012  val Dice 65.40
+    epoch  40  loss 0.2795  val Dice 64.87
+    epoch  45  loss 0.2613  val Dice 63.37
+    epoch  50  loss 0.3176  val Dice 60.00
+    epoch  55  loss 0.2500  val Dice 70.34
+    epoch  60  loss 0.2090  val Dice 69.88
+    epoch  65  loss 0.1853  val Dice 71.08
+    epoch  70  loss 0.1957  val Dice 69.35
+    epoch  75  loss 0.1633  val Dice 71.82
+    epoch  80  loss 0.1620  val Dice 70.26
+    epoch  85  loss 0.1687  val Dice 71.61
+    epoch  90  loss 0.1478  val Dice 72.98
+    epoch  95  loss 0.1468  val Dice 71.06
+    epoch 100  loss 0.1365  val Dice 71.70
+  -> best epoch 90  test Dice mean 53.68  | 11.0 min  15.2 Wh
+FPN-R50 cv5-f1_n20_d2 (20 images)
+    epoch   5  loss 0.7144  val Dice 54.41
+    epoch  10  loss 0.6824  val Dice 58.29
+    epoch  15  loss 0.5467  val Dice 58.84
+    epoch  20  loss 0.6468  val Dice 54.74
+    epoch  25  loss 0.4959  val Dice 50.28
+    epoch  30  loss 0.5336  val Dice 50.17
+    epoch  35  loss 0.5014  val Dice 52.20
+    epoch  40  loss 0.4736  val Dice 55.79
+    epoch  45  loss 0.4043  val Dice 54.10
+    epoch  50  loss 0.4229  val Dice 50.32
+    epoch  55  loss 0.3744  val Dice 53.31
+    epoch  60  loss 0.3434  val Dice 47.97
+    epoch  65  loss 0.2904  val Dice 48.40
+    epoch  70  loss 0.3234  val Dice 52.06
+    epoch  75  loss 0.3002  val Dice 51.58
+    epoch  80  loss 0.2521  val Dice 52.30
+    epoch  85  loss 0.2543  val Dice 53.96
+    epoch  90  loss 0.2256  val Dice 53.03
+    epoch  95  loss 0.2340  val Dice 52.93
+    epoch 100  loss 0.2292  val Dice 53.15
+  -> best epoch 15  test Dice mean 69.45  | 10.7 min  14.7 Wh
+FPN-R50 cv5-f2_n20_d2 (20 images)
+    epoch   5  loss 0.5896  val Dice 43.70
+    epoch  10  loss 0.6173  val Dice 46.20
+    epoch  15  loss 0.5827  val Dice 50.47
+    epoch  20  loss 0.4379  val Dice 52.57
+    epoch  25  loss 0.3603  val Dice 43.91
+    epoch  30  loss 0.4582  val Dice 37.51
+    epoch  35  loss 0.3997  val Dice 39.54
+    epoch  40  loss 0.4159  val Dice 47.50
+    epoch  45  loss 0.3689  val Dice 46.10
+    epoch  50  loss 0.3141  val Dice 53.93
+    epoch  55  loss 0.2939  val Dice 54.25
+    epoch  60  loss 0.3076  val Dice 53.04
+    epoch  65  loss 0.2653  val Dice 54.49
+    epoch  70  loss 0.2438  val Dice 54.21
+    epoch  75  loss 0.2186  val Dice 54.02
+    epoch  80  loss 0.2066  val Dice 55.48
+    epoch  85  loss 0.1722  val Dice 55.02
+    epoch  90  loss 0.1773  val Dice 54.99
+    epoch  95  loss 0.1743  val Dice 54.92
+    epoch 100  loss 0.1987  val Dice 55.88
+  -> best epoch 100  test Dice mean 60.45  | 10.9 min  15.4 Wh
+FPN-R50 cv5-f3_n20_d2 (20 images)
+    epoch   5  loss 0.6832  val Dice 51.18
+    epoch  10  loss 0.5997  val Dice 56.10
+    epoch  15  loss 0.5398  val Dice 59.91
+    epoch  20  loss 0.4198  val Dice 54.20
+    epoch  25  loss 0.4670  val Dice 53.35
+    epoch  30  loss 0.4715  val Dice 55.11
+    epoch  35  loss 0.3558  val Dice 57.74
+    epoch  40  loss 0.3332  val Dice 61.38
+    epoch  45  loss 0.3345  val Dice 62.93
+    epoch  50  loss 0.2398  val Dice 56.61
+    epoch  55  loss 0.3205  val Dice 57.24
+    epoch  60  loss 0.2044  val Dice 62.30
+    epoch  65  loss 0.1880  val Dice 63.23
+    epoch  70  loss 0.2201  val Dice 64.61
+    epoch  75  loss 0.1795  val Dice 61.20
+    epoch  80  loss 0.1514  val Dice 63.51
+    epoch  85  loss 0.1633  val Dice 64.21
+    epoch  90  loss 0.1544  val Dice 63.14
+    epoch  95  loss 0.1377  val Dice 63.08
+    epoch 100  loss 0.1430  val Dice 63.58
+  -> best epoch 70  test Dice mean 53.46  | 10.9 min  15.4 Wh
+FPN-R50 cv5-f4_n20_d2 (20 images)
+    epoch   5  loss 0.5694  val Dice 48.07
+    epoch  10  loss 0.6029  val Dice 53.64
+    epoch  15  loss 0.5350  val Dice 52.47
+    epoch  20  loss 0.4377  val Dice 50.20
+    epoch  25  loss 0.4273  val Dice 49.57
+    epoch  30  loss 0.3172  val Dice 49.88
+    epoch  35  loss 0.3393  val Dice 54.94
+    epoch  40  loss 0.2955  val Dice 47.26
+    epoch  45  loss 0.2631  val Dice 55.70
+    epoch  50  loss 0.2176  val Dice 47.24
+    epoch  55  loss 0.2436  val Dice 43.69
+    epoch  60  loss 0.1531  val Dice 55.28
+    epoch  65  loss 0.1856  val Dice 52.24
+    epoch  70  loss 0.1259  val Dice 56.40
+    epoch  75  loss 0.1292  val Dice 54.54
+    epoch  80  loss 0.1396  val Dice 57.89
+    epoch  85  loss 0.1013  val Dice 53.83
+    epoch  90  loss 0.1154  val Dice 60.59
+    epoch  95  loss 0.1036  val Dice 56.50
+    epoch 100  loss 0.0996  val Dice 55.06
+  -> best epoch 90  test Dice mean 65.96  | 10.9 min  15.3 Wh
+FPN-R50 cv5-f0_nall_d2 (76 images)
+    epoch   5  loss 0.8935  val Dice 50.77
+    epoch  10  loss 0.7409  val Dice 56.56
+    epoch  15  loss 0.6623  val Dice 70.69
+    epoch  20  loss 0.6028  val Dice 60.23
+    epoch  25  loss 0.5793  val Dice 67.66
+    epoch  30  loss 0.6661  val Dice 65.96
+    epoch  35  loss 0.6155  val Dice 69.16
+    epoch  40  loss 0.5718  val Dice 67.67
+    epoch  45  loss 0.5710  val Dice 73.17
+    epoch  50  loss 0.4397  val Dice 68.71
+    epoch  55  loss 0.5170  val Dice 67.14
+    epoch  60  loss 0.4798  val Dice 76.14
+    epoch  65  loss 0.4267  val Dice 69.99
+    epoch  70  loss 0.3775  val Dice 74.06
+    epoch  75  loss 0.3389  val Dice 76.46
+    epoch  80  loss 0.3875  val Dice 76.09
+    epoch  85  loss 0.3567  val Dice 76.26
+    epoch  90  loss 0.3618  val Dice 76.01
+    epoch  95  loss 0.3315  val Dice 76.47
+    epoch 100  loss 0.3571  val Dice 75.69
+  -> best epoch 95  test Dice mean 62.20  | 11.0 min  15.5 Wh
+FPN-R50 cv5-f1_nall_d2 (75 images)
+    epoch   5  loss 0.8682  val Dice 53.03
+    epoch  10  loss 0.7494  val Dice 55.31
+    epoch  15  loss 0.7518  val Dice 54.19
+    epoch  20  loss 0.6564  val Dice 63.19
+    epoch  25  loss 0.7365  val Dice 52.57
+    epoch  30  loss 0.5945  val Dice 66.85
+    epoch  35  loss 0.6149  val Dice 64.80
+    epoch  40  loss 0.6251  val Dice 62.03
+    epoch  45  loss 0.5427  val Dice 63.66
+    epoch  50  loss 0.5586  val Dice 58.96
+    epoch  55  loss 0.5561  val Dice 64.50
+    epoch  60  loss 0.5101  val Dice 68.56
+    epoch  65  loss 0.4957  val Dice 68.39
+    epoch  70  loss 0.4425  val Dice 64.49
+    epoch  75  loss 0.4625  val Dice 64.38
+    epoch  80  loss 0.4390  val Dice 64.78
+    epoch  85  loss 0.3781  val Dice 67.72
+    epoch  90  loss 0.4045  val Dice 71.21
+    epoch  95  loss 0.3603  val Dice 66.28
+    epoch 100  loss 0.3783  val Dice 67.79
+  -> best epoch 90  test Dice mean 76.26  | 10.7 min  14.9 Wh
+FPN-R50 cv5-f2_nall_d2 (76 images)
+    epoch   5  loss 0.8076  val Dice 40.91
+    epoch  10  loss 0.6985  val Dice 44.95
+    epoch  15  loss 0.6805  val Dice 40.65
+    epoch  20  loss 0.5780  val Dice 51.79
+    epoch  25  loss 0.5403  val Dice 50.01
+    epoch  30  loss 0.5482  val Dice 50.65
+    epoch  35  loss 0.6035  val Dice 48.53
+    epoch  40  loss 0.5260  val Dice 51.24
+    epoch  45  loss 0.5371  val Dice 52.46
+    epoch  50  loss 0.4861  val Dice 55.53
+    epoch  55  loss 0.4822  val Dice 46.57
+    epoch  60  loss 0.4786  val Dice 52.86
+    epoch  65  loss 0.4306  val Dice 56.57
+    epoch  70  loss 0.3978  val Dice 57.39
+    epoch  75  loss 0.3990  val Dice 61.64
+    epoch  80  loss 0.4045  val Dice 58.15
+    epoch  85  loss 0.3988  val Dice 62.10
+    epoch  90  loss 0.3701  val Dice 62.71
+    epoch  95  loss 0.3387  val Dice 62.30
+    epoch 100  loss 0.3317  val Dice 63.08
+  -> best epoch 100  test Dice mean 72.82  | 10.9 min  15.3 Wh
+FPN-R50 cv5-f3_nall_d2 (77 images)
+    epoch   5  loss 0.8250  val Dice 50.83
+    epoch  10  loss 0.8019  val Dice 53.05
+    epoch  15  loss 0.7290  val Dice 58.54
+    epoch  20  loss 0.5916  val Dice 55.49
+    epoch  25  loss 0.5766  val Dice 58.32
+    epoch  30  loss 0.5402  val Dice 58.10
+    epoch  35  loss 0.4916  val Dice 60.95
+    epoch  40  loss 0.5206  val Dice 61.57
+    epoch  45  loss 0.5511  val Dice 59.60
+    epoch  50  loss 0.5337  val Dice 56.67
+    epoch  55  loss 0.5532  val Dice 63.85
+    epoch  60  loss 0.4428  val Dice 64.56
+    epoch  65  loss 0.4023  val Dice 64.77
+    epoch  70  loss 0.3633  val Dice 65.59
+    epoch  75  loss 0.3656  val Dice 62.41
+    epoch  80  loss 0.3750  val Dice 64.62
+    epoch  85  loss 0.3165  val Dice 64.44
+    epoch  90  loss 0.3287  val Dice 65.10
+    epoch  95  loss 0.2948  val Dice 64.11
+    epoch 100  loss 0.3034  val Dice 65.68
+  -> best epoch 100  test Dice mean 62.98  | 11.0 min  15.1 Wh
+FPN-R50 cv5-f4_nall_d2 (77 images)
+    epoch   5  loss 0.8794  val Dice 36.46
+    epoch  10  loss 0.6695  val Dice 52.08
+    epoch  15  loss 0.5882  val Dice 51.09
+    epoch  20  loss 0.5844  val Dice 54.12
+    epoch  25  loss 0.5246  val Dice 59.78
+    epoch  30  loss 0.5084  val Dice 58.36
+    epoch  35  loss 0.5014  val Dice 61.31
+    epoch  40  loss 0.5004  val Dice 57.37
+    epoch  45  loss 0.4254  val Dice 58.85
+    epoch  50  loss 0.5060  val Dice 55.91
+    epoch  55  loss 0.3841  val Dice 58.29
+    epoch  60  loss 0.3790  val Dice 57.45
+    epoch  65  loss 0.3687  val Dice 56.30
+    epoch  70  loss 0.2972  val Dice 60.72
+    epoch  75  loss 0.3078  val Dice 64.47
+    epoch  80  loss 0.3301  val Dice 60.53
+    epoch  85  loss 0.2941  val Dice 65.28
+    epoch  90  loss 0.2672  val Dice 65.91
+    epoch  95  loss 0.2522  val Dice 66.68
+    epoch 100  loss 0.2753  val Dice 66.98
+  -> best epoch 100  test Dice mean 65.40  | 10.9 min  15.4 Wh
+=== [2026-11-15 01:36:35] 3. summary
+scored FPN-R50 cv5-f0_n10_d0
+scored FPN-R50 cv5-f0_n10_d1
+scored FPN-R50 cv5-f0_n10_d2
+scored FPN-R50 cv5-f0_n20_d0
+scored FPN-R50 cv5-f0_n20_d1
+scored FPN-R50 cv5-f0_n20_d2
+scored FPN-R50 cv5-f0_n5_d0
+scored FPN-R50 cv5-f0_n5_d1
+scored FPN-R50 cv5-f0_n5_d2
+scored FPN-R50 cv5-f0_nall_d0
+scored FPN-R50 cv5-f0_nall_d1
+scored FPN-R50 cv5-f0_nall_d2
+scored FPN-R50 cv5-f1_n10_d0
+scored FPN-R50 cv5-f1_n10_d1
+scored FPN-R50 cv5-f1_n10_d2
+scored FPN-R50 cv5-f1_n20_d0
+scored FPN-R50 cv5-f1_n20_d1
+scored FPN-R50 cv5-f1_n20_d2
+scored FPN-R50 cv5-f1_n5_d0
+scored FPN-R50 cv5-f1_n5_d1
+scored FPN-R50 cv5-f1_n5_d2
+scored FPN-R50 cv5-f1_nall_d0
+scored FPN-R50 cv5-f1_nall_d1
+scored FPN-R50 cv5-f1_nall_d2
+scored FPN-R50 cv5-f2_n10_d0
+scored FPN-R50 cv5-f2_n10_d1
+scored FPN-R50 cv5-f2_n10_d2
+scored FPN-R50 cv5-f2_n20_d0
+scored FPN-R50 cv5-f2_n20_d1
+scored FPN-R50 cv5-f2_n20_d2
+scored FPN-R50 cv5-f2_n5_d0
+scored FPN-R50 cv5-f2_n5_d1
+scored FPN-R50 cv5-f2_n5_d2
+scored FPN-R50 cv5-f2_nall_d0
+scored FPN-R50 cv5-f2_nall_d1
+scored FPN-R50 cv5-f2_nall_d2
+scored FPN-R50 cv5-f3_n10_d0
+scored FPN-R50 cv5-f3_n10_d1
+scored FPN-R50 cv5-f3_n10_d2
+scored FPN-R50 cv5-f3_n20_d0
+scored FPN-R50 cv5-f3_n20_d1
+scored FPN-R50 cv5-f3_n20_d2
+scored FPN-R50 cv5-f3_n5_d0
+scored FPN-R50 cv5-f3_n5_d1
+scored FPN-R50 cv5-f3_n5_d2
+scored FPN-R50 cv5-f3_nall_d0
+scored FPN-R50 cv5-f3_nall_d1
+scored FPN-R50 cv5-f3_nall_d2
+scored FPN-R50 cv5-f4_n10_d0
+scored FPN-R50 cv5-f4_n10_d1
+scored FPN-R50 cv5-f4_n10_d2
+scored FPN-R50 cv5-f4_n20_d0
+scored FPN-R50 cv5-f4_n20_d1
+scored FPN-R50 cv5-f4_n20_d2
+scored FPN-R50 cv5-f4_n5_d0
+scored FPN-R50 cv5-f4_n5_d1
+scored FPN-R50 cv5-f4_n5_d2
+scored FPN-R50 cv5-f4_nall_d0
+scored FPN-R50 cv5-f4_nall_d1
+scored FPN-R50 cv5-f4_nall_d2
+scored TinyNetD-FPN cv5-f0_n10_d0
+scored TinyNetD-FPN cv5-f0_n10_d1
+scored TinyNetD-FPN cv5-f0_n10_d2
+scored TinyNetD-FPN cv5-f0_n20_d0
+scored TinyNetD-FPN cv5-f0_n20_d1
+scored TinyNetD-FPN cv5-f0_n20_d2
+scored TinyNetD-FPN cv5-f0_n40_d0
+scored TinyNetD-FPN cv5-f0_n40_d1
+scored TinyNetD-FPN cv5-f0_n40_d2
+scored TinyNetD-FPN cv5-f0_n5_d0
+scored TinyNetD-FPN cv5-f0_n5_d1
+scored TinyNetD-FPN cv5-f0_n5_d2
+scored TinyNetD-FPN cv5-f0_nall_d0
+scored TinyNetD-FPN cv5-f0_nall_d1
+scored TinyNetD-FPN cv5-f0_nall_d2
+scored TinyNetD-FPN cv5-f1_n10_d0
+scored TinyNetD-FPN cv5-f1_n10_d1
+scored TinyNetD-FPN cv5-f1_n10_d2
+scored TinyNetD-FPN cv5-f1_n20_d0
+scored TinyNetD-FPN cv5-f1_n20_d1
+scored TinyNetD-FPN cv5-f1_n20_d2
+scored TinyNetD-FPN cv5-f1_n40_d0
+scored TinyNetD-FPN cv5-f1_n40_d1
+scored TinyNetD-FPN cv5-f1_n40_d2
+scored TinyNetD-FPN cv5-f1_n5_d0
+scored TinyNetD-FPN cv5-f1_n5_d1
+scored TinyNetD-FPN cv5-f1_n5_d2
+scored TinyNetD-FPN cv5-f1_nall_d0
+scored TinyNetD-FPN cv5-f1_nall_d1
+scored TinyNetD-FPN cv5-f1_nall_d2
+scored TinyNetD-FPN cv5-f2_n10_d0
+scored TinyNetD-FPN cv5-f2_n10_d1
+scored TinyNetD-FPN cv5-f2_n10_d2
+scored TinyNetD-FPN cv5-f2_n20_d0
+scored TinyNetD-FPN cv5-f2_n20_d1
+scored TinyNetD-FPN cv5-f2_n20_d2
+scored TinyNetD-FPN cv5-f2_n40_d0
+scored TinyNetD-FPN cv5-f2_n40_d1
+scored TinyNetD-FPN cv5-f2_n40_d2
+scored TinyNetD-FPN cv5-f2_n5_d0
+scored TinyNetD-FPN cv5-f2_n5_d1
+scored TinyNetD-FPN cv5-f2_n5_d2
+scored TinyNetD-FPN cv5-f2_nall_d0
+scored TinyNetD-FPN cv5-f2_nall_d1
+scored TinyNetD-FPN cv5-f2_nall_d2
+scored TinyNetD-FPN cv5-f3_n10_d0
+scored TinyNetD-FPN cv5-f3_n10_d1
+scored TinyNetD-FPN cv5-f3_n10_d2
+scored TinyNetD-FPN cv5-f3_n20_d0
+scored TinyNetD-FPN cv5-f3_n20_d1
+scored TinyNetD-FPN cv5-f3_n20_d2
+scored TinyNetD-FPN cv5-f3_n40_d0
+scored TinyNetD-FPN cv5-f3_n40_d1
+scored TinyNetD-FPN cv5-f3_n40_d2
+scored TinyNetD-FPN cv5-f3_n5_d0
+scored TinyNetD-FPN cv5-f3_n5_d1
+scored TinyNetD-FPN cv5-f3_n5_d2
+scored TinyNetD-FPN cv5-f3_nall_d0
+scored TinyNetD-FPN cv5-f3_nall_d1
+scored TinyNetD-FPN cv5-f3_nall_d2
+scored TinyNetD-FPN cv5-f4_n10_d0
+scored TinyNetD-FPN cv5-f4_n10_d1
+scored TinyNetD-FPN cv5-f4_n10_d2
+scored TinyNetD-FPN cv5-f4_n20_d0
+scored TinyNetD-FPN cv5-f4_n20_d1
+scored TinyNetD-FPN cv5-f4_n20_d2
+scored TinyNetD-FPN cv5-f4_n40_d0
+scored TinyNetD-FPN cv5-f4_n40_d1
+scored TinyNetD-FPN cv5-f4_n40_d2
+scored TinyNetD-FPN cv5-f4_n5_d0
+scored TinyNetD-FPN cv5-f4_n5_d1
+scored TinyNetD-FPN cv5-f4_n5_d2
+scored TinyNetD-FPN cv5-f4_nall_d0
+scored TinyNetD-FPN cv5-f4_nall_d1
+scored TinyNetD-FPN cv5-f4_nall_d2
+wrote C:\Research-Personal\Semantic_segmentation_of_pores_in_activated_carbon\results\phase5_summary.md
+=== [2026-11-15 03:43:35] done

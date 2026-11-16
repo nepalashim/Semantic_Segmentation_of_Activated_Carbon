@@ -3,6 +3,8 @@
 Scores every run of src/learning_curve.py with Phase 4's pipeline (src/phase4_filter.py), in two read-outs:
   labels-only   final weights, Phase 4's speck filter for the same model and fold (the primary read-out)
   +validation   best-validation weights, speck filter chosen on the run's own validation images
+and, to split the difference between them into weights and filter (exploratory, added after the results):
+  best_phase4   best-validation weights, Phase 4's speck filter
 Per-run scores are cached in results/phase5_scores.json, so a re-run only scores new runs. Per test image,
 values are averaged over the draws (pore counts summed, for pooled pore F1). Decision rules:
 RESEARCH_PLAN.md, Phase 5 (fixed before any run).
@@ -36,6 +38,7 @@ TINY, HEAVY = "TinyNetD-FPN", "FPN-R50"
 COLOURS = {TINY: ORANGE, HEAVY: BLUE}  # as in the Phase 4 figures
 SHORT = {TINY: "Tiny", HEAVY: "FPN-R50"}
 READOUTS = {"labels_only": "labels only", "with_val": "+ validation"}
+SCORED = (*READOUTS, "best_phase4")
 HOURS_PER_IMAGE = 0.75  # the authors' 45 min per image
 MARGIN = 3.0  # Dice points: RQ5's "within ~3 points" and the label-scarcity caveat
 
@@ -47,18 +50,23 @@ def image_scores(path: Path, gt: dict, nm: float, settings) -> tuple[float, np.n
     return dice, score_image(path, gt, nm, settings)
 
 
-def score_run(pred_dir: Path, fold: int, phase4_choice, gts: dict, nm: dict, n_jobs: int) -> dict:
+def score_run(pred_dir: Path, fold: int, phase4_choice, gts: dict, nm: dict, n_jobs: int, readouts=SCORED) -> dict:
     parts = load_fold(SPLIT, fold)
     scores = lambda state, role, settings: Parallel(n_jobs)(delayed(image_scores)(
         pred_dir / state / role / f"{n}.png", gts[n], nm[n], settings) for n in parts[role])
+
+    def readout(state: str, setting) -> dict:
+        result = scores(state, "test", [setting])
+        return {"filter": list(setting), "names": parts["test"], "dice": [d for d, _ in result],
+                "rows": [r[0].tolist() for _, r in result]}
+
     out = {}
-    final = scores("final", "test", [phase4_choice])
-    out["labels_only"] = {"filter": list(phase4_choice), "names": parts["test"], "dice": [d for d, _ in final],
-                          "rows": [r[0].tolist() for _, r in final]}
-    picked = SETTINGS[choose(np.stack([r for _, r in scores("best", "val", SETTINGS)]))["any"]]
-    best = scores("best", "test", [picked])
-    out["with_val"] = {"filter": list(picked), "names": parts["test"], "dice": [d for d, _ in best],
-                       "rows": [r[0].tolist() for _, r in best]}
+    if "labels_only" in readouts:
+        out["labels_only"] = readout("final", phase4_choice)
+    if "with_val" in readouts:
+        out["with_val"] = readout("best", SETTINGS[choose(np.stack([r for _, r in scores("best", "val", SETTINGS)]))["any"]])
+    if "best_phase4" in readouts:
+        out["best_phase4"] = readout("best", phase4_choice)
     return out
 
 
@@ -155,20 +163,25 @@ def rq5_decision(curves: dict, groups: dict) -> list[str]:
 
 def readout_section(curves: dict, groups: dict, mean_all: float) -> list[str]:
     lines = ["## What the validation images add", "",
-             "+validation minus labels-only, test Dice (points), same runs: best-validation weights and a "
-             "validation-chosen filter against final weights and Phase 4's filter.", "",
-             "| Model | Training images | Dice difference | Pore F1 difference |", "|---|---|---|---|"]
+             "+validation minus labels-only on the same runs (points): best-validation weights and a validation-chosen "
+             "filter against final weights and Phase 4's filter. The pore F1 difference is split (exploratory, added "
+             "after the results) into the weights' part (best-validation minus final weights, both with Phase 4's "
+             "filter) and the filter's part (validation-chosen minus Phase 4's filter, both on best-validation weights). "
+             "Dice is unfiltered, so all of its difference comes from the weights.", "",
+             "| Model | Training images | Dice difference | Pore F1 difference | from the weights | from the filter |",
+             "|---|---|---|---|---|---|"]
     for model, readouts in curves.items():
-        if not {"labels_only", "with_val"} <= set(readouts):
+        if not set(SCORED) <= set(readouts):
             continue
         for size in readouts["labels_only"]:
-            a, b = readouts["with_val"].get(size), readouts["labels_only"][size]
-            if a is None:
+            a, b, mid = readouts["with_val"].get(size), readouts["labels_only"][size], readouts["best_phase4"].get(size)
+            if a is None or mid is None:
                 continue
             t = paired(a["dice"], b["dice"], groups, 100)
             lines.append(f"| {SHORT[model]} | {size_label(size, mean_all)} | "
                          f"{t['diff']:+.1f} ({t['interval'][0]:+.1f} to {t['interval'][1]:+.1f}) | "
-                         f"{fmt(*pooled_f1(a, groups, b), sign=True)} |")
+                         f"{fmt(*pooled_f1(a, groups, b), sign=True)} | {fmt(*pooled_f1(mid, groups, b), sign=True)} | "
+                         f"{fmt(*pooled_f1(a, groups, mid), sign=True)} |")
     return lines
 
 
@@ -266,7 +279,8 @@ def main():
     phase4 = json.loads(FILTER_JSON.read_text())["models"]
     runs = load_runs(args.root)
     saved = {} if args.rescore or not args.scores.exists() else json.loads(args.scores.read_text())["runs"]
-    todo = [r for r in runs if r["tag"] not in saved.get(r["model"], {})]
+    missing = lambda r: [k for k in SCORED if k not in saved.get(r["model"], {}).get(r["tag"], {})]
+    todo = [r for r in runs if missing(r)]
     if todo:
         needed = {n for r in todo for role in ("val", "test") for n in load_fold(SPLIT, r["fold"])[role]}
         samples = [s for s in list_samples() if s["name"] in needed]
@@ -274,13 +288,14 @@ def main():
             delayed(labels_of)(load_mask(s["mask"]), nm[s["name"]]) for s in samples)))
         for r in todo:
             choice = tuple(phase4[r["model"]]["choices"][r["fold"]]["any"])
-            saved.setdefault(r["model"], {})[r["tag"]] = score_run(r["pred"], r["fold"], choice, gts, nm, args.jobs)
+            saved.setdefault(r["model"], {}).setdefault(r["tag"], {}).update(
+                score_run(r["pred"], r["fold"], choice, gts, nm, args.jobs, missing(r)))
             args.scores.write_text(json.dumps({"cols": COLS, "runs": saved}))  # after every run: resumable
             print(f"scored {r['model']} {r['tag']}", flush=True)
 
     curves = {}
     for model in dict.fromkeys(r["model"] for r in runs):
-        for readout in READOUTS:
+        for readout in SCORED:
             entries = {}
             for r in runs:
                 if r["model"] == model:

@@ -54,7 +54,7 @@
 | **G4. No physical measurement** | Motivated by micro/meso/macropore measurement, but outputs only pixel masks. The labels are 93% macropores; mesopores appear only in high-magnification images; micropores (< 2 nm) are at or below the instrument's resolution | Porosity and pore-size distribution in physical units. State explicitly which pore classes are resolvable. Size-based pore classification (the paper's own future work) | Supporting |
 | **G5. No instances** | Semantic masks merge touching pores, so no pore counts or per-pore sizes | Near-zero-cost instance separation (distance transform + watershed) on top of any model; pore-level metrics | Supporting |
 | **G6. Annotation cost** | 45 min/image acknowledged; automated masking left as future work; no learning curve | Learning curves vs number of labeled images; optional SAM-assisted or sparse labeling | Supporting |
-| **G7. Label reliability** | Single annotator, no agreement measured, some pores unlabeled | Optional re-labeling of 10–15 images to estimate the noise ceiling | Optional |
+| **G7. Label reliability** | Single annotator, no agreement measured, some pores unlabeled | Optional re-labeling of 10–15 images to estimate the noise ceiling | Skipped (2026-11-14); stated as a limitation |
 | **G8. Generalization** | Random split mixes materials and sessions | Grouped CV and leave-one-series-out evaluation | Comes free with the protocol |
 | *New materials* | Paper's first future-work item | Out of scope unless SEM access is available | — |
 
@@ -68,7 +68,7 @@
 | **RQ2** | How small can a model be before pore-measurement quality drops, and does it beat classical tools? | G1, G2 | A < 1 M-param model stays within 2–3 Dice points of the best heavy model and clearly beats the best classical method (Dice 48). The accuracy–size curve has a clear "knee". **Supported (Phase 2):** TinyNetD-FPN (0.95 M) 66.0 vs FPN-R50 66.7, no significant difference |
 | **RQ3** *(core novelty)* | Can free SEM metadata replace model capacity? | G3 | Physical-scale normalization lets a tiny model match a large one, and helps small models more than large ones. **Not supported (Phase 3):** pixel-size bands and FiLM help TinyNetD-FPN no more than FPN-R50 (difference of gains +0.1 and −0.2 points, intervals ±2–3), and neither measurably improves either model. The tiny model already matches the heavy one without metadata (RQ2) |
 | **RQ4** | Do Dice differences matter for physical measurement? | G4, G5 | Models 2–3 Dice points apart give porosity and pore-size-distribution errors within annotation noise. **Partly supported (Phase 4):** TinyNetD-FPN and FPN-R50 (Dice tie) have the same porosity error and size distributions within 0.025 decades, but FPN-R50 detects individual pores better (pore F1 +5.7, +2.5 to +8.9). Downscaling keeps Dice and porosity but loses pores. The annotation-noise ceiling is not measured |
-| **RQ5** | How much annotation is needed? | G6, G7 | 20–30 labeled images get within ~3 Dice points of the full set |
+| **RQ5** | How much annotation is needed? | G6, G7 | 20–30 labeled images get within ~3 Dice points of the full set. **Not supported (Phase 5):** 40 images (30 annotator hours) are still 4.4 Dice points short (2.5 to 6.6), and the curve is still rising at 76 images. The tiny model matches FPN-R50 in Dice at every size from 5 to 76 images, with a steady 5–6 point pore-F1 gap |
 
 **Success criteria (calibrated 2026-11-05 against Phase 1, leak-free cv5):**
 
@@ -383,7 +383,7 @@ Output: Pareto front and "knee" model.
   - D's shrinking removes the mesopore floor from 20 of the 48 images at ×10k–50k, and its meso recall drops to 10% (native 24%, FPN-R50 33%).
 - **Random forest:** 40 pore-F1 points below the tiny model (11.3, with 72 predicted pores per image against 14 labelled), porosity error 2.3× larger, PSD distance 2.6× larger, and 46× slower even on 8 threads.
 
-### Phase 5 — Annotation efficiency (≈ 1–2 weeks) · *G6, G7, RQ5*
+### Phase 5 — Annotation efficiency (≈ 1–2 weeks) · *G6, G7, RQ5* · **done 2026-11-15**
 
 **Pre-registered rules (written 2026-11-13, before any Phase 5 run):**
 - *Models:* TinyNetD-FPN native, the headline model, at 5, 10, 20, 40 and all training images (75–77 per fold). FPN-R50 at 5, 10, 20 and all, to see whether the tiny model falls further behind when labels are scarce (user decision 2026-11-13).
@@ -398,10 +398,34 @@ Output: Pareto front and "knee" model.
 - *Labelling cost:* the authors' 45 min per image, converted to annotator hours.
 
 - [x] Code (2026-11-13): subset runner with both read-outs (`src/learning_curve.py`), fixed-length epochs (`src/data.py`), subset option in `src/train.py`, summary (`src/summarize_phase5.py`); 61 tests pass; runner and summary tested end to end on 2-epoch runs
-- [ ] Queue (`scripts/phase5.sh`): 75 TinyNetD-FPN runs (≈ 7.5 h), then 60 FPN-R50 runs (≈ 12 h)
-- [ ] Summary and RQ5 (`src/summarize_phase5.py` → `results/phase5_summary.md`)
-- Optional: sparse labels or SAM/µSAM-assisted label drafting, timing annotation per image.
-- Optional: re-label 10–15 test images to estimate the annotation-noise ceiling.
+- [x] Queue (`scripts/phase5.sh`): all 135 runs, 2026-11-14 03:56 – 2026-11-15 01:36 (the queue waited on battery from 22:56 until the laptop was plugged in): TinyNetD-FPN 10.3 h, FPN-R50 11.3 h. Every run was on AC power at start and end
+- [x] Summary and RQ5 (`src/summarize_phase5.py` → `results/phase5_summary.md`; scores cached in `results/phase5_scores.json`; figure `results/figures/phase5_learning_curves.png`). The split of the validation read-out's pore-F1 change into weights and filter was added after the results (exploratory)
+- Optional: sparse labels or SAM/µSAM-assisted label drafting, timing annotation per image. **Not done** (needs the user's labelling time, like re-labelling).
+- Optional: re-label 10–15 test images to estimate the annotation-noise ceiling. **Skipped (user decision 2026-11-14):** the single-annotator labels and the unmeasured noise ceiling go into the paper's limitations, and RQ4 stays partly supported.
+
+**Results (2026-11-15).** Test images of all five folds, 3 draws per size, per image the mean over the draws; labels-only read-out unless stated. Intervals: 95% bootstrap over zoom series. Annotator hours at the authors' 45 min per image. Full tables: `results/phase5_summary.md`.
+
+| Training images (annotator hours) | Tiny Dice | Tiny Dice deficit to all | Tiny pore F1 | Tiny porosity MAE (pp) | FPN-R50 Dice | FPN-R50 pore F1 |
+|---|---|---|---|---|---|---|
+| 5 (4 h) | 51.8 | 14.4 (11.5 to 17.2) | 35.9 | 8.01 | 50.1 | 41.1 |
+| 10 (8 h) | 54.2 | 11.9 (8.8 to 15.4) | 43.3 | 7.30 | 54.4 | 48.7 |
+| 20 (15 h) | 56.6 | 9.5 (6.2 to 13.2) | 45.7 | 6.71 | 57.6 | 51.9 |
+| 40 (30 h) | 61.7 | 4.4 (2.5 to 6.6) | 49.6 | 5.40 | — | — |
+| All, 75–77 (57 h) | 66.1 | — | 52.4 | 4.64 | 67.3 | 58.1 |
+
+- **RQ5: not supported.** No subset comes within 3 Dice points of the full set. With 40 images (30 annotator hours) the tiny model is still 4.4 points short (2.5 to 6.6). The curve has not levelled off: from 10 images on, each doubling adds 2.4–5.1 Dice points (10→20 +2.4, 20→40 +5.1, 40→76 +4.4), so more labels would very likely still help. On this dataset, labels limit accuracy more than model size does.
+- **Tiny vs FPN-R50 at every label budget.**
+  - Dice is equal at every size: FPN-R50 − Tiny is between −1.7 and +1.2 points, and every interval includes 0.
+  - The pore-F1 gap is a steady 5–6 points (+5.1, +5.3, +6.3 and +5.7 at 5, 10, 20 and all images).
+  - **No label-scarcity caveat** under the pre-registered rule: the tiny model does not fall further behind when labels are scarce (Dice gap change vs all: −2.9, −1.0, −0.2 at 5, 10, 20 images).
+  - With 5 images, the tiny model's Dice barely varies between draws (51.7–51.8); FPN-R50's ranges from 48.0 to 53.3.
+- **Porosity:** the tiny model's error falls from 8.0 pp (5 images) to 4.6 pp (all), matching FPN-R50 at every size (7.5 → 4.5).
+- **The validation set buys little, and selecting on it costs pores.**
+  - Dice: the +validation read-out gains up to 2.5 points at 5–10 images (Tiny +1.4 and +2.5; FPN-R50 +2.7 and +0.8) and about 0 from 20 images on.
+  - Pore F1 is *lower* with the validation read-out for the tiny model at 10–76 images (−1.1 to −5.9).
+  - Exploratory split, added after the results: the loss comes from the weights, not the filter. Choosing the checkpoint by validation Dice picks early epochs (median 35 with 5–10 images, against 70 with all), which find fewer pores. For example, the tiny model with 20 images drops from 45.7 (final weights) to 39.2 (best-validation weights, same filter), and a validation-chosen filter recovers only 0.6.
+  - Practical rule: train to the end, and spend labels on training images rather than on a validation set.
+- **Cost:** every run has the same number of steps, so cost does not depend on subset size. Medians per run: tiny 7.9 min and 5.4 Wh, FPN-R50 11.0 min and 15.1 Wh. The tiny runs were slower than in Phase 2 (5.5 min) at identical settings, even with all images. The tiny model is limited by CPU data loading, so this reflects a busier or throttled CPU; FPN-R50's times match Phase 1. Phase 2's timings remain the cost reference.
 
 ### Phase 6 — Write-up and release (≈ 2 weeks)
 - Failure analysis: impurities, cracks, charging, very sparse images.
@@ -465,6 +489,6 @@ results/    per-run JSON, predictions, summary tables  (superseded/ holds runs n
 1. **References / strategy notes** ("Pasted text #1") have not arrived yet, and the shared claude.ai link can't be read from here. Paste the text to fold it into sections 2–5.
 2. **Series meaning:** partly resolved (section 1.1). `W` = walnut and `P` = peach are well supported, and the hundreds digit is probably the activation temperature. `mo` and the unsuffixed images (Rudraksha? corncob? one or two materials?) need the authors' confirmation.
 3. **Deployment target (needed before Phase 2):** laptop CPU only, or a smaller device (e.g. Raspberry Pi)? Section 3 assumes a laptop CPU on one thread.
-4. **Re-labeling:** willing to re-label ~10–15 images (G7), or keep it optional?
+4. **Re-labeling:** resolved 2026-11-14, skipped for now (Phase 5). G7 becomes a stated limitation and can be revisited before submission.
 5. **SEM access:** is new imaging possible (e.g. other materials, or the same samples at fixed magnification)?
-6. **Central claim after Phases 3–4 (needed before the write-up):** the claim at the top says the < 1 M model *uses free SEM magnification metadata*, but Phase 3 found that metadata adds nothing measurable (RQ3 not supported), while the tiny model matches FPN-R50 without it. Phase 4's pre-registered rule then settled the headline model: **TinyNetD-FPN at native resolution**, because ½, ¼ and D lose 4–12 points of pore F1. Proposed revision, updated with Phase 4: *"A < 1 M-parameter model matches a 26 M-parameter model on pixel accuracy, porosity and pore-size distributions under a leak-free protocol, at 1/20 of the one-thread CPU time (140 ms per 1280×896 image with INT8 ONNX Runtime) and under half the training energy. It detects individual pores less well (pore F1 51 vs 57). Shrinking images to a quarter of the cost keeps porosity and size distributions but loses pores; magnification metadata and distillation do not help."* The metadata and downscaling results become reported findings, and the 1/65 figure belongs to D, which is not the headline model.
+6. **Central claim after Phases 3–4 (needed before the write-up):** the claim at the top says the < 1 M model *uses free SEM magnification metadata*, but Phase 3 found that metadata adds nothing measurable (RQ3 not supported), while the tiny model matches FPN-R50 without it. Phase 4's pre-registered rule then settled the headline model: **TinyNetD-FPN at native resolution**, because ½, ¼ and D lose 4–12 points of pore F1. Proposed revision, updated with Phase 4: *"A < 1 M-parameter model matches a 26 M-parameter model on pixel accuracy, porosity and pore-size distributions under a leak-free protocol, at 1/20 of the one-thread CPU time (140 ms per 1280×896 image with INT8 ONNX Runtime) and under half the training energy. It detects individual pores less well (pore F1 51 vs 57). Shrinking images to a quarter of the cost keeps porosity and size distributions but loses pores; magnification metadata and distillation do not help."* The metadata and downscaling results become reported findings, and the 1/65 figure belongs to D, which is not the headline model. **Phase 5 adds** that the Dice tie holds at every label budget from 5 to 76 images, while accuracy is still rising at 76, so labels limit accuracy more than model size does. Proposed extra sentence: *"The tie holds at every label budget from 5 to 76 labelled images; accuracy is limited by labels, not model capacity."*

@@ -428,8 +428,25 @@ Output: Pareto front and "knee" model.
 - **Cost:** every run has the same number of steps, so cost does not depend on subset size. Medians per run: tiny 7.9 min and 5.4 Wh, FPN-R50 11.0 min and 15.1 Wh. The tiny runs were slower than in Phase 2 (5.5 min) at identical settings, even with all images. The tiny model is limited by CPU data loading, so this reflects a busier or throttled CPU; FPN-R50's times match Phase 1. Phase 2's timings remain the cost reference.
 
 ### Phase 6 — Write-up and release (≈ 2 weeks)
-- Failure analysis: impurities, cracks, charging, very sparse images.
-- Release code, split files, `metadata.csv`, and the protocol as a reusable benchmark.
+Started 2026-11-16 (user go). Order: failure analysis, paper figures, paper draft (Markdown, venue-neutral), release preparation.
+
+- [x] Failure analysis (2026-11-16; `src/failure_analysis.py` → `results/failure_analysis.md`, `results/failure_analysis.csv`, `results/figures/phase6_failures.png`; judgements in `data/failure_causes.csv`). Descriptive: TinyNetD-FPN and FPN-R50, seed-0 checkpoints, all 127 images as test images. The cause categories were named after looking at the 20 worst images.
+  - **Both models fail on the same images:** per-image Dice correlates at Spearman ρ = 0.90, and 16 of each model's 20 worst images are shared.
+  - **Low per-image Dice is mostly about sparse labels:** Dice tracks the labelled pore fraction (ρ = 0.58) more than magnification (ρ = 0.34).
+  - **FPN-R50's per-image Dice lead sits in sparse and low-magnification images:** +6.0 points where pores cover < 4% of the image, +8.6 below ×2k and +4.6 at ×2k–10k. It is ≈ 0 from ×10k and for images with ≥ 4% pores. This matches Phase 4: the tiny model misses small pores.
+  - **63% of wrong pixels are predicted pores that are not labelled** (both models). The 20 worst images hold only 21–23% of the wrong pixels.
+  - **Causes of the 20 worst:**
+    - dark background between particles or out-of-focus regions marked as pores (5);
+    - large pores whose floor shows debris, missed because they are not dark (3);
+    - shallow or grey-floored pores missed (3);
+    - sparse tiny pores (3);
+    - pore-like openings missing from the labels (2);
+    - rough texture (2);
+    - two blurred images at ×600,000 (410W, 411W) where neither model marks anything.
+  - **For the paper:** both models rely on darkness. Dark non-pore regions and bright-floored pores are the main shared errors, which matches Phase 5's finding that labels limit accuracy more than model size does. Two causes point at the labels (the convention that space between particles is not pore, and unlabelled pores): questions for the professor (section 8 item 2).
+- [x] Paper figures (2026-11-16; `src/paper_figures.py`): `results/figures/paper_pareto.png` (test Dice against parameters and one-thread CPU time for every model, the lower-resolution variants, the classical methods and the INT8 build, with the Pareto fronts) and `results/figures/paper_protocol.png` (leaked vs clean test images on the paper's split; the paper's recipe vs ours on cv5). With `phase4_psd.png`, `phase4_porosity_bland_altman.png`, `phase5_learning_curves.png` and `phase6_failures.png`, this is the full figure set.
+- [ ] Paper draft (Markdown, venue-neutral); abstract and introduction after the central-claim decision (section 8 item 6)
+- [ ] Release preparation: code, split files, `metadata.csv`, and the protocol as a reusable benchmark.
 - Present A1–A8 as a factual "re-evaluation under a corrected protocol" section with evidence, not as a critique. The authors' open, MIT-licensed code is what made the check possible.
 - Candidate venues: *Micron*, *Ultramicroscopy*, *Materials Characterization*, *Computational Materials Science*, *IEEE Access*, or the CVPR CV4MS workshop.
 
@@ -460,11 +477,12 @@ Output: Pareto front and "knee" model.
 src/        data.py  metadata.py  splits.py  metrics.py  resources.py  provenance.py  models.py  tiny_models.py
             train.py  reproduce_paper.py  classical.py  profile_models.py  retime_models.py  pore_filter.py  keep_awake.py  select_phase3.py
             deploy_int8.py  pores.py  predict_probs.py  phase4_filter.py  phase4_metrology.py  learning_curve.py
+            failure_analysis.py  paper_figures.py
             summarize.py (Phase 1)  summarize_phase2.py  summarize_phase3.py  summarize_phase4.py  summarize_phase5.py
 scripts/    phase1.sh  phase1_followup.sh  phase2.sh  phase3.sh  phase4.sh  phase5.sh  (queues)  check_unet_epoch_cap.py
 tests/      test_metrics.py  test_classical_and_data.py  test_summarize.py  test_pore_filter.py  test_models.py  test_deploy.py
-            test_pores.py  test_phase4.py  test_phase5.py
-data/       metadata.csv  overlap_pairs.csv          (generated)
+            test_pores.py  test_phase4.py  test_phase5.py  test_phase6.py
+data/       metadata.csv  overlap_pairs.csv          (generated)   failure_causes.csv (judged by eye, Phase 6)
 splits/     cv5.json  loso.json  paper_seed42.json  groups.json
 results/    per-run JSON, predictions, summary tables  (superseded/ holds runs not used)
 ```
@@ -487,7 +505,7 @@ results/    per-run JSON, predictions, summary tables  (superseded/ holds runs n
 
 ## 8. Open items needing input from the user
 1. **References / strategy notes** ("Pasted text #1") have not arrived yet, and the shared claude.ai link can't be read from here. Paste the text to fold it into sections 2–5.
-2. **Series meaning:** partly resolved (section 1.1). `W` = walnut and `P` = peach are well supported, and the hundreds digit is probably the activation temperature. `mo` and the unsuffixed images (Rudraksha? corncob? one or two materials?) need the authors' confirmation.
+2. **Series meaning:** partly resolved (section 1.1). `W` = walnut and `P` = peach are well supported, and the hundreds digit is probably the activation temperature. `mo` and the unsuffixed images (Rudraksha? corncob? one or two materials?) need confirmation. **2026-11-16:** the dataset is the user's own, obtained from their university professor, so the user asks the professor directly (no email to the authors). The same questions cover whether the images may be released, and who labelled them and how. The failure analysis (Phase 6) adds two labelling questions: was the dark space between particles left unlabelled on purpose (the models' largest error), and were all visible pores labelled or only clear ones (mo7 and mo35 have pore-like openings without labels)?
 3. **Deployment target (needed before Phase 2):** laptop CPU only, or a smaller device (e.g. Raspberry Pi)? Section 3 assumes a laptop CPU on one thread.
 4. **Re-labeling:** resolved 2026-11-14, skipped for now (Phase 5). G7 becomes a stated limitation and can be revisited before submission.
 5. **SEM access:** is new imaging possible (e.g. other materials, or the same samples at fixed magnification)?

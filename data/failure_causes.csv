@@ -1,0 +1,21 @@
+name,cause,note
+411W,image quality,x600k: blurred beyond useful resolution; labelled faint shadows; neither model marks anything
+410W,image quality,same field as 411W at x600k; same outcome
+710,dark background,dark gaps between particles marked as pores; labels: 8 tiny pores (0.2%) on one particle
+411,dark background,large shadowed regions beside the surface marked as pores; labelled pores mostly found
+711,dark background,a dark crevice between particles marked; labelled pores found (pore F1 57-62)
+412,dark background,dark out-of-focus region (lower right) marked; labelled pores found (pore F1 58-62)
+417,dark background,deep shadowed region (left) marked; labelled oval pores found
+406P,filled pore,one large macropore whose floor shows fragments; both models miss most of it
+mo33,filled pore,large pores with debris-filled floors missed; dark empty pores found
+mo32,filled pore,two large debris-filled pores missed; the tiny model marks a similar unlabelled one
+414P,missed pores,shallow low-contrast pores missed by the tiny model; FPN-R50 also marks dark background
+mo19,missed pores,a large dark depression partly covered by aggregates missed by both models; small pores found by FPN-R50
+407W,missed pores,irregular openings with grey floors on a bright surface; the tiny model finds none; FPN-R50 some
+613,sparse,9 tiny pores (0.6%) on a large particle at x1500; the tiny model finds none; FPN-R50 some
+410,sparse,45 tiny pores (1.7%); partly found; FPN-R50 also marks a dark flat region
+mo37,sparse,6 small pores (1.2%); found in part; extra marks in gaps between flakes
+mo7,unlabelled pores,large dark cavities that look like the labelled pore are unlabelled; both models mark them
+mo35,unlabelled pores,dark openings similar to the 3 labelled pores are unlabelled; FPN-R50 marks them
+67,texture,the tiny model marks a rough flaky region (upper left) as pore; FPN-R50 much less
+66,texture,same field as 67 at a lower zoom; same rough region marked by the tiny model
